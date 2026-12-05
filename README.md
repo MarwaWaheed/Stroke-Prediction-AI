@@ -99,7 +99,9 @@ pip install -r requirements.txt
 python app.py
 ```
 
-For Vercel, import the repository and deploy from its root directory.## 👩‍💻 Project Team
+For Vercel, import the repository and deploy from its root directory.
+
+## 👩‍💻 Project Team
 
 
 ## ⚠️ Disclaimer
