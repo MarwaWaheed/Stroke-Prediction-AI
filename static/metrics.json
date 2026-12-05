@@ -1,0 +1,12 @@
+{
+  "_note": "Fill these with the real numbers from your notebook (test set). The Performance section stays hidden until at least one of accuracy / recall / precision / roc_auc is a number. Values can be 0-1 or 0-100. confusion_matrix is [[TN, FP], [FN, TP]]. roc_curve is optional: lists of the same length from sklearn.metrics.roc_curve.",
+  "test_size": null,
+  "accuracy": null,
+  "recall": null,
+  "precision": null,
+  "f1": null,
+  "specificity": null,
+  "roc_auc": null,
+  "confusion_matrix": null,
+  "roc_curve": { "fpr": null, "tpr": null }
+}
