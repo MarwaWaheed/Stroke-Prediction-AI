@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroGuard: stroke risk prediction</title>
+  <script>
+    // apply saved language before first paint (no flash of the other language)
+    (function () { var l = localStorage.getItem("ng-lang"); if (l === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; } })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23070a12'/><circle cx='16' cy='16' r='9' fill='none' stroke='%2318c4d6' stroke-width='2.4'/><circle cx='19' cy='13' r='3' fill='%23ff2e48'/></svg>" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <!-- one brain for the whole page; it flies from the hero into the result panel -->
+  <canvas id="brain" class="brain-stage" aria-hidden="true"></canvas>
+
+  <!-- ============ NOTCH NAV (hangs from the top edge) ============ -->
+  <header class="notch" id="notch">
+    <a class="logo" href="#top" aria-label="NeuroGuard home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" class="lg-ring" /><circle cx="19.5" cy="12.5" r="3.4" class="lg-dot" /></svg>
+      <span>NeuroGuard</span>
+    </a>
+    <nav class="links" id="links">
+      <span class="indicator" id="indicator" aria-hidden="true"></span>
+      <a href="#assess" data-sec="assess" data-i18n="nav.assess">Assess</a>
+      <a href="#model" data-sec="model" data-i18n="nav.model">Model</a>
+      <a href="#team" data-sec="team" data-i18n="nav.team">Team</a>
+    </nav>
+    <button type="button" class="lang" id="lang-btn" aria-label="Switch language"><span data-i18n="lang.switch">ع</span></button>
+    <a class="progress" href="#assess" aria-label="Go to assessment">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="pg-track" /><circle cx="18" cy="18" r="15" class="pg-bar" id="pg-bar" /></svg>
+      <span class="pg-dot"></span>
+    </a>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <h1 class="reveal-lines">
+          <span><i data-i18n="hero.l1">Read the risk</i></span>
+          <span><i data-i18n="hero.l2">before the</i></span>
+          <span><i data-i18n="hero.l3">stroke does.</i></span>
+        </h1>
+        <p class="hero-lede" data-i18n="hero.lede">Ten facts about a patient go in. A trained gradient boosting model returns
+          the probability of a stroke and the factors behind it.</p>
+        <div class="hero-actions">
+          <a href="#assess" class="btn btn-solid" data-i18n="hero.cta">Start assessment</a>
+          <a href="#model" class="btn btn-line" data-i18n="hero.how">How it works</a>
+        </div>
+      </div>
+      <div class="hero-legend" aria-hidden="true">
+        <div class="legend-bar"></div>
+        <div class="legend-labels"><span data-i18n="legend.normal">Normal flow</span><span data-i18n="legend.deficit">Deficit</span></div>
+        <p data-i18n="legend.hint">Drag the brain to rotate it. Hover to probe a region.</p>
+      </div>
+    </section>
+
+    <!-- ============ ASSESS ============ -->
+    <section id="assess" class="assess">
+      <div class="assess-head">
+        <h2 data-i18n="assess.title">Patient assessment</h2>
+        <div class="presets">
+          <span data-i18n="assess.try">Try a sample:</span>
+          <button type="button" class="chip-btn" data-preset="low" data-i18n="assess.low">Healthy 28-year-old</button>
+          <button type="button" class="chip-btn" data-preset="high" data-i18n="assess.high">74-year-old with history</button>
+        </div>
+      </div>
+
+      <div class="assess-grid">
+        <form id="form" class="panel form-panel" novalidate>
+          <fieldset class="group">
+            <legend data-i18n="g.about">About the patient</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label data-i18n="f.gender">Gender</label>
+                <div class="seg" data-name="gender">
+                  <button type="button" data-v="Male" class="on" data-i18n="v.male">Male</button>
+                  <button type="button" data-v="Female" data-i18n="v.female">Female</button>
+                  <button type="button" data-v="Other" data-i18n="v.other">Other</button>
+                </div>
+              </div>
+              <div class="field">
+                <label data-i18n="f.res">Lives in</label>
+                <div class="seg" data-name="Residence_type">
+                  <button type="button" data-v="Urban" class="on" data-i18n="v.urban">City</button>
+                  <button type="button" data-v="Rural" data-i18n="v.rural">Countryside</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field range-field">
+              <div class="range-top">
+                <label for="age" data-i18n="f.age">Age</label>
+                <div class="num"><input type="number" id="age-n" min="0" max="100" step="1" value="45" /><span data-i18n="u.years">years</span></div>
+              </div>
+              <input type="range" id="age" name="age" min="0" max="100" step="1" value="45" dir="ltr" />
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label data-i18n="f.married">Ever married</label>
+                <div class="seg" data-name="ever_married">
+                  <button type="button" data-v="Yes" class="on" data-i18n="v.yes">Yes</button>
+                  <button type="button" data-v="No" data-i18n="v.no">No</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="work_type" data-i18n="f.work">Work</label>
+                <div class="select">
+                  <select id="work_type" name="work_type">
+                    <option value="Private" data-i18n="w.private">Private sector</option>
+                    <option value="Self-employed" data-i18n="w.self">Self-employed</option>
+                    <option value="Govt_job" data-i18n="w.govt">Government job</option>
+                    <option value="children" data-i18n="w.child">Child</option>
+                    <option value="Never_worked" data-i18n="w.never">Never worked</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend data-i18n="g.history">Medical history</legend>
+            <div class="grid-2">
+              <label class="toggle">
+                <input type="checkbox" id="hypertension" />
+                <span class="t-body">
+                  <span class="t-text"><b data-i18n="f.hyp">Hypertension</b><small data-i18n="f.hyp.d">Diagnosed high blood pressure</small></span>
+                  <span class="t-switch"></span>
+                </span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="heart_disease" />
+                <span class="t-body">
+                  <span class="t-text"><b data-i18n="f.heart">Heart disease</b><small data-i18n="f.heart.d">Any diagnosed heart condition</small></span>
+                  <span class="t-switch"></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="field range-field">
+              <div class="range-top">
+                <label for="glucose"><span data-i18n="f.glu">Average glucose</span> <em id="glu-tag" class="tag"></em></label>
+                <div class="num"><input type="number" id="glucose-n" min="50" max="300" step="0.1" value="95" /><span>mg/dL</span></div>
+              </div>
+              <input type="range" id="glucose" class="zoned zoned-glu" min="50" max="300" step="0.1" value="95" dir="ltr" />
+            </div>
+
+            <div class="field range-field">
+              <div class="range-top">
+                <label for="bmi"><span data-i18n="f.bmi">Body mass index</span> <em id="bmi-tag" class="tag"></em>
+                  <button type="button" class="link" id="bmi-calc-btn" data-i18n="f.bmi.calc">Calculate from height and weight</button></label>
+                <div class="num"><input type="number" id="bmi-n" min="10" max="60" step="0.1" value="24" /><span>kg/m²</span></div>
+              </div>
+              <input type="range" id="bmi" class="zoned zoned-bmi" min="10" max="60" step="0.1" value="24" dir="ltr" />
+              <div class="bmi-calc" id="bmi-calc" hidden>
+                <div class="num"><input type="number" id="h" data-i18n-ph="f.height" placeholder="Height" min="50" max="250" /><span data-i18n="u.cm">cm</span></div>
+                <div class="num"><input type="number" id="w" data-i18n-ph="f.weight" placeholder="Weight" min="10" max="300" /><span data-i18n="u.kg">kg</span></div>
+                <button type="button" class="btn btn-line btn-sm" id="bmi-apply" data-i18n="f.bmi.use">Use this BMI</button>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend data-i18n="g.smoking">Smoking</legend>
+            <div class="seg seg-4" data-name="smoking_status">
+              <button type="button" data-v="never smoked" class="on" data-i18n="s.never">Never smoked</button>
+              <button type="button" data-v="formerly smoked" data-i18n="s.former">Quit</button>
+              <button type="button" data-v="smokes" data-i18n="s.smokes">Smokes now</button>
+              <button type="button" data-v="Unknown" data-i18n="s.unknown">Not known</button>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="reset" data-i18n="a.clear">Clear form</button>
+            <button type="submit" class="btn btn-solid btn-lg" id="submit">
+              <span class="lbl" data-i18n="a.analyze">Analyze risk</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="form-error" id="form-error" role="alert"></div>
+        </form>
+
+        <!-- Result -->
+        <aside class="panel result" id="result" data-state="idle" aria-live="polite">
+          <div class="scan-view" id="brain-slot">
+            <span class="live-pill" id="live-pill"><i></i><span data-i18n="r.live">Live</span></span>
+            <div class="readout">
+              <div class="pct"><span id="pct">0.0</span><small>%</small></div>
+              <div class="level-row">
+                <span class="level" id="level-badge" data-i18n="r.none">No result yet</span>
+                <span class="delta" id="delta"></span>
+              </div>
+            </div>
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          </div>
+
+          <div class="scale-bar" aria-hidden="true" dir="ltr">
+            <div class="sb-track"></div>
+            <div class="sb-ghost" id="sb-ghost"></div>
+            <div class="sb-marker" id="sb-marker"></div>
+            <div class="sb-labels"><span>0%</span><span>30</span><span>50</span><span>100%</span></div>
+          </div>
+
+          <p class="idle-msg" id="idle-msg" data-i18n-html="r.idle">The brain already reacts as you fill the form. Press <b>Analyze risk</b> for the full result.</p>
+
+          <div class="result-body" id="result-body">
+            <p class="live-note" data-i18n="r.livenote">Keep editing the form: the result updates instantly, compared with your last analysis.</p>
+            <p class="verdict" id="verdict"></p>
+            <h3 data-i18n="r.moves">What moves the number</h3>
+            <div class="factors" id="factors"></div>
+            <h3 data-i18n="r.next">Next steps</h3>
+            <ul class="recs" id="recs"></ul>
+            <div class="result-actions">
+              <button type="button" class="btn btn-line btn-sm" id="print-btn" data-i18n="r.print">Print report</button>
+            </div>
+          </div>
+          <p class="disclaimer" id="result-sub" data-i18n="r.disclaimer">For learning only, not a medical diagnosis.</p>
+        </aside>
+      </div>
+
+      <!-- History + compare -->
+      <div class="history" id="history" hidden>
+        <div class="history-head">
+          <h3 data-i18n="h.title">Saved assessments</h3>
+          <p class="history-hint" id="history-hint" data-i18n="h.hint">Select two to compare them side by side.</p>
+          <div class="history-actions">
+            <button type="button" class="btn btn-solid btn-sm" id="compare-btn" disabled data-i18n="h.compare">Compare</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-history" data-i18n="h.clear">Clear all</button>
+          </div>
+        </div>
+        <ol class="history-list" id="history-list"></ol>
+      </div>
+    </section>
+
+    <!-- ============ MODEL ============ -->
+    <section id="model" class="model">
+      <div class="model-copy">
+        <h2 data-i18n="m.title">Four layers between the form and the answer</h2>
+        <p data-i18n="m.sub">Every assessment passes through the same trained pipeline, in this order.</p>
+        <ol class="layers" id="layers">
+          <li data-i="0"><b data-i18n="m.1">Fill the gaps</b><span data-i18n="m.1d">Missing numbers take the median, missing categories the most common value.</span></li>
+          <li data-i="1"><b data-i18n="m.2">Put features on one scale</b><span data-i18n="m.2d">Five numeric features are standardized. Five categorical ones are one-hot encoded.</span></li>
+          <li data-i="2"><b data-i18n="m.3">Balance the classes</b><span data-i18n="m.3d">Strokes are rare in the data, so they were oversampled during training.</span></li>
+          <li data-i="3"><b data-i18n="m.4">Gradient boosting</b><span data-i18n="m.4d">64 shallow trees, each correcting the last. Learning rate 0.092.</span></li>
+        </ol>
+      </div>
+      <div class="stack-wrap" aria-hidden="true">
+        <div class="stack" id="stack">
+          <div class="slab" data-i="0"><span data-i18n="m.s1">Impute</span></div>
+          <div class="slab" data-i="1"><span data-i18n="m.s2">Scale and encode</span></div>
+          <div class="slab" data-i="2"><span data-i18n="m.s3">Oversample</span></div>
+          <div class="slab" data-i="3"><span data-i18n="m.s4">Boost</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERFORMANCE (shown only when static/metrics.json has numbers) ============ -->
+    <section id="metrics" class="metrics" hidden>
+      <h2 data-i18n="p.title">How well it performs</h2>
+      <p class="metrics-sub" id="metrics-sub" data-i18n="p.sub">Measured on patients the model never saw during training.</p>
+      <div class="metrics-grid">
+        <div class="kpis" id="kpis"></div>
+        <figure class="roc">
+          <svg viewBox="0 0 300 300" id="roc-svg" role="img" aria-label="ROC curve"></svg>
+          <figcaption><span data-i18n="p.roc">ROC curve</span> <b id="auc"></b></figcaption>
+        </figure>
+        <figure class="cm">
+          <div class="cm-grid" id="cm-grid"></div>
+          <figcaption data-i18n="p.cm">Confusion matrix</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section id="team" class="team">
+      <h2 data-i18n="t.title">The team</h2>
+      <div class="staff">
+        <article class="person big tilt flat">
+          <div class="ph"><img src="{{ url_for('photo', key='hossam') }}" style="{{ photo_style('hossam') }}" alt="Prof. Dr. Hossam El Din Mostafa" draggable="false" /></div>
+          <div class="info">
+            <span class="role" data-i18n="t.sup">Supervisor</span>
+            <h3 data-i18n="n.hossam">Prof. Dr. Hossam El Din Mostafa</h3>
+            <p data-i18n="t.sup.d">Course professor and dean of the faculty</p>
+          </div>
+          <span class="glare"></span>
+        </article>
+        <article class="person big tilt flat">
+          <div class="ph"><img src="{{ url_for('photo', key='maher') }}" style="{{ photo_style('maher') }}" alt="Eng. Maher AbdelAim" draggable="false" /></div>
+          <div class="info">
+            <span class="role" data-i18n="t.ta">Teaching assistant</span>
+            <h3 data-i18n="n.maher">Eng. Maher AbdelAim</h3>
+            <p data-i18n="t.ta.d">Course teaching assistant</p>
+          </div>
+          <span class="glare"></span>
+        </article>
+      </div>
+      <div class="students">
+        <article class="person tilt flat"><div class="ph"><img src="{{ url_for('photo', key='aya') }}" style="{{ photo_style('aya') }}" alt="Aya Hussain" draggable="false" /></div><h4 data-i18n="n.aya">Aya Hussain</h4><span class="glare"></span></article>
+        <article class="person tilt flat"><div class="ph"><img src="{{ url_for('photo', key='hoda') }}" style="{{ photo_style('hoda') }}" alt="Hoda Abdelnaser" draggable="false" /></div><h4 data-i18n="n.hoda">Hoda Abdelnaser</h4><span class="glare"></span></article>
+        <article class="person tilt flat"><div class="ph"><img src="{{ url_for('photo', key='marwa') }}" style="{{ photo_style('marwa') }}" alt="Marwa Waheed" draggable="false" /></div><h4 data-i18n="n.marwa">Marwa Waheed</h4><span class="glare"></span></article>
+        <article class="person tilt flat"><div class="ph"><img src="{{ url_for('photo', key='reham') }}" style="{{ photo_style('reham') }}" alt="Reham Mansour" draggable="false" /></div><h4 data-i18n="n.reham">Reham Mansour</h4><span class="glare"></span></article>
+        <article class="person tilt flat"><div class="ph"><img src="{{ url_for('photo', key='youmna') }}" style="{{ photo_style('youmna') }}" alt="Youmna Abdelmenam" draggable="false" /></div><h4 data-i18n="n.youmna">Youmna Abdelmenam</h4><span class="glare"></span></article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (rises from the bottom edge) ============ -->
+  <footer class="foot" id="foot">
+    <div class="wordmark" aria-hidden="true" dir="ltr">
+      <span class="wm-line">NeuroGuard</span>
+      <span class="wm-fill">NeuroGuard</span>
+    </div>
+    <div class="foot-notch">
+      <span data-i18n="foot.text">Stroke risk prediction, a machine learning course project</span>
+      <a href="#top" data-i18n="foot.top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- ============ COMPARE DIALOG ============ -->
+  <dialog class="compare" id="compare">
+    <div class="compare-head">
+      <h3 data-i18n="c.title">Side by side</h3>
+      <button type="button" class="close" id="compare-close" aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+    <div class="compare-body" id="compare-body"></div>
+  </dialog>
+
+  <!-- ============ PRINT REPORT (only visible when printing) ============ -->
+  <article class="report" id="report" aria-hidden="true"></article>
+
+  <script src="{{ url_for('static', filename='i18n.js') }}"></script>
+  <script src="{{ url_for('static', filename='brain.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
