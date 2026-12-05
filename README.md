@@ -93,11 +93,15 @@ cd Stroke-Prediction-AI
 pip install -r requirements.txt
 ```
 
-4. Run the Streamlit application:
+4. Start the Flask application:
 
 ```bash
-streamlit run app.py
-```## 👩‍💻 Project Team
+python app.py
+```
+
+For Vercel, import the repository and deploy from its root directory.
+
+## 👩‍💻 Project Team
 
 
 ## ⚠️ Disclaimer

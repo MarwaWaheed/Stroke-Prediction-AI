@@ -14,7 +14,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-python -c "import flask, sklearn, imblearn, pandas, joblib" >nul 2>&1
+python -c "import flask" >nul 2>&1
 if errorlevel 1 (
     echo.
     echo  First run: installing required libraries, please wait...

@@ -3,6 +3,9 @@ NeuroGuard — Stroke Risk Prediction GUI
 Run:  python app.py   (opens http://127.0.0.1:5000 in your browser)
 """
 import os
+import base64
+import json
+import math
 import sys
 import threading
 import warnings
@@ -10,20 +13,21 @@ import webbrowser
 
 warnings.filterwarnings("ignore")
 
-import joblib
-import pandas as pd
-from flask import Flask, jsonify, render_template, request, send_from_directory
+from flask import Flask, Response, jsonify, render_template, request, send_from_directory
 
 # Inside the single-file .exe, bundled files are unpacked to sys._MEIPASS
 BASE_DIR = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-MODEL_PATH = os.path.join(BASE_DIR, "stroke_prediction_model.pkl")
+MODEL_PATH = os.path.join(BASE_DIR, "stroke_prediction_model.json")
 
 app = Flask(
     __name__,
     template_folder=os.path.join(BASE_DIR, "templates"),
     static_folder=os.path.join(BASE_DIR, "static"),
 )
-model = joblib.load(MODEL_PATH)
+with open(MODEL_PATH, encoding="utf-8") as model_file:
+    model = json.load(model_file)
+with open(os.path.join(BASE_DIR, "static", "team_photos.json"), encoding="utf-8") as photos_file:
+    PHOTO_DATA = json.load(photos_file)
 
 FEATURES = [
     "gender", "age", "hypertension", "heart_disease", "ever_married",
@@ -83,20 +87,42 @@ def parse(payload):
 
 
 def proba(rows):
-    return model.predict_proba(pd.DataFrame(rows, columns=FEATURES))[:, 1]
+    numeric = model["numeric"]
+    categories = model["categories"]
+    probabilities = []
+    for row in rows:
+        values = []
+        for name in numeric["names"]:
+            value = row[name]
+            value = (value - numeric["means"][name]) / numeric["scales"][name]
+            values.append(value)
+        for name in model["categorical_names"]:
+            value = row[name]
+            options = categories[name]
+            values.extend(1.0 if value == option else 0.0 for option in options)
+
+        raw_score = model["initial_score"]
+        for tree in model["trees"]:
+            node = 0
+            while tree[node]["left"] != -1:
+                branch = tree[node]
+                node = branch["left"] if values[branch["feature"]] <= branch["threshold"] else branch["right"]
+            raw_score += model["learning_rate"] * tree[node]["value"]
+        probabilities.append(1.0 / (1.0 + math.exp(-raw_score)))
+    return probabilities
 
 
-# Team photos are served straight from the original files in the project folder
-# (never re-encoded). The browser crops them: (left, top, size) is the square
-# crop box in original pixels, (W, H) the original dimensions.
+# Team portraits are served from the optimized copies in static/team. The browser
+# crops them: (left, top, size) is the square crop box in original pixels, (W, H)
+# the original dimensions.
 PHOTOS = {
-    "hossam": ("Dr. Hossam El Din.jpeg", (148, 40, 560), (854, 853)),
-    "maher": ("Eng. Maher AbdelAim.jpeg", (362, 140, 420), (1242, 1213)),
-    "aya": ("Aya Hussain.jpeg", (70, 280, 700), (900, 1403)),
-    "hoda": ("Hoda Abdelnaser.jpeg", (0, 0, 720), (720, 720)),
-    "marwa": ("Marwa Waheed.jpeg", (60, 0, 600), (720, 718)),
-    "reham": ("Reham Mansour.jpeg", (350, 0, 580), (1280, 960)),
-    "youmna": ("Youmna Abdelmenam.jpeg", (0, 0, 720), (720, 720)),
+    "hossam": ("hossam.jpg", (0, 0, 560), (560, 560)),
+    "maher": ("maher.jpg", (0, 0, 420), (420, 420)),
+    "aya": ("aya.jpg", (0, 0, 700), (700, 700)),
+    "hoda": ("hoda.jpg", (0, 0, 720), (720, 720)),
+    "marwa": ("marwa.jpg", (0, 0, 600), (600, 600)),
+    "reham": ("reham.jpg", (0, 0, 580), (580, 580)),
+    "youmna": ("youmna.jpg", (0, 0, 720), (720, 720)),
 }
 
 
@@ -112,9 +138,9 @@ def photo_helpers():
 def photo(key):
     if key not in PHOTOS:
         return "Not found", 404
-    resp = send_from_directory(BASE_DIR, PHOTOS[key][0], max_age=0)
-    resp.headers["Cache-Control"] = "no-cache"
-    return resp
+    response = Response(base64.b64decode(PHOTO_DATA[key]), mimetype="image/jpeg")
+    response.headers["Cache-Control"] = "public, max-age=86400"
+    return response
 
 
 # Model metrics: a metrics.json next to the .exe (or next to app.py) wins over the
@@ -171,7 +197,7 @@ def predict():
 
     return jsonify(
         probability=round(p * 100, 1),
-        prediction=int(model.predict(pd.DataFrame([row], columns=FEATURES))[0]),
+        prediction=int(p > 0.5),
         level=level,
         factors=factors,
     )
