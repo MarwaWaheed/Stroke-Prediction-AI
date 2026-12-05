@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "includeFiles": "{templates/**,static/**,stroke_prediction_model.json}",
+      "excludeFiles": "{stroke_prediction_model.pkl,export_model.py,build_exe.bat,run.bat,*.jpeg,*.JPEG,static/team/**,__pycache__/**}"
+    }
+  }
+}
