@@ -116,12 +116,12 @@ def proba(rows):
 # crops them: (left, top, size) is the square crop box in original pixels, (W, H)
 # the original dimensions.
 PHOTOS = {
-    "hossam": ("hossam.jpg", (148, 40, 560), (854, 853)),
-    "maher": ("maher.jpg", (362, 140, 420), (1242, 1213)),
-    "aya": ("aya.jpg", (70, 280, 700), (900, 1403)),
+    "hossam": ("hossam.jpg", (0, 0, 560), (560, 560)),
+    "maher": ("maher.jpg", (0, 0, 420), (420, 420)),
+    "aya": ("aya.jpg", (0, 0, 700), (700, 700)),
     "hoda": ("hoda.jpg", (0, 0, 720), (720, 720)),
-    "marwa": ("marwa.jpg", (60, 0, 600), (720, 718)),
-    "reham": ("reham.jpg", (350, 0, 580), (1280, 960)),
+    "marwa": ("marwa.jpg", (0, 0, 600), (600, 600)),
+    "reham": ("reham.jpg", (0, 0, 580), (580, 580)),
     "youmna": ("youmna.jpg", (0, 0, 720), (720, 720)),
 }
 
