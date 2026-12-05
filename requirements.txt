@@ -1,0 +1,5 @@
+flask>=3.0,<4
+scikit-learn>=1.5,<1.7
+imbalanced-learn>=0.12,<0.14
+pandas>=2.0
+joblib>=1.3
