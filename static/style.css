@@ -664,15 +664,18 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
    ========================================================== */
 .metrics { padding: 120px 0 40px; }
 .metrics-sub { color: var(--slate); margin: 16px 0 36px; max-width: 52ch; font-size: 17px; }
-.metrics-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: stretch; }
+.metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.kpis { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .kpi { padding: 18px; border-radius: 22px; background: var(--deck); display: flex; flex-direction: column; }
 .kpi-v { font-family: var(--display); font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variation-settings: "wdth" 78; }
 .kpi-l { font-size: 13.5px; color: var(--slate); margin: 6px 0 14px; }
 .kpi-bar { margin-top: auto; height: 4px; border-radius: 99px; background: var(--ink); overflow: hidden; }
 .kpi-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--p-blue), var(--p-cyan)); }
-.roc { margin: 0; padding: 20px; border-radius: 28px; background: var(--deck); display: flex; flex-direction: column; gap: 12px; }
-.roc svg { width: 100%; height: auto; }
+.roc, .pr { margin: 0; padding: 20px; border-radius: 28px; background: var(--deck); display: flex; flex-direction: column; gap: 12px; }
+.roc svg, .pr svg { width: 100%; height: auto; }
+.pr-baseline { stroke: var(--dim); stroke-dasharray: 4 5; }
+.pr-line { fill: none; stroke: var(--p-cyan); stroke-width: 3; stroke-linejoin: round; }
 .roc-frame { fill: var(--ink); stroke: var(--line-2); }
 .roc-grid line { stroke: var(--line); }
 .roc-chance { stroke: var(--dim); stroke-dasharray: 4 5; }
@@ -751,6 +754,7 @@ figcaption b { color: var(--film); font-weight: 600; }
   .lang { width: 32px; height: 32px; font-size: 13px; }
   .history { padding: 20px; border-radius: 22px; }
   .metrics-grid { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .model-card-grid { grid-template-columns: 1fr; }
   .foot-affiliation { flex-direction: column; gap: 10px; }
   .threshold-stats { grid-template-columns: 1fr 1fr; }
