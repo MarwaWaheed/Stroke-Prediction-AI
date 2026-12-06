@@ -279,10 +279,6 @@
           <svg viewBox="0 0 300 300" id="roc-svg" role="img" aria-label="ROC curve"></svg>
           <figcaption><span data-i18n="p.roc">ROC curve</span> <b id="auc"></b></figcaption>
         </figure>
-        <figure class="cm">
-          <div class="cm-grid" id="cm-grid"></div>
-          <figcaption data-i18n="p.cm">Confusion matrix</figcaption>
-        </figure>
       </div>
       <div class="analysis-panels">
         <article class="analysis-panel threshold-panel">
@@ -304,6 +300,11 @@
           <h3 data-i18n="p.importanceTitle">Features the model relied on</h3>
           <p data-i18n="p.importanceNote">Built-in tree importance is global, not an explanation of an individual prediction.</p>
           <div id="importance-list" class="importance-list"></div>
+        </article>
+        <article class="analysis-panel model-card">
+          <h3 data-i18n="p.cardTitle">Model card &amp; evaluation scope</h3>
+          <div class="model-card-grid" id="model-card-stats"></div>
+          <p class="model-card-note" data-i18n="p.cardNote">This is a held-out split from one dataset, not independent clinical validation. For coursework only; never enter real patient data.</p>
         </article>
       </div>
       <p class="evaluation-note" id="evaluation-note"></p>
@@ -347,6 +348,13 @@
     <div class="wordmark" aria-hidden="true" dir="ltr">
       <span class="wm-line">NeuroGuard</span>
       <span class="wm-fill">NeuroGuard</span>
+    </div>
+    <div class="foot-affiliation">
+      <a class="affiliation-logos" href="https://ai.horus.edu.eg/" target="_blank" rel="noopener noreferrer" aria-label="Horus University Faculty of Artificial Intelligence and Informatics">
+        <img class="faculty-seal" src="https://ai.horus.edu.eg/wp-content/uploads/2024/12/Picture2-2.jpg" alt="Faculty of Artificial Intelligence and Informatics emblem" loading="lazy" />
+        <img class="hue-wordmark" src="https://ai.horus.edu.eg/wp-content/uploads/2025/09/Logo-1024x490.png" alt="Horus University Egypt logo" loading="lazy" />
+      </a>
+      <span data-i18n="affiliation.text">Student project · Faculty of Artificial Intelligence and Informatics, Horus University — Egypt</span>
     </div>
     <div class="foot-notch">
       <span data-i18n="foot.text">Stroke risk prediction, a machine learning course project</span>
