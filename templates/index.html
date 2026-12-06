@@ -223,8 +223,7 @@
             <h3 data-i18n="r.moves">What moves the number</h3>
             <p class="factor-note" data-i18n="r.factorNote">Each bar is a one-factor what-if comparison against a reference profile. It does not show causation.</p>
             <div class="factors" id="factors"></div>
-            <h3 data-i18n="r.next">Next steps</h3>
-            <ul class="recs" id="recs"></ul>
+            
             <div class="result-actions">
               <button type="button" class="btn btn-line btn-sm" id="print-btn" data-i18n="r.print">Print report</button>
             </div>
@@ -278,6 +277,10 @@
         <figure class="roc">
           <svg viewBox="0 0 300 300" id="roc-svg" role="img" aria-label="ROC curve"></svg>
           <figcaption><span data-i18n="p.roc">ROC curve</span> <b id="auc"></b></figcaption>
+        </figure>
+        <figure class="pr" hidden>
+          <svg viewBox="0 0 300 300" id="pr-svg" role="img" aria-label="Precision-recall curve"></svg>
+          <figcaption><span data-i18n="p.pr">Precision–Recall curve</span> <b id="average-precision"></b></figcaption>
         </figure>
       </div>
       <div class="analysis-panels">
