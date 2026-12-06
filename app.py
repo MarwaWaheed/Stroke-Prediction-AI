@@ -42,8 +42,8 @@ CHOICES = {
     "smoking_status": ["never smoked", "formerly smoked", "smokes", "Unknown"],
 }
 
-# A "healthy reference" profile: each feature is swapped to this value
-# to estimate how much it pushes the risk up or down for this patient.
+# Illustrative reference values for one-factor comparisons. These are not
+# clinical targets, healthy-profile recommendations, or causal explanations.
 REFERENCE = {
     "hypertension": 0,
     "heart_disease": 0,
