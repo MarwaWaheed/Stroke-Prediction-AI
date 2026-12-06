@@ -8,10 +8,8 @@ import json
 import math
 import sys
 import threading
-import warnings
 import webbrowser
 
-warnings.filterwarnings("ignore")
 
 from flask import Flask, Response, jsonify, render_template, request, send_from_directory
 
@@ -74,9 +72,21 @@ def parse(payload):
                 raise ValueError(f"Invalid value for {f}: {v}")
             row[f] = v
         elif f in ("hypertension", "heart_disease"):
-            row[f] = int(v)
+            try:
+                binary = int(v)
+            except (ValueError, TypeError):
+                raise ValueError(f"{f} must be 0 or 1")
+            if binary not in (0, 1):
+                raise ValueError(f"{f} must be 0 or 1")
+            row[f] = binary
         else:
-            row[f] = float(v)
+            try:
+                number = float(v)
+            except (ValueError, TypeError):
+                raise ValueError(f"{f} must be numeric")
+            if not math.isfinite(number):
+                raise ValueError(f"{f} must be a finite number")
+            row[f] = number
     if not 0 <= row["age"] <= 120:
         raise ValueError("Age must be between 0 and 120")
     if not 40 <= row["avg_glucose_level"] <= 400:
@@ -108,7 +118,12 @@ def proba(rows):
                 branch = tree[node]
                 node = branch["left"] if values[branch["feature"]] <= branch["threshold"] else branch["right"]
             raw_score += model["learning_rate"] * tree[node]["value"]
-        probabilities.append(1.0 / (1.0 + math.exp(-raw_score)))
+        if raw_score >= 0:
+            probability = 1.0 / (1.0 + math.exp(-raw_score))
+        else:
+            exp_score = math.exp(raw_score)
+            probability = exp_score / (1.0 + exp_score)
+        probabilities.append(probability)
     return probabilities
 
 
