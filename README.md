@@ -1,112 +1,53 @@
-# 🧠 Stroke Prediction AI
-### Comparative Analysis of Machine Learning Algorithms for Stroke Prediction
+# Stroke Prediction AI
 
-## 📌 Project Overview
-Stroke Prediction AI is a Machine Learning project that aims to predict the likelihood of stroke based on patient health and demographic information.
+A machine learning project that compares classification algorithms for stroke risk prediction and presents model predictions through a Flask web application.
 
-The project focuses on comparing multiple Machine Learning classification algorithms, handling imbalanced data, and improving model performance through hyperparameter tuning and threshold optimization.
+> **Educational project only.** Predictions are not medical diagnoses and must not be used as a substitute for professional medical advice.
 
-## 🎯 Project Objectives
-- Analyze healthcare data to identify patterns related to stroke.
-- Compare different Machine Learning classification algorithms.
-- Handle missing values and imbalanced datasets.
-- Optimize model performance.
-- Build an interactive web application using Streamlit.
+## Project Overview
 
-## 🤖 Machine Learning Algorithms
-Eight classification algorithms were implemented and compared:
+The project uses demographic and health-related features to explore stroke prediction. It compares eight classification algorithms, addresses class imbalance, tunes model parameters, and evaluates model performance.
 
-1. Logistic Regression
-2. K-Nearest Neighbors (KNN)
-3. Decision Tree
-4. Random Forest
-5. Support Vector Machine (SVM)
-6. Naive Bayes
-7. Gradient Boosting
-8. AdaBoost
+## Models Compared
 
-## ⚙️ Methodology
-- Data preprocessing and cleaning.
-- Missing value imputation.
-- Categorical feature encoding.
-- Feature scaling.
-- Handling class imbalance using Random Oversampling.
-- Hyperparameter tuning using RandomizedSearchCV.
-- Classification threshold optimization.
-- Model evaluation and comparison.
+Logistic Regression, K-Nearest Neighbors, Decision Tree, Random Forest, Support Vector Machine, Naive Bayes, Gradient Boosting, and AdaBoost.
 
-## 🏆 Final Model Performance
+## Methodology
 
-The tuned Gradient Boosting model achieved the following results on the test set:
+- Data preprocessing, imputation, categorical encoding, and feature scaling
+- Random oversampling to address class imbalance
+- Hyperparameter tuning with RandomizedSearchCV
+- Threshold optimization
+- Evaluation with precision, recall, F1-score, ROC-AUC, confusion matrix, and classification reports
 
-| Evaluation Metric | Score |
-|---|---:|
-| Accuracy | 80.82% |
-| Precision | 17.41% |
-| Recall | 78.00% |
-| F1-Score | 28.47% |
-| ROC-AUC | 84.89% |
+The README’s reported test-set results for the tuned Gradient Boosting model are: 80.82% accuracy, 17.41% precision, 78.00% recall, 28.47% F1-score, and 84.89% ROC-AUC. These metrics describe this project’s test set and are not clinical performance guarantees.
 
-## 📊 Evaluation Techniques
-- Confusion Matrix
-- Classification Report
-- ROC Curve
-- Precision-Recall Curve
-- Feature Importance
+## Web Application
 
-## 🛠️ Technologies Used
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Imbalanced-learn
-- Matplotlib
-- Seaborn
-- Plotly
-- Streamlit
-- Joblib
+The repository contains a Flask application that accepts patient feature values and displays a prediction. It also includes model and interface assets.
 
-## 🌐 Web Application
-The project includes an interactive Streamlit application that allows users to:
-- Enter patient health information.
-- Get a model prediction.
-- Explore model performance metrics.
-- View project information and team members.
+## Tools
 
-## 🚀 How to Run the Project
+Python, Pandas, NumPy, scikit-learn, imbalanced-learn, Matplotlib, Seaborn, Plotly, Flask, Joblib
+
+## Run Locally
 
 1. Clone the repository:
+   ```bash
+   git clone https://github.com/MarwaWaheed/Stroke-Prediction-AI.git
+   cd Stroke-Prediction-AI
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Start the application:
+   ```bash
+   python app.py
+   ```
 
-```bash
-git clone https://github.com/MarwaWaheed/Stroke-Prediction-AI.git
-```
+## Project Files
 
-2. Navigate to the project folder:
-
-```bash
-cd Stroke-Prediction-AI
-```
-
-3. Install the required libraries:
-
-```bash
-pip install -r requirements.txt
-```
-
-4. Start the Flask application:
-
-```bash
-python app.py
-```
-
-For Vercel, import the repository and deploy from its root directory.
-
-## 👩‍💻 Project Team
-
-
-## ⚠️ Disclaimer
-This project is developed for educational and research purposes only. Its predictions are not medical diagnoses and should not be used as a substitute for professional medical advice.
-
----
-
-**Developed as a Machine Learning project.**
+- `app.py` — Flask application
+- `stroke_prediction_model.json` — Model data used by the application
+- `requirements.txt` — Python dependencies
