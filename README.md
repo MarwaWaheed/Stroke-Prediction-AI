@@ -12,7 +12,7 @@ An educational Flask app demonstrating an imbalanced classification workflow for
 
 ## Evaluation and limits
 
-The dataset contains 5,110 records and 249 positive stroke labels (4.9%). The reported CV metrics are internal estimates from this single dataset; there is no independent external or clinical validation. The output is an educational model score, not a calibrated clinical probability or diagnosis. Do not enter real patient data.
+The [Stroke Prediction Dataset on Kaggle](https://www.kaggle.com/fedesoriano/stroke-prediction-dataset) contains 5,110 records and 249 positive stroke labels (4.9%). The reported CV metrics are internal estimates from this single dataset; there is no independent external or clinical validation. The output is an educational model score, not a calibrated clinical probability or diagnosis. Do not enter real patient data.
 
 At the default 60% score threshold, the out-of-fold evaluation catches 164 of 249 positive records and flags 899 negative records. Accuracy is lower than the always-negative baseline, which is why accuracy is not the lead metric for this rare-class task.
 
