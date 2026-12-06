@@ -164,7 +164,11 @@ def index():
 @app.route("/api/predict", methods=["POST"])
 def predict():
     try:
-        row = parse(request.get_json(force=True) or {})
+        payload = request.get_json(force=True) or {}
+        row = parse(payload)
+        threshold = float(payload.get("threshold", 0.60))
+        if not 0.05 <= threshold <= 0.95:
+            raise ValueError("Threshold must be between 0.05 and 0.95")
     except (ValueError, TypeError) as e:
         return jsonify(error=str(e)), 400
 
@@ -197,7 +201,8 @@ def predict():
 
     return jsonify(
         probability=round(p * 100, 1),
-        prediction=int(p > 0.5),
+        prediction=int(p >= threshold),
+        threshold=round(threshold, 2),
         level=level,
         factors=factors,
     )
