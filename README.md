@@ -1,22 +1,37 @@
 # Stroke Prediction AI — NeuroGuard
 
-An educational Flask web app for exploring stroke prediction with a lightweight, pure-Python Gradient Boosting model.
+An educational Flask app demonstrating an imbalanced classification workflow for stroke prediction.
 
 ## What it includes
-- Interactive patient examples and an adjustable classification threshold.
-- Held-out metrics, ROC curve, threshold trade-off, majority-class baseline, descriptive age/gender checks, global feature importance, and a model card explaining evaluation limits.
-- One-factor what-if comparisons. These are model comparisons, not causal or clinical explanations.
 
-## Deploy on Render
-This repository includes a Render Blueprint configuration. Connect this GitHub repository in Render and create a Blueprint; it is configured for the Free web-service plan and uses Gunicorn. Render will provide a public `onrender.com` URL after deployment.
+- Interactive example inputs and a tunable model-score threshold.
+- Out-of-fold metrics from nested stratified 5-fold cross-validation; settings are selected inside each outer training fold using 3-fold average-precision search.
+- ROC and Precision–Recall curves, with Average Precision compared to the positive-class prevalence baseline.
+- Threshold trade-offs, a majority-class baseline, descriptive subgroup checks, grouped feature importance, and a model card.
+- One-factor what-if comparisons, explicitly described as non-causal model comparisons.
 
-## Deploy on Vercel
-The repository keeps the lightweight JSON model and Flask-only dependencies for Vercel's Python function size limit. Do not replace it with the larger pickle/scikit-learn bundle.
+## Evaluation and limits
+
+The dataset contains 5,110 records and 249 positive stroke labels (4.9%). The reported CV metrics are internal estimates from this single dataset; there is no independent external or clinical validation. The output is an educational model score, not a calibrated clinical probability or diagnosis. Do not enter real patient data.
+
+At the default 60% score threshold, the out-of-fold evaluation catches 164 of 249 positive records and flags 899 negative records. Accuracy is lower than the always-negative baseline, which is why accuracy is not the lead metric for this rare-class task.
+
+## Reproduce model training
+
+The dataset is not bundled. Provide the course dataset CSV, then run:
+
+```bash
+pip install -r training-requirements.txt
+python train_model.py --csv healthcare-dataset-stroke-data.csv --output-dir .
+```
+
+This writes the portable JSON model and evaluation metrics consumed by the app. Production dependencies stay in `requirements.txt` to keep the serverless bundle small.
 
 ## Run locally
+
 ```bash
 pip install -r requirements.txt
 python app.py
 ```
 
-For coursework and demonstration only. Never enter real patient data. Predictions are not medical diagnoses or medical advice. Group checks are descriptive and may be unstable because positive cases are few.
+For coursework and demonstration only.
