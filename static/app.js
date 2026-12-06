@@ -587,18 +587,6 @@
     if (rocFig) rocFig.hidden = !path && typeof m.roc_auc !== "number";
     $("#auc").textContent = typeof m.roc_auc === "number" ? `AUC ${frac(m.roc_auc).toFixed(3)}` : "";
 
-    // confusion matrix [[tn, fp], [fn, tp]]
-    const cm = shown.confusion_matrix;
-    if (Array.isArray(cm) && cm.length === 2) {
-      const [[tn, fp], [fn, tp]] = cm, tot = tn + fp + fn + tp || 1;
-      const cell = (v, key, cls) => `<div class="cm-cell ${cls}" style="--a:${(0.15 + 0.85 * (v / tot)).toFixed(3)}"><b dir="ltr">${v}</b><span>${t(key)}</span></div>`;
-      $("#cm-grid").innerHTML = `
-        <span></span><span class="cm-h">${t("p.pred")}: ${t("p.nostroke")}</span><span class="cm-h">${t("p.pred")}: ${t("p.stroke")}</span>
-        <span class="cm-h side">${t("p.actual")}: ${t("p.nostroke")}</span>${cell(tn, "p.tn", "good")}${cell(fp, "p.fp", "bad")}
-        <span class="cm-h side">${t("p.actual")}: ${t("p.stroke")}</span>${cell(fn, "p.fn", "bad")}${cell(tp, "p.tp", "good")}`;
-      $(".cm").hidden = false;
-    } else $(".cm").hidden = true;
-
     if (Array.isArray(shown.confusion_matrix)) {
       const [[tn, fp], [fn, tp]] = shown.confusion_matrix;
       $("#metrics-threshold-note").textContent = t("p.thresholdPrefix", {
@@ -631,6 +619,17 @@
       return `<div class="importance-item"><span>${label}</span><i><b style="width:${(item.importance * 100).toFixed(1)}%"></b></i><strong dir="ltr">${(item.importance * 100).toFixed(1)}%</strong></div>`;
     }).join("");
     if (m.evaluation) $("#evaluation-note").textContent = t("p.evalNote", { n: m.test_size, rows: m.evaluation.dataset_rows });
+    const cardStats = $("#model-card-stats");
+    if (cardStats) {
+      const cardValues = [
+        [m.evaluation?.dataset_rows, "p.datasetRows"],
+        [m.test_size, "p.heldOutRows"],
+        [m.positive_cases, "p.testStrokeCases"],
+      ].filter(([value]) => typeof value === "number");
+      cardStats.innerHTML = cardValues.map(([value, label]) =>
+        `<div class="model-card-stat"><strong dir="ltr">${value.toLocaleString("en-US")}</strong><span>${t(label)}</span></div>`
+      ).join("");
+    }
   }
 
   /* ================= model: slab stack ================= */
