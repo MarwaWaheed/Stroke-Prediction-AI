@@ -685,6 +685,8 @@ figcaption b { color: var(--film); font-weight: 600; }
 .model-card-stat strong { font: 800 28px/1 var(--display); letter-spacing: -.03em; color: var(--p-cyan); }
 .model-card-stat span { color: var(--slate); font-size: 12px; line-height: 1.5; }
 .model-card-note { margin: 4px 0 0 !important; padding-inline-start: 12px; border-inline-start: 2px solid var(--p-amber); }
+.data-source { display: inline-block; color: var(--p-cyan); font-size: 13px; text-decoration: none; }
+.data-source:hover { text-decoration: underline; }
 .threshold-control { margin: 8px 0 20px; padding: 16px 18px; border-radius: 18px; background: var(--deck); }
 .threshold-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 650; }
 .threshold-head output { color: var(--p-cyan); font-family: var(--display); font-variant-numeric: tabular-nums; }
