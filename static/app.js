@@ -564,8 +564,8 @@
     const K = [["recall", "p.recall"], ["roc_auc", "p.auc"], ["accuracy", "p.accuracy"], ["precision", "p.precision"], ["f1", "p.f1"], ["specificity", "p.specificity"]];
     $("#kpis").innerHTML = K.filter(([k]) => typeof shown[k] === "number").map(([k, l]) => {
       const v = frac(shown[k]);
-      const shown = k === "roc_auc" ? v.toFixed(3) : (v * 100).toFixed(1) + "%";
-      return `<div class="kpi"><div class="kpi-v" dir="ltr">${shown}</div><div class="kpi-l">${t(l)}</div><div class="kpi-bar"><i style="width:${v * 100}%"></i></div></div>`;
+      const displayValue = k === "roc_auc" ? v.toFixed(3) : (v * 100).toFixed(1) + "%";
+      return `<div class="kpi"><div class="kpi-v" dir="ltr">${displayValue}</div><div class="kpi-l">${t(l)}</div><div class="kpi-bar"><i style="width:${v * 100}%"></i></div></div>`;
     }).join("");
     $("#metrics-sub").textContent = m.test_size ? `${t("p.sub")} (n = ${m.test_size})` : t("p.sub");
 
