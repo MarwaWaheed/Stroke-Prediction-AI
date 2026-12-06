@@ -12,6 +12,13 @@
     return s;
   };
   let current = null, baseline = null, metrics = null, active = null;
+  const THRESHOLD_KEY = "ng-threshold";
+  try {
+    const savedThreshold = Number(localStorage.getItem(THRESHOLD_KEY));
+    if (savedThreshold >= 10 && savedThreshold <= 90) $("#threshold").value = savedThreshold;
+  } catch { /* private browsing may disable local storage */ }
+  const currentThreshold = () => Number($("#threshold").value) / 100;
+  function updateThresholdLabel() { $("#threshold-value").textContent = `${$("#threshold").value}%`; }
 
   function applyLang() {
     const html = document.documentElement;
@@ -26,6 +33,7 @@
     else $("#level-badge").textContent = t("r.none");
     if (baseline) stampTime(baseline.ts);
     renderHistory();
+    updateThresholdLabel();
     if (metrics) renderMetrics(metrics);
     placeAll(); moveInd(active); centerGlyph();
     requestAnimationFrame(() => { placeAll(); moveInd(active); });
@@ -256,7 +264,8 @@
 
   async function predict(data) {
     const r = await fetch("/api/predict", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...data, threshold: currentThreshold() }),
     });
     const res = await r.json();
     if (!r.ok) { const e = new Error(res.error || "error"); e.status = r.status; throw e; }
@@ -278,6 +287,12 @@
       } catch (ex) { /* the Analyze button reports errors */ }
     }, 220);
   }
+  $("#threshold").addEventListener("input", () => {
+    updateThresholdLabel();
+    try { localStorage.setItem(THRESHOLD_KEY, $("#threshold").value); } catch { /* optional preference */ }
+    changed();
+    if (metrics) renderMetrics(metrics);
+  });
 
   function resetResult() {
     card.dataset.state = "idle";
@@ -285,6 +300,8 @@
     cancelAnimationFrame(counter);
     $("#pct").textContent = "0.0";
     $("#level-badge").textContent = t("r.none");
+    $("#decision").textContent = "";
+    $("#decision-threshold").textContent = "";
     $("#delta").textContent = "";
     $("#sb-ghost").classList.remove("on");
     $("#result-sub").textContent = t("r.disclaimer");
@@ -322,6 +339,10 @@
     card.dataset.state = res.level;
     card.classList.toggle("is-live", !!baseline);
     $("#level-badge").textContent = t("lvl." + res.level);
+    const appliedThreshold = Number.isFinite(res.threshold) ? res.threshold : currentThreshold();
+    const decision = Number.isFinite(res.threshold) ? res.prediction : Number(p / 100 >= appliedThreshold);
+    $("#decision").textContent = t(decision ? "r.positive" : "r.negative");
+    $("#decision-threshold").textContent = `${t("assess.threshold")}: ${(appliedThreshold * 100).toFixed(0)}%`;
     $("#sb-marker").style.left = p + "%";
     if (quiet) { cancelAnimationFrame(counter); $("#pct").textContent = p.toFixed(1); } else countTo(p);
     brain.setRisk(p / 100);
@@ -536,9 +557,13 @@
 
   function renderMetrics(m) {
     const frac = (v) => (v <= 1 ? v : v / 100);
+    const threshold = currentThreshold();
+    const activeMetrics = [...(m.thresholds || [])].sort((a, b) =>
+      Math.abs(a.threshold - threshold) - Math.abs(b.threshold - threshold))[0] || m;
+    const shown = { ...m, ...activeMetrics };
     const K = [["recall", "p.recall"], ["roc_auc", "p.auc"], ["accuracy", "p.accuracy"], ["precision", "p.precision"], ["f1", "p.f1"], ["specificity", "p.specificity"]];
-    $("#kpis").innerHTML = K.filter(([k]) => typeof m[k] === "number").map(([k, l]) => {
-      const v = frac(m[k]);
+    $("#kpis").innerHTML = K.filter(([k]) => typeof shown[k] === "number").map(([k, l]) => {
+      const v = frac(shown[k]);
       const shown = k === "roc_auc" ? v.toFixed(3) : (v * 100).toFixed(1) + "%";
       return `<div class="kpi"><div class="kpi-v" dir="ltr">${shown}</div><div class="kpi-l">${t(l)}</div><div class="kpi-bar"><i style="width:${v * 100}%"></i></div></div>`;
     }).join("");
@@ -563,7 +588,7 @@
     $("#auc").textContent = typeof m.roc_auc === "number" ? `AUC ${frac(m.roc_auc).toFixed(3)}` : "";
 
     // confusion matrix [[tn, fp], [fn, tp]]
-    const cm = m.confusion_matrix;
+    const cm = shown.confusion_matrix;
     if (Array.isArray(cm) && cm.length === 2) {
       const [[tn, fp], [fn, tp]] = cm, tot = tn + fp + fn + tp || 1;
       const cell = (v, key, cls) => `<div class="cm-cell ${cls}" style="--a:${(0.15 + 0.85 * (v / tot)).toFixed(3)}"><b dir="ltr">${v}</b><span>${t(key)}</span></div>`;
@@ -573,6 +598,39 @@
         <span class="cm-h side">${t("p.actual")}: ${t("p.stroke")}</span>${cell(fn, "p.fn", "bad")}${cell(tp, "p.tp", "good")}`;
       $(".cm").hidden = false;
     } else $(".cm").hidden = true;
+
+    if (Array.isArray(shown.confusion_matrix)) {
+      const [[tn, fp], [fn, tp]] = shown.confusion_matrix;
+      $("#metrics-threshold-note").textContent = t("p.thresholdPrefix", {
+        threshold: Math.round(threshold * 100), caught: tp, positive: tp + fn, missed: fn, alarms: fp,
+      });
+      $("#threshold-stats").innerHTML = [
+        ["p.recall", shown.recall], ["p.precision", shown.precision], ["p.f1", shown.f1], ["p.specificity", shown.specificity],
+      ].map(([label, value]) => `<div><b dir="ltr">${(frac(value) * 100).toFixed(1)}%</b><span>${t(label)}</span></div>`).join("");
+    }
+
+    if (m.baseline) {
+      const comparison = [["p.accuracy", "accuracy"], ["p.recall", "recall"], ["p.precision", "precision"], ["p.f1", "f1"], ["p.auc", "roc_auc"]];
+      $("#comparison-head").innerHTML = `<tr><th>${t("p.metric")}</th><th>${t("p.model")}</th><th>${t("p.baseline")}</th></tr>`;
+      $("#comparison-body").innerHTML = comparison.map(([label, key]) => {
+        const fmt = (v) => key === "roc_auc" ? frac(v).toFixed(3) : `${(frac(v) * 100).toFixed(1)}%`;
+        return `<tr><th>${t(label)}</th><td dir="ltr">${fmt(shown[key])}</td><td dir="ltr">${fmt(m.baseline[key])}</td></tr>`;
+      }).join("");
+    }
+
+    const fairnessRows = [];
+    for (const [kind, groups] of [[t("p.age"), m.fairness?.age || []], [t("p.gender"), m.fairness?.gender || []]]) {
+      for (const g of groups) fairnessRows.push(`<tr><th>${kind} · ${g.label}</th><td dir="ltr">${g.n}</td><td dir="ltr">${g.positive_cases}</td><td dir="ltr">${(frac(g.recall) * 100).toFixed(1)}%</td><td dir="ltr">${(frac(g.false_positive_rate) * 100).toFixed(1)}%</td></tr>`);
+    }
+    $("#fairness-head").innerHTML = `<tr><th>${t("p.group")}</th><th>${t("p.n")}</th><th>${t("p.positiveCases")}</th><th>${t("p.recall")}</th><th>${t("p.fpr")}</th></tr>`;
+    $("#fairness-body").innerHTML = fairnessRows.join("");
+
+    const featureNames = { age: "fx.age", hypertension: "fx.hypertension", heart_disease: "fx.heart_disease", avg_glucose_level: "fx.avg_glucose_level", bmi: "fx.bmi" };
+    $("#importance-list").innerHTML = (m.feature_importance || []).map((item) => {
+      const label = featureNames[item.feature] ? t(featureNames[item.feature]) : item.feature.replaceAll("_", " ");
+      return `<div class="importance-item"><span>${label}</span><i><b style="width:${(item.importance * 100).toFixed(1)}%"></b></i><strong dir="ltr">${(item.importance * 100).toFixed(1)}%</strong></div>`;
+    }).join("");
+    if (m.evaluation) $("#evaluation-note").textContent = t("p.evalNote", { n: m.test_size, rows: m.evaluation.dataset_rows });
   }
 
   /* ================= model: slab stack ================= */
@@ -637,3 +695,4 @@
   applyLang();
   changed();
 })();
+
