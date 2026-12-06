@@ -177,6 +177,12 @@
             </div>
           </fieldset>
 
+          <div class="threshold-control">
+            <div class="threshold-head"><label for="threshold" data-i18n="assess.threshold">Decision threshold</label><output id="threshold-value" for="threshold">60%</output></div>
+            <input id="threshold" type="range" min="10" max="90" step="5" value="60" aria-describedby="threshold-help" />
+            <p id="threshold-help" data-i18n="assess.thresholdHelp">Lower values catch more cases but create more false alarms. This changes the classification, not the probability.</p>
+          </div>
+
           <div class="form-actions">
             <button type="button" class="btn btn-ghost" id="reset" data-i18n="a.clear">Clear form</button>
             <button type="submit" class="btn btn-solid btn-lg" id="submit">
@@ -213,7 +219,9 @@
           <div class="result-body" id="result-body">
             <p class="live-note" data-i18n="r.livenote">Keep editing the form: the result updates instantly, compared with your last analysis.</p>
             <p class="verdict" id="verdict"></p>
+            <div class="decision-row"><b id="decision"></b><span id="decision-threshold"></span></div>
             <h3 data-i18n="r.moves">What moves the number</h3>
+            <p class="factor-note" data-i18n="r.factorNote">Each bar is a one-factor what-if comparison against a reference profile. It does not show causation.</p>
             <div class="factors" id="factors"></div>
             <h3 data-i18n="r.next">Next steps</h3>
             <ul class="recs" id="recs"></ul>
@@ -276,6 +284,29 @@
           <figcaption data-i18n="p.cm">Confusion matrix</figcaption>
         </figure>
       </div>
+      <div class="analysis-panels">
+        <article class="analysis-panel threshold-panel">
+          <h3 data-i18n="p.thresholdTitle">Threshold trade-off</h3>
+          <p id="metrics-threshold-note"></p>
+          <div class="threshold-stats" id="threshold-stats"></div>
+        </article>
+        <article class="analysis-panel">
+          <h3 data-i18n="p.compareTitle">Model vs simple baseline</h3>
+          <p data-i18n="p.compareNote">The baseline always predicts “no stroke”; accuracy alone hides missed cases.</p>
+          <div class="table-scroll"><table class="analysis-table"><thead id="comparison-head"></thead><tbody id="comparison-body"></tbody></table></div>
+        </article>
+        <article class="analysis-panel">
+          <h3 data-i18n="p.fairTitle">Performance by group</h3>
+          <p data-i18n="p.fairNote">Descriptive checks on the held-out sample. Small positive counts make group rates unstable.</p>
+          <div class="table-scroll"><table class="analysis-table"><thead id="fairness-head"></thead><tbody id="fairness-body"></tbody></table></div>
+        </article>
+        <article class="analysis-panel">
+          <h3 data-i18n="p.importanceTitle">Features the model relied on</h3>
+          <p data-i18n="p.importanceNote">Built-in tree importance is global, not an explanation of an individual prediction.</p>
+          <div id="importance-list" class="importance-list"></div>
+        </article>
+      </div>
+      <p class="evaluation-note" id="evaluation-note"></p>
     </section>
 
     <!-- ============ TEAM ============ -->
@@ -342,3 +373,4 @@
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
+
