@@ -180,7 +180,7 @@
   };
   const paint = (r) => r.style.setProperty("--p", ((r.value - r.min) / (r.max - r.min)) * 100 + "%");
   Object.values(ranges).forEach(({ r, n }) => {
-    r.addEventListener("input", () => { n.value = r.value; paint(r); tags(); changed(); });
+    r.addEventListener("input", () => { n.value = r.value; paint(r); changed(); });
     n.addEventListener("input", () => {
       if (n.value === "") return;
       r.value = Math.min(Math.max(+n.value, +r.min), +r.max);
@@ -191,18 +191,6 @@
   });
   function setRange(key, v) { const { r, n } = ranges[key]; r.value = v; n.value = v; paint(r); }
   ["#hypertension", "#heart_disease", "#work_type"].forEach((s) => $(s).addEventListener("change", changed));
-
-  function tag(el, key, cls) { el.textContent = t(key); el.className = "tag " + cls; }
-  function tags() {
-    const g = +ranges.glucose.n.value, b = +ranges.bmi.n.value;
-    if (g < 100) tag($("#glu-tag"), "tag.normal", "ok");
-    else if (g < 126) tag($("#glu-tag"), "tag.pre", "warn");
-    else tag($("#glu-tag"), "tag.diab", "bad");
-    if (b < 18.5) tag($("#bmi-tag"), "tag.under", "warn");
-    else if (b < 25) tag($("#bmi-tag"), "tag.healthy", "ok");
-    else if (b < 30) tag($("#bmi-tag"), "tag.over", "warn");
-    else tag($("#bmi-tag"), "tag.obese", "bad");
-  }
 
   $("#bmi-calc-btn").addEventListener("click", () => {
     const box = $("#bmi-calc");
@@ -608,8 +596,9 @@
     }
 
     const fairnessRows = [];
+    const groupLabels = { "<40": "p.ageUnder40", "40–59": "p.age4059", "60+": "p.age60plus", Female: "p.female", Male: "p.male" };
     for (const [kind, groups] of [[t("p.age"), m.fairness?.age || []], [t("p.gender"), m.fairness?.gender || []]]) {
-      for (const g of groups) fairnessRows.push(`<tr><th>${kind} · ${g.label}</th><td dir="ltr">${g.n}</td><td dir="ltr">${g.positive_cases}</td><td dir="ltr">${(frac(g.recall) * 100).toFixed(1)}%</td><td dir="ltr">${(frac(g.false_positive_rate) * 100).toFixed(1)}%</td></tr>`);
+      for (const g of groups) fairnessRows.push(`<tr><th>${kind} · ${groupLabels[g.label] ? t(groupLabels[g.label]) : g.label}</th><td dir="ltr">${g.n}</td><td dir="ltr">${g.positive_cases}</td><td dir="ltr">${(frac(g.recall) * 100).toFixed(1)}%</td><td dir="ltr">${(frac(g.false_positive_rate) * 100).toFixed(1)}%</td></tr>`);
     }
     $("#fairness-head").innerHTML = `<tr><th>${t("p.group")}</th><th>${t("p.n")}</th><th>${t("p.positiveCases")}</th><th>${t("p.recall")}</th><th>${t("p.fpr")}</th></tr>`;
     $("#fairness-body").innerHTML = fairnessRows.join("");
