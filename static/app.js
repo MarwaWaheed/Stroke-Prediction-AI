@@ -319,20 +319,6 @@
     counter = requestAnimationFrame(step);
   }
 
-  function recommendations(d) {
-    const r = [];
-    if (d.hypertension) r.push("rec.hyp");
-    if (d.heart_disease) r.push("rec.heart");
-    if (d.avg_glucose_level >= 126) r.push("rec.glu.high");
-    else if (d.avg_glucose_level >= 100) r.push("rec.glu.pre");
-    if (d.bmi >= 30) r.push("rec.bmi.obese");
-    else if (d.bmi >= 25) r.push("rec.bmi.over");
-    if (d.smoking_status === "smokes") r.push("rec.smoke");
-    if (d.age >= 60) r.push("rec.age");
-    if (!r.length) r.push("rec.none");
-    return r.map((k) => t(k));
-  }
-
   function render(res, data, { live = false, quiet = false } = {}) {
     current = { res, data };
     const p = res.probability;
@@ -379,7 +365,6 @@
         else setTimeout(() => (row.querySelector("i").style.width = w), 60 + i * 90);
       });
     }
-    $("#recs").innerHTML = recommendations(data).map((s) => `<li>${s}</li>`).join("");
   }
 
   const clock = (ts) => new Date(ts).toLocaleTimeString(lang === "ar" ? "ar-EG" : [], { hour: "2-digit", minute: "2-digit" });
@@ -532,7 +517,6 @@
         <table class="rp-table">${FIELDS.map(([k, l]) => `<tr><th>${t(l)}</th><td>${fmt(k, data[k])}</td></tr>`).join("")}</table>
       </section>
       <section><h2>${t("rp.factors")}</h2><ul class="rp-factors">${factors}</ul></section>
-      <section><h2>${t("rp.recs")}</h2><ul class="rp-recs">${recommendations(data).map((s) => `<li>${s}</li>`).join("")}</ul></section>
       <footer class="rp-foot">${t("rp.note")}</footer>`;
     window.print();
   });
@@ -561,13 +545,13 @@
     const activeMetrics = [...(m.thresholds || [])].sort((a, b) =>
       Math.abs(a.threshold - threshold) - Math.abs(b.threshold - threshold))[0] || m;
     const shown = { ...m, ...activeMetrics };
-    const K = [["recall", "p.recall"], ["roc_auc", "p.auc"], ["accuracy", "p.accuracy"], ["precision", "p.precision"], ["f1", "p.f1"], ["specificity", "p.specificity"]];
+    const K = [["recall", "p.recall"], ["precision", "p.precision"], ["f1", "p.f1"], ["roc_auc", "p.auc"]];
     $("#kpis").innerHTML = K.filter(([k]) => typeof shown[k] === "number").map(([k, l]) => {
       const v = frac(shown[k]);
       const displayValue = k === "roc_auc" ? v.toFixed(3) : (v * 100).toFixed(1) + "%";
       return `<div class="kpi"><div class="kpi-v" dir="ltr">${displayValue}</div><div class="kpi-l">${t(l)}</div><div class="kpi-bar"><i style="width:${v * 100}%"></i></div></div>`;
     }).join("");
-    $("#metrics-sub").textContent = m.test_size ? `${t("p.sub")} (n = ${m.test_size})` : t("p.sub");
+    $("#metrics-sub").textContent = t("p.sub", { n: m.evaluation?.dataset_rows || m.evaluation_size, prevalence: (frac(m.prevalence) * 100).toFixed(1) });
 
     // ROC curve
     const svg = $("#roc-svg"), P = 24, W = 300 - P * 2;
@@ -587,6 +571,23 @@
     if (rocFig) rocFig.hidden = !path && typeof m.roc_auc !== "number";
     $("#auc").textContent = typeof m.roc_auc === "number" ? `AUC ${frac(m.roc_auc).toFixed(3)}` : "";
 
+    const prSvg = $("#pr-svg"), prCurve = m.pr_curve;
+    let prPath = "";
+    if (prCurve && Array.isArray(prCurve.recall) && Array.isArray(prCurve.precision)) {
+      prPath = prCurve.recall.map((r, i) => `${i ? "L" : "M"}${(P + r * W).toFixed(1)},${(P + (1 - prCurve.precision[i]) * W).toFixed(1)}`).join(" ");
+    }
+    const prevalence = frac(m.prevalence || 0), baselineY = P + (1 - prevalence) * W;
+    prSvg.innerHTML = `<rect x="${P}" y="${P}" width="${W}" height="${W}" class="roc-frame"/>
+      <g class="roc-grid">${grid}</g>
+      <line x1="${P}" y1="${baselineY}" x2="${P + W}" y2="${baselineY}" class="pr-baseline"/>
+      ${prPath ? `<path d="${prPath}" class="pr-line"/>` : ""}
+      <text x="${P + W / 2}" y="${P + W + 18}" class="roc-ax" text-anchor="middle">Recall</text>
+      <text x="${P - 10}" y="${P + W / 2}" class="roc-ax" text-anchor="middle" transform="rotate(-90 ${P - 10} ${P + W / 2})">Precision</text>`;
+    const prFig = prSvg.closest("figure");
+    if (prFig) prFig.hidden = !prPath;
+    $("#average-precision").textContent = typeof m.average_precision === "number" ? `AP ${frac(m.average_precision).toFixed(3)}` : "";
+
+
     if (Array.isArray(shown.confusion_matrix)) {
       const [[tn, fp], [fn, tp]] = shown.confusion_matrix;
       $("#metrics-threshold-note").textContent = t("p.thresholdPrefix", {
@@ -598,10 +599,10 @@
     }
 
     if (m.baseline) {
-      const comparison = [["p.accuracy", "accuracy"], ["p.recall", "recall"], ["p.precision", "precision"], ["p.f1", "f1"], ["p.auc", "roc_auc"]];
+      const comparison = [["p.accuracy", "accuracy"], ["p.recall", "recall"], ["p.precision", "precision"], ["p.f1", "f1"], ["p.auc", "roc_auc"], ["p.ap", "average_precision"]];
       $("#comparison-head").innerHTML = `<tr><th>${t("p.metric")}</th><th>${t("p.model")}</th><th>${t("p.baseline")}</th></tr>`;
       $("#comparison-body").innerHTML = comparison.map(([label, key]) => {
-        const fmt = (v) => key === "roc_auc" ? frac(v).toFixed(3) : `${(frac(v) * 100).toFixed(1)}%`;
+        const fmt = (v) => ["roc_auc", "average_precision"].includes(key) ? frac(v).toFixed(3) : `${(frac(v) * 100).toFixed(1)}%`;
         return `<tr><th>${t(label)}</th><td dir="ltr">${fmt(shown[key])}</td><td dir="ltr">${fmt(m.baseline[key])}</td></tr>`;
       }).join("");
     }
@@ -613,22 +614,23 @@
     $("#fairness-head").innerHTML = `<tr><th>${t("p.group")}</th><th>${t("p.n")}</th><th>${t("p.positiveCases")}</th><th>${t("p.recall")}</th><th>${t("p.fpr")}</th></tr>`;
     $("#fairness-body").innerHTML = fairnessRows.join("");
 
-    const featureNames = { age: "fx.age", hypertension: "fx.hypertension", heart_disease: "fx.heart_disease", avg_glucose_level: "fx.avg_glucose_level", bmi: "fx.bmi" };
+    const featureNames = { age: "fx.age", hypertension: "fx.hypertension", heart_disease: "fx.heart_disease", avg_glucose_level: "fx.avg_glucose_level", bmi: "fx.bmi", gender: "fx.gender", ever_married: "fx.everMarried", work_type: "fx.workType", Residence_type: "fx.residence", smoking_status: "fx.smoking_status" };
     $("#importance-list").innerHTML = (m.feature_importance || []).map((item) => {
       const label = featureNames[item.feature] ? t(featureNames[item.feature]) : item.feature.replaceAll("_", " ");
       return `<div class="importance-item"><span>${label}</span><i><b style="width:${(item.importance * 100).toFixed(1)}%"></b></i><strong dir="ltr">${(item.importance * 100).toFixed(1)}%</strong></div>`;
     }).join("");
-    if (m.evaluation) $("#evaluation-note").textContent = t("p.evalNote", { n: m.test_size, rows: m.evaluation.dataset_rows });
+    if (m.evaluation) $("#evaluation-note").textContent = t("p.evalNote", { folds: m.evaluation.outer_folds, inner: m.evaluation.inner_folds, rows: m.evaluation.dataset_rows, ap: m.evaluation.average_precision_fold_mean.toFixed(3), apSd: m.evaluation.average_precision_fold_std.toFixed(3), auc: m.evaluation.roc_auc_fold_mean.toFixed(3), aucSd: m.evaluation.roc_auc_fold_std.toFixed(3) });
     const cardStats = $("#model-card-stats");
     if (cardStats) {
       const cardValues = [
         [m.evaluation?.dataset_rows, "p.datasetRows"],
-        [m.test_size, "p.heldOutRows"],
-        [m.positive_cases, "p.testStrokeCases"],
+        [m.positive_cases, "p.strokeCases"],
+        [m.prevalence, "p.prevalence"],
       ].filter(([value]) => typeof value === "number");
-      cardStats.innerHTML = cardValues.map(([value, label]) =>
-        `<div class="model-card-stat"><strong dir="ltr">${value.toLocaleString("en-US")}</strong><span>${t(label)}</span></div>`
-      ).join("");
+      cardStats.innerHTML = cardValues.map(([value, label]) => {
+        const display = label === "p.prevalence" ? `${(frac(value) * 100).toFixed(1)}%` : value.toLocaleString("en-US");
+        return `<div class="model-card-stat"><strong dir="ltr">${display}</strong><span>${t(label)}</span></div>`;
+      }).join("");
     }
   }
 
