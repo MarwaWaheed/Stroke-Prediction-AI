@@ -4,7 +4,7 @@ An educational Flask web app for exploring stroke prediction with a lightweight,
 
 ## What it includes
 - Interactive patient examples and an adjustable classification threshold.
-- Held-out metrics, confusion matrix, ROC curve, majority-class baseline, descriptive age/gender checks, and global feature importance.
+- Held-out metrics, ROC curve, threshold trade-off, majority-class baseline, descriptive age/gender checks, global feature importance, and a model card explaining evaluation limits.
 - One-factor what-if comparisons. These are model comparisons, not causal or clinical explanations.
 
 ## Deploy on Render
