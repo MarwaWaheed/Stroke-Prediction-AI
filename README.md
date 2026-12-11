@@ -1,4 +1,4 @@
-# Stroke Prediction AI — NeuroGuard
+# NeuroGuard — Stroke Risk Prediction with Machine Learning
 
 An educational Flask app demonstrating an imbalanced classification workflow for stroke prediction.
 
