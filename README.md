@@ -1,5 +1,7 @@
 # NeuroGuard — Stroke Risk Prediction with Machine Learning
 
+🌐 **Live website: [stroke-prediction-ai.vercel.app](https://stroke-prediction-ai.vercel.app/)**
+
 An educational Flask app demonstrating an imbalanced classification workflow for stroke prediction.
 
 ## What it includes
