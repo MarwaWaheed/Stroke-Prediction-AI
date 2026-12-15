@@ -824,3 +824,6 @@ figcaption b { color: var(--film); font-weight: 600; }
   .rp-foot { margin-top: 24px; padding-top: 10px; border-top: 1px solid #ccc; font-size: 9.5pt; color: #666; }
 }
 
+
+/* animated background canvas (static/bg.js) */
+.bg-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
