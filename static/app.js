@@ -556,7 +556,7 @@
       <rect x="${P}" y="${P}" width="${W}" height="${W}" class="roc-frame"/>
       <g class="roc-grid">${grid}</g>
       <line x1="${P}" y1="${P + W}" x2="${P + W}" y2="${P}" class="roc-chance"/>
-      ${path ? `<path d="${path} L${P + W},${P + W} L${P},${P + W} Z" class="roc-area"/><path d="${path}" class="roc-line"/>` : ""}
+      ${path ? `<path d="${path} L${P + W},${P + W} L${P},${P + W} Z" class="roc-area"/><path d="${path}" class="roc-line" pathLength="1"/>` : ""}
       <text x="${P + W / 2}" y="${P + W + 18}" class="roc-ax" text-anchor="middle">FPR</text>
       <text x="${P - 10}" y="${P + W / 2}" class="roc-ax" text-anchor="middle" transform="rotate(-90 ${P - 10} ${P + W / 2})">TPR</text>`;
     const rocFig = svg.closest("figure");
@@ -572,7 +572,7 @@
     prSvg.innerHTML = `<rect x="${P}" y="${P}" width="${W}" height="${W}" class="roc-frame"/>
       <g class="roc-grid">${grid}</g>
       <line x1="${P}" y1="${baselineY}" x2="${P + W}" y2="${baselineY}" class="pr-baseline"/>
-      ${prPath ? `<path d="${prPath}" class="pr-line"/>` : ""}
+      ${prPath ? `<path d="${prPath}" class="pr-line" pathLength="1"/>` : ""}
       <text x="${P + W / 2}" y="${P + W + 18}" class="roc-ax" text-anchor="middle">Recall</text>
       <text x="${P - 10}" y="${P + W / 2}" class="roc-ax" text-anchor="middle" transform="rotate(-90 ${P - 10} ${P + W / 2})">Precision</text>`;
     const prFig = prSvg.closest("figure");
@@ -625,6 +625,58 @@
         return `<div class="model-card-stat"><strong dir="ltr">${display}</strong><span>${t(label)}</span></div>`;
       }).join("");
     }
+  }
+
+  /* ================= scroll animations ================= */
+  // Blocks rise into view once, in a short stagger. The performance section
+  // also plays once: curves draw, bars grow and the numbers count up.
+  if (!reduced && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-anim");
+    const groups = [
+      "#assess > h2, #assess > p",
+      ".model-copy h2, .model-copy > p", ".layers li",
+      "#metrics > h2, .metrics-sub", ".metrics-grid > *", ".analysis-panel", ".evaluation-note",
+      "#team > h2", ".person",
+    ];
+    const rv = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("in"); rv.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    groups.forEach((sel) => $$(sel).forEach((el, i) => {
+      el.classList.add("rv");
+      el.style.setProperty("--i", Math.min(i, 6));
+      rv.observe(el);
+    }));
+
+    const countUp = () => $$("#kpis .kpi-v").forEach((el) => {
+      const final = el.textContent, m = final.match(/^([\d.]+)(%?)$/);
+      if (!m) return;
+      const target = parseFloat(m[1]), dec = (m[1].split(".")[1] || "").length, t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / 1300), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = k < 1 ? (target * e).toFixed(dec) + m[2] : final;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    const metricsSec = $("#metrics");
+    new IntersectionObserver(([en], obs) => {
+      if (!en.isIntersecting) return;
+      obs.disconnect();
+      metricsSec.classList.add("play");
+      countUp();
+      setTimeout(() => metricsSec.classList.remove("play"), 3200);
+    }, { threshold: 0.2 }).observe(metricsSec);
+  }
+
+  /* ================= card spotlight: a soft light follows the pointer ================= */
+  if (fine && !reduced) {
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest && e.target.closest(".panel, .kpi, .analysis-panel, .stat-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
   }
 
   /* ================= model: slab stack ================= */
