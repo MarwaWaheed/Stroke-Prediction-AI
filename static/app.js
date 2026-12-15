@@ -11,7 +11,7 @@
     if (vars) for (const k in vars) s = s.replace(`{${k}}`, vars[k]);
     return s;
   };
-  let current = null, baseline = null, metrics = null, active = null;
+  let current = null, baseline = null, active = null;
   const THRESHOLD_KEY = "ng-threshold";
   try {
     const savedThreshold = Number(localStorage.getItem(THRESHOLD_KEY));
@@ -39,7 +39,6 @@
     if (baseline) stampTime(baseline.ts);
     renderHistory();
     updateThresholdLabel();
-    if (metrics) renderMetrics(metrics);
     placeAll(); moveInd(active); centerGlyph();
     requestAnimationFrame(() => { placeAll(); moveInd(active); });
   }
@@ -134,7 +133,7 @@
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   // the hero is observed too: when it crosses the middle line, no link is active
-  ["hero", "assess", "model", "metrics", "team"].forEach((id) => secObs.observe(document.getElementById(id)));
+  ["hero", "assess", "model", "team"].forEach((id) => secObs.observe(document.getElementById(id)));
 
   let ticking = false;
   addEventListener("scroll", () => {
@@ -280,7 +279,6 @@
     updateThresholdLabel();
     try { localStorage.setItem(THRESHOLD_KEY, $("#threshold").value); } catch { /* optional preference */ }
     changed();
-    if (metrics) renderMetrics(metrics);
   });
 
   function resetResult() {
@@ -510,109 +508,13 @@
     window.print();
   });
 
-  /* ================= performance section (metrics.json) ================= */
-  fetch("/metrics.json", { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((m) => {
-      const ok = m && ["accuracy", "recall", "precision", "roc_auc"].some((k) => typeof m[k] === "number");
-      if (!ok) return;
-      metrics = m;
-      $("#metrics").hidden = false;
-      if (!links.querySelector('[data-sec="metrics"]')) {
-        const a = document.createElement("a");
-        a.href = "#metrics"; a.dataset.sec = "metrics"; a.dataset.i18n = "nav.metrics"; a.textContent = t("nav.metrics");
-        links.insertBefore(a, links.querySelector('[data-sec="team"]'));
-        navAs = [...links.querySelectorAll("a")];
-      }
-      renderMetrics(m);
-    })
-    .catch(() => {});
-
-  function renderMetrics(m) {
-    const frac = (v) => (v <= 1 ? v : v / 100);
-    const threshold = currentThreshold();
-    const activeMetrics = [...(m.thresholds || [])].sort((a, b) =>
-      Math.abs(a.threshold - threshold) - Math.abs(b.threshold - threshold))[0] || m;
-    const shown = { ...m, ...activeMetrics };
-    const K = [["recall", "p.recall"], ["precision", "p.precision"], ["f1", "p.f1"], ["roc_auc", "p.auc"]];
-    $("#kpis").innerHTML = K.filter(([k]) => typeof shown[k] === "number").map(([k, l]) => {
-      const v = frac(shown[k]);
-      const displayValue = k === "roc_auc" ? v.toFixed(3) : (v * 100).toFixed(1) + "%";
-      return `<div class="kpi"><div class="kpi-v" dir="ltr">${displayValue}</div><div class="kpi-l">${t(l)}</div><div class="kpi-bar"><i style="width:${v * 100}%"></i></div></div>`;
-    }).join("");
-    $("#metrics-sub").textContent = t("p.sub", { n: Number(m.evaluation?.dataset_rows || m.evaluation_size).toLocaleString("en-US"), prevalence: (frac(m.prevalence) * 100).toFixed(1), base: frac(m.prevalence).toFixed(3), ap: frac(m.average_precision).toFixed(3) });
-
-    // ROC curve
-    const svg = $("#roc-svg"), P = 24, W = 300 - P * 2;
-    let path = "";
-    if (m.roc_curve && Array.isArray(m.roc_curve.fpr) && Array.isArray(m.roc_curve.tpr)) {
-      path = m.roc_curve.fpr.map((x, i) => `${i ? "L" : "M"}${(P + x * W).toFixed(1)},${(P + (1 - m.roc_curve.tpr[i]) * W).toFixed(1)}`).join(" ");
-    }
-    const grid = [0.25, 0.5, 0.75].map((g) => `<line x1="${P + g * W}" y1="${P}" x2="${P + g * W}" y2="${P + W}"/><line x1="${P}" y1="${P + g * W}" x2="${P + W}" y2="${P + g * W}"/>`).join("");
-    svg.innerHTML = `<defs><linearGradient id="rocg" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#284eff"/><stop offset=".5" stop-color="#96ec5a"/><stop offset="1" stop-color="#ff2e48"/></linearGradient></defs>
-      <rect x="${P}" y="${P}" width="${W}" height="${W}" class="roc-frame"/>
-      <g class="roc-grid">${grid}</g>
-      <line x1="${P}" y1="${P + W}" x2="${P + W}" y2="${P}" class="roc-chance"/>
-      ${path ? `<path d="${path} L${P + W},${P + W} L${P},${P + W} Z" class="roc-area"/><path d="${path}" class="roc-line" pathLength="1"/>` : ""}
-      <text x="${P + W / 2}" y="${P + W + 18}" class="roc-ax" text-anchor="middle">FPR</text>
-      <text x="${P - 10}" y="${P + W / 2}" class="roc-ax" text-anchor="middle" transform="rotate(-90 ${P - 10} ${P + W / 2})">TPR</text>`;
-    const rocFig = svg.closest("figure");
-    if (rocFig) rocFig.hidden = !path && typeof m.roc_auc !== "number";
-    $("#auc").textContent = typeof m.roc_auc === "number" ? `AUC ${frac(m.roc_auc).toFixed(3)}` : "";
-
-    const prSvg = $("#pr-svg"), prCurve = m.pr_curve;
-    let prPath = "";
-    if (prCurve && Array.isArray(prCurve.recall) && Array.isArray(prCurve.precision)) {
-      prPath = prCurve.recall.map((r, i) => `${i ? "L" : "M"}${(P + r * W).toFixed(1)},${(P + (1 - prCurve.precision[i]) * W).toFixed(1)}`).join(" ");
-    }
-    const prevalence = frac(m.prevalence || 0), baselineY = P + (1 - prevalence) * W;
-    prSvg.innerHTML = `<rect x="${P}" y="${P}" width="${W}" height="${W}" class="roc-frame"/>
-      <g class="roc-grid">${grid}</g>
-      <line x1="${P}" y1="${baselineY}" x2="${P + W}" y2="${baselineY}" class="pr-baseline"/>
-      ${prPath ? `<path d="${prPath}" class="pr-line" pathLength="1"/>` : ""}
-      <text x="${P + W / 2}" y="${P + W + 18}" class="roc-ax" text-anchor="middle">Recall</text>
-      <text x="${P - 10}" y="${P + W / 2}" class="roc-ax" text-anchor="middle" transform="rotate(-90 ${P - 10} ${P + W / 2})">Precision</text>`;
-    const prFig = prSvg.closest("figure");
-    if (prFig) prFig.hidden = !prPath;
-    $("#average-precision").textContent = typeof m.average_precision === "number" ? `AP ${frac(m.average_precision).toFixed(3)}` : "";
-
-
-    if (Array.isArray(shown.confusion_matrix)) {
-      const [[tn, fp], [fn, tp]] = shown.confusion_matrix;
-      $("#metrics-threshold-note").textContent = t("p.thresholdPrefix", {
-        threshold: Math.round(threshold * 100), caught: tp, positive: tp + fn, missed: fn, alarms: fp,
-      });
-      $("#threshold-stats").innerHTML = [
-        ["p.recall", shown.recall], ["p.precision", shown.precision], ["p.f1", shown.f1], ["p.specificity", shown.specificity],
-      ].map(([label, value]) => `<div><b dir="ltr">${(frac(value) * 100).toFixed(1)}%</b><span>${t(label)}</span></div>`).join("");
-    }
-
-    if (m.baseline) {
-      const comparison = [["p.accuracy", "accuracy"], ["p.recall", "recall"], ["p.precision", "precision"], ["p.f1", "f1"], ["p.auc", "roc_auc"], ["p.ap", "average_precision"]];
-      $("#comparison-head").innerHTML = `<tr><th>${t("p.metric")}</th><th>${t("p.model")}</th><th>${t("p.baseline")}</th></tr>`;
-      $("#comparison-body").innerHTML = comparison.map(([label, key]) => {
-        const fmt = (v) => ["roc_auc", "average_precision"].includes(key) ? frac(v).toFixed(3) : `${(frac(v) * 100).toFixed(1)}%`;
-        return `<tr><th>${t(label)}</th><td dir="ltr">${fmt(shown[key])}</td><td dir="ltr">${fmt(m.baseline[key])}</td></tr>`;
-      }).join("");
-    }
-
-    const featureNames = { age: "fx.age", hypertension: "fx.hypertension", heart_disease: "fx.heart_disease", avg_glucose_level: "fx.avg_glucose_level", bmi: "fx.bmi", gender: "fx.gender", ever_married: "fx.everMarried", work_type: "fx.workType", Residence_type: "fx.residence", smoking_status: "fx.smoking_status" };
-    $("#importance-list").innerHTML = (m.feature_importance || []).map((item) => {
-      const label = featureNames[item.feature] ? t(featureNames[item.feature]) : item.feature.replaceAll("_", " ");
-      return `<div class="importance-item"><span>${label}</span><i><b style="width:${(item.importance * 100).toFixed(1)}%"></b></i><strong dir="ltr">${(item.importance * 100).toFixed(1)}%</strong></div>`;
-    }).join("");
-    if (m.evaluation) $("#evaluation-note").textContent = t("p.evalNote", { folds: m.evaluation.outer_folds, inner: m.evaluation.inner_folds, rows: m.evaluation.dataset_rows, ap: m.evaluation.average_precision_fold_mean.toFixed(3), apSd: m.evaluation.average_precision_fold_std.toFixed(3), auc: m.evaluation.roc_auc_fold_mean.toFixed(3), aucSd: m.evaluation.roc_auc_fold_std.toFixed(3) });
-  }
-
   /* ================= scroll animations ================= */
-  // Blocks rise into view once, in a short stagger. The performance section
-  // also plays once: curves draw, bars grow and the numbers count up.
+  // Blocks rise into view once, in a short stagger.
   if (!reduced && "IntersectionObserver" in window) {
     document.documentElement.classList.add("js-anim");
     const groups = [
       "#assess > h2, #assess > p",
       ".model-copy h2, .model-copy > p", ".layers li",
-      "#metrics > h2, .metrics-sub", ".metrics-grid > *", ".analysis-panel", ".evaluation-note",
       "#team > h2", ".person",
     ];
     const rv = new IntersectionObserver((entries) => entries.forEach((en) => {
@@ -623,26 +525,6 @@
       el.style.setProperty("--i", Math.min(i, 6));
       rv.observe(el);
     }));
-
-    const countUp = () => $$("#kpis .kpi-v").forEach((el) => {
-      const final = el.textContent, m = final.match(/^([\d.]+)(%?)$/);
-      if (!m) return;
-      const target = parseFloat(m[1]), dec = (m[1].split(".")[1] || "").length, t0 = performance.now();
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / 1300), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = k < 1 ? (target * e).toFixed(dec) + m[2] : final;
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-    const metricsSec = $("#metrics");
-    new IntersectionObserver(([en], obs) => {
-      if (!en.isIntersecting) return;
-      obs.disconnect();
-      metricsSec.classList.add("play");
-      countUp();
-      setTimeout(() => metricsSec.classList.remove("play"), 3200);
-    }, { threshold: 0.2 }).observe(metricsSec);
   }
 
   /* ================= model: slab stack ================= */

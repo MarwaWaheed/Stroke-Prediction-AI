@@ -7,9 +7,7 @@ An educational Flask app demonstrating an imbalanced classification workflow for
 ## What it includes
 
 - Interactive example inputs and a tunable model-score threshold.
-- Out-of-fold metrics from nested stratified 5-fold cross-validation; settings are selected inside each outer training fold using 3-fold average-precision search.
-- ROC and Precision–Recall curves, with Average Precision compared to the positive-class prevalence baseline.
-- Threshold trade-offs, a majority-class baseline, descriptive subgroup checks, grouped feature importance, and a model card.
+- Out-of-fold metrics from nested stratified 5-fold cross-validation; settings are selected inside each outer training fold using 3-fold average-precision search. They are written to `static/metrics.json` and explained on the `/report` page.
 - One-factor what-if comparisons, explicitly described as non-causal model comparisons.
 
 ## Evaluation and limits
