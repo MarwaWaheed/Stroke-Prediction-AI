@@ -1,0 +1,88 @@
+/* ==========================================================
+   Project report page (/report): the project as an ordered story,
+   each step = a short explanation + the questions about it.
+   Reuses the tokens in style.css.
+   ========================================================== */
+html[lang="en"] [data-l="ar"], html[lang="ar"] [data-l="en"] { display: none !important; }
+
+.doc-bar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px clamp(20px, 4vw, 48px);
+  background: rgba(6, 9, 18, 0.86); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.doc-bar .logo { margin-inline-end: auto; }
+.doc-bar .back { color: var(--slate); text-decoration: none; font-size: 14px; font-weight: 500; }
+.doc-bar .back:hover { color: var(--film); }
+.doc-bar .lang { position: static; }
+.quiz-btn { font: inherit; font-size: 13px; font-weight: 500; color: var(--p-cyan); background: transparent;
+  border: 1px solid var(--line-2); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.quiz-btn:hover, .quiz-btn[aria-pressed="true"] { background: rgba(24, 196, 214, .1); border-color: var(--p-cyan); }
+
+.doc { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px) 96px;
+  display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; }
+.doc-toc { position: sticky; top: 84px; align-self: start; padding-top: 72px; }
+.doc-toc b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+[lang="ar"] .doc-toc b { letter-spacing: 0; }
+.doc-toc ol { list-style: none; display: grid; gap: 2px; }
+.doc-toc a { display: block; padding: 6px 10px; border-radius: 10px; color: var(--slate); text-decoration: none; font-size: 14px; }
+.doc-toc a:hover, .doc-toc a.on { color: var(--film); background: var(--deck); }
+
+.doc-main { min-width: 0; width: 100%; max-width: none; margin: 0; padding: 0; }
+.doc-hero { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+.doc-hero .kicker { color: var(--p-cyan); font-size: 13px; font-weight: 500; margin-bottom: 14px; }
+.doc-hero h1 { font-size: clamp(38px, 5.6vw, 66px); font-variation-settings: "wdth" 80; margin-bottom: 18px; }
+[lang="ar"] .doc-hero h1 { line-height: 1.25; }
+.doc-hero p { color: var(--slate); max-width: 62ch; font-size: 17px; }
+
+/* one step of the story */
+.step-sec { position: relative; padding: 52px 0 8px; scroll-margin-top: 72px; }
+.step-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.step-n { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--p-cyan); color: var(--ink); font-weight: 700; font-size: 18px; }
+.step-head h2 { font-size: clamp(26px, 3.2vw, 38px); margin: 0; }
+.step-story { font-size: 17.5px; line-height: 1.7; color: var(--film); max-width: 68ch; margin: 0 0 22px; }
+
+.qas { display: grid; gap: 10px; }
+.qa { background: var(--deck); border-radius: 18px; padding: 16px 20px; }
+.q { display: flex; gap: 12px; align-items: baseline; margin: 0 0 8px; font-weight: 600; color: var(--film); font-size: 16px; }
+.qn { flex: none; font-size: 12px; font-weight: 600; color: var(--p-cyan); background: rgba(24, 196, 214, .1);
+  border-radius: 8px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.a p { margin: 0; color: #c9d1de; line-height: 1.7; max-width: 74ch; }
+.a strong { color: var(--film); font-weight: 600; }
+.a code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: var(--deck-2);
+  padding: 1px 6px; border-radius: 6px; color: var(--film); }
+
+/* quiz mode: answers hidden until the question is clicked */
+.quiz .q { cursor: pointer; margin: 0; }
+.quiz .q::after { content: "+"; margin-inline-start: auto; color: var(--p-cyan); font-size: 20px; line-height: 1; }
+.quiz .qa.show .q { margin-bottom: 8px; }
+.quiz .qa.show .q::after { content: "−"; }
+.quiz .qa:not(.show) .a { display: none; }
+
+.doc-foot { border-top: 1px solid var(--line); margin-top: 64px; padding-top: 24px; color: var(--dim); font-size: 13px;
+  display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.doc-foot a { color: var(--slate); }
+
+@media (max-width: 1024px) {
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .doc-toc { display: none; }
+}
+@media (max-width: 640px) {
+  .doc-hero { padding-top: 40px; }
+  .doc-bar { gap: 10px; }
+  .doc-bar .back { display: none; }
+  .step-n { width: 36px; height: 36px; font-size: 16px; }
+  .step-story { font-size: 16.5px; }
+  .qa { padding: 14px 16px; }
+  .q { font-size: 15.5px; }
+}
+@media print {
+  .doc-bar, .doc-toc, .grain { display: none !important; }
+  body { background: #fff; color: #111; }
+  .doc { display: block; }
+  .qa { background: #f3f5f8 !important; break-inside: avoid; }
+  .step-story, .q, .a p, .doc-hero p { color: #111 !important; }
+  .quiz .qa .a { display: block !important; }
+}

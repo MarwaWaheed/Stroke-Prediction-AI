@@ -18,7 +18,13 @@
     if (savedThreshold >= 10 && savedThreshold <= 90) $("#threshold").value = savedThreshold;
   } catch { /* private browsing may disable local storage */ }
   const currentThreshold = () => Number($("#threshold").value) / 100;
-  function updateThresholdLabel() { $("#threshold-value").textContent = `${$("#threshold").value}%`; }
+  function updateThresholdLabel() {
+    const v = Number($("#threshold").value);
+    $("#threshold-value").textContent = `${v}%`;
+    $(".scale-bar").style.setProperty("--t", v + "%");
+    $("#sb-mid").textContent = `${Math.round(v / 2)}%`;
+    $("#sb-thr").textContent = `\u25B2 ${v}%`;
+  }
 
   function applyLang() {
     const html = document.documentElement;
@@ -344,7 +350,7 @@
         const row = document.createElement("div");
         row.className = "factor " + (x.impact > 0 ? "up" : "down");
         row.innerHTML = `<span class="name">${t("fx." + x.key)}</span><span class="bar"><i></i></span>
-          <span class="val" dir="ltr">${x.impact > 0 ? "+" : ""}${x.impact.toFixed(1)}%</span>`;
+          <span class="val" dir="ltr">${x.impact > 0 ? "+" : ""}${x.impact.toFixed(1)} ${t("u.pts")}</span>`;
         f.appendChild(row);
         const w = (Math.abs(x.impact) / max) * 100 + "%";
         if (live || quiet) row.querySelector("i").style.width = w;
@@ -486,7 +492,7 @@
     const { res, data } = current, p = res.probability;
     const date = new Date().toLocaleString(lang === "ar" ? "ar-EG" : [], { dateStyle: "long", timeStyle: "short" });
     const factors = res.factors.length
-      ? res.factors.map((x) => `<li><span>${t("fx." + x.key)}</span><b dir="ltr">${x.impact > 0 ? "+" : ""}${x.impact.toFixed(1)}%</b></li>`).join("")
+      ? res.factors.map((x) => `<li><span>${t("fx." + x.key)}</span><b dir="ltr">${x.impact > 0 ? "+" : ""}${x.impact.toFixed(1)} ${t("u.pts")}</b></li>`).join("")
       : `<li>${t("r.nofactor")}</li>`;
     $("#report").innerHTML = `
       <header class="rp-head">
@@ -537,7 +543,7 @@
       const displayValue = k === "roc_auc" ? v.toFixed(3) : (v * 100).toFixed(1) + "%";
       return `<div class="kpi"><div class="kpi-v" dir="ltr">${displayValue}</div><div class="kpi-l">${t(l)}</div><div class="kpi-bar"><i style="width:${v * 100}%"></i></div></div>`;
     }).join("");
-    $("#metrics-sub").textContent = t("p.sub", { n: m.evaluation?.dataset_rows || m.evaluation_size, prevalence: (frac(m.prevalence) * 100).toFixed(1) });
+    $("#metrics-sub").textContent = t("p.sub", { n: Number(m.evaluation?.dataset_rows || m.evaluation_size).toLocaleString("en-US"), prevalence: (frac(m.prevalence) * 100).toFixed(1), base: frac(m.prevalence).toFixed(3), ap: frac(m.average_precision).toFixed(3) });
 
     // ROC curve
     const svg = $("#roc-svg"), P = 24, W = 300 - P * 2;
