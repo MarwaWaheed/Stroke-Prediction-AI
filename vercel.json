@@ -3,7 +3,7 @@
   "functions": {
     "app.py": {
       "includeFiles": "{templates/**,static/**,stroke_prediction_model.json}",
-      "excludeFiles": "{stroke_prediction_model.pkl,export_model.py,build_exe.bat,run.bat,*.jpeg,*.JPEG,static/team/**,__pycache__/**}"
+      "excludeFiles": "{run.bat,train_model.py,training-requirements.txt,tests/**,__pycache__/**}"
     }
   }
 }

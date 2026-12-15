@@ -28,7 +28,6 @@
     $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
     $$("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
     $$("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
-    tags();
     if (current) render(current.res, current.data, { quiet: true });
     else $("#level-badge").textContent = t("r.none");
     if (baseline) stampTime(baseline.ts);
@@ -184,7 +183,7 @@
     n.addEventListener("input", () => {
       if (n.value === "") return;
       r.value = Math.min(Math.max(+n.value, +r.min), +r.max);
-      paint(r); tags(); changed();
+      paint(r); changed();
     });
     n.addEventListener("blur", () => { if (n.value === "") n.value = r.value; });
     paint(r);
@@ -201,7 +200,7 @@
     const h = +$("#h").value / 100, w = +$("#w").value;
     if (!h || !w) return;
     setRange("bmi", Math.min(60, Math.max(10, w / (h * h))).toFixed(1));
-    tags(); changed();
+    changed();
     $("#bmi-calc").hidden = true;
   });
 
@@ -219,7 +218,6 @@
     $("#hypertension").checked = !!p.hypertension;
     $("#heart_disease").checked = !!p.heart_disease;
     setRange("age", p.age); setRange("glucose", p.avg_glucose_level); setRange("bmi", p.bmi);
-    tags();
     if (!silent) changed();
   }
   $$("[data-preset]").forEach((b) => b.addEventListener("click", () => apply(PRESETS[b.dataset.preset])));
