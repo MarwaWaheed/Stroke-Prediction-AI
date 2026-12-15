@@ -136,14 +136,11 @@
   // the hero is observed too: when it crosses the middle line, no link is active
   ["hero", "assess", "model", "metrics", "team"].forEach((id) => secObs.observe(document.getElementById(id)));
 
-  const pg = $("#pg-bar");
   let ticking = false;
   addEventListener("scroll", () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      pg.style.strokeDashoffset = 94.25 * (1 - (max > 0 ? scrollY / max : 0));
       notch.classList.toggle("compact", scrollY > 120);
       ticking = false;
     });
@@ -599,32 +596,12 @@
       }).join("");
     }
 
-    const fairnessRows = [];
-    const groupLabels = { "<40": "p.ageUnder40", "40–59": "p.age4059", "60+": "p.age60plus", Female: "p.female", Male: "p.male" };
-    for (const [kind, groups] of [[t("p.age"), m.fairness?.age || []], [t("p.gender"), m.fairness?.gender || []]]) {
-      for (const g of groups) fairnessRows.push(`<tr><th>${kind} · ${groupLabels[g.label] ? t(groupLabels[g.label]) : g.label}</th><td dir="ltr">${g.n}</td><td dir="ltr">${g.positive_cases}</td><td dir="ltr">${(frac(g.recall) * 100).toFixed(1)}%</td><td dir="ltr">${(frac(g.false_positive_rate) * 100).toFixed(1)}%</td></tr>`);
-    }
-    $("#fairness-head").innerHTML = `<tr><th>${t("p.group")}</th><th>${t("p.n")}</th><th>${t("p.positiveCases")}</th><th>${t("p.recall")}</th><th>${t("p.fpr")}</th></tr>`;
-    $("#fairness-body").innerHTML = fairnessRows.join("");
-
     const featureNames = { age: "fx.age", hypertension: "fx.hypertension", heart_disease: "fx.heart_disease", avg_glucose_level: "fx.avg_glucose_level", bmi: "fx.bmi", gender: "fx.gender", ever_married: "fx.everMarried", work_type: "fx.workType", Residence_type: "fx.residence", smoking_status: "fx.smoking_status" };
     $("#importance-list").innerHTML = (m.feature_importance || []).map((item) => {
       const label = featureNames[item.feature] ? t(featureNames[item.feature]) : item.feature.replaceAll("_", " ");
       return `<div class="importance-item"><span>${label}</span><i><b style="width:${(item.importance * 100).toFixed(1)}%"></b></i><strong dir="ltr">${(item.importance * 100).toFixed(1)}%</strong></div>`;
     }).join("");
     if (m.evaluation) $("#evaluation-note").textContent = t("p.evalNote", { folds: m.evaluation.outer_folds, inner: m.evaluation.inner_folds, rows: m.evaluation.dataset_rows, ap: m.evaluation.average_precision_fold_mean.toFixed(3), apSd: m.evaluation.average_precision_fold_std.toFixed(3), auc: m.evaluation.roc_auc_fold_mean.toFixed(3), aucSd: m.evaluation.roc_auc_fold_std.toFixed(3) });
-    const cardStats = $("#model-card-stats");
-    if (cardStats) {
-      const cardValues = [
-        [m.evaluation?.dataset_rows, "p.datasetRows"],
-        [m.positive_cases, "p.strokeCases"],
-        [m.prevalence, "p.prevalence"],
-      ].filter(([value]) => typeof value === "number");
-      cardStats.innerHTML = cardValues.map(([value, label]) => {
-        const display = label === "p.prevalence" ? `${(frac(value) * 100).toFixed(1)}%` : value.toLocaleString("en-US");
-        return `<div class="model-card-stat"><strong dir="ltr">${display}</strong><span>${t(label)}</span></div>`;
-      }).join("");
-    }
   }
 
   /* ================= scroll animations ================= */
@@ -668,17 +645,6 @@
     }, { threshold: 0.2 }).observe(metricsSec);
   }
 
-  /* ================= card spotlight: a soft light follows the pointer ================= */
-  if (fine && !reduced) {
-    document.addEventListener("pointermove", (e) => {
-      const card = e.target.closest && e.target.closest(".panel, .kpi, .analysis-panel, .stat-card");
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    }, { passive: true });
-  }
-
   /* ================= model: slab stack ================= */
   const stack = $("#stack");
   new IntersectionObserver(([en], obs) => {
@@ -699,27 +665,7 @@
     sw.addEventListener("pointerleave", () => (stack.style.transform = ""));
   }
 
-  /* ================= team: tilt + no selecting / dragging photos ================= */
-  if (fine && !reduced) {
-    $$(".tilt").forEach((el) => {
-      el.addEventListener("pointerenter", () => el.classList.remove("flat"));
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        el.classList.add("live");
-        el.style.setProperty("--ry", (x - 0.5) * 8 + "deg");
-        el.style.setProperty("--rx", (0.5 - y) * 7 + "deg");
-        el.style.setProperty("--gx", x * 100 + "%");
-        el.style.setProperty("--gy", y * 100 + "%");
-      });
-      el.addEventListener("pointerleave", () => {
-        el.classList.remove("live");
-        el.style.setProperty("--rx", "0deg");
-        el.style.setProperty("--ry", "0deg");
-        setTimeout(() => { if (!el.classList.contains("live")) el.classList.add("flat"); }, 650);
-      });
-    });
-  }
+  /* ================= team: no selecting / dragging photos ================= */
   const team = $("#team");
   ["contextmenu", "dragstart", "selectstart"].forEach((ev) =>
     team.addEventListener(ev, (e) => { if (e.target.closest(".person")) e.preventDefault(); })
