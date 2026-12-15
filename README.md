@@ -48,3 +48,12 @@ python -m pytest tests
 ```
 
 For coursework and demonstration only.
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+
+Not covered by that license:
+
+- **Team photos** (`static/team_photos.json`) belong to the people shown and may not be reused.
+- **The dataset** is not bundled; it is distributed under its own terms on [Kaggle](https://www.kaggle.com/fedesoriano/stroke-prediction-dataset).
