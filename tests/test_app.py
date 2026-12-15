@@ -61,5 +61,6 @@ def test_report_page_renders(client):
     res = client.get("/report")
     assert res.status_code == 200
     html = res.get_data(as_text=True)
-    assert "Predicting stroke risk with machine learning" in html
+    assert "NeuroGuard, from idea to result" in html
+    assert html.count('class="qa"') >= 40
     assert 'href="/report"' in client.get("/").get_data(as_text=True)
