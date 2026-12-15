@@ -22,23 +22,23 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" class="lg-ring" /><circle cx="19.5" cy="12.5" r="3.4" class="lg-dot" /></svg>
       <span>NeuroGuard</span>
     </a>
-    <button type="button" class="quiz-btn" id="quiz-btn" aria-pressed="false"><span data-l="en">Hide answers</span><span data-l="ar">اخفي الإجابات</span></button>
+    <button type="button" class="quiz-btn" id="quiz-btn" aria-pressed="false"><span data-l="en">Hide answers</span><span data-l="ar">إخفاء الإجابات</span></button>
     <a class="back" href="/"><span data-l="en">← Back to the app</span><span data-l="ar">العودة للتطبيق →</span></a>
     <button type="button" class="lang" id="lang-btn" aria-label="Switch language"><span data-l="en">ع</span><span data-l="ar">EN</span></button>
   </header>
 
   <div class="doc">
     <nav class="doc-toc" aria-label="Contents">
-      <b><span data-l="en">The story</span><span data-l="ar">القصة</span></b>
+      <b><span data-l="en">The story</span><span data-l="ar">المحتويات</span></b>
       <ol>
         <li><a href="#idea"><span data-l="en">1. The project idea</span><span data-l="ar">١. فكرة المشروع</span></a></li>
-        <li><a href="#data"><span data-l="en">2. The data</span><span data-l="ar">٢. الداتا</span></a></li>
-        <li><a href="#prep"><span data-l="en">3. Preparing the data</span><span data-l="ar">٣. تجهيز الداتا</span></a></li>
-        <li><a href="#algos"><span data-l="en">4. The algorithms we tried</span><span data-l="ar">٤. الألجوريزمات اللي جربناها</span></a></li>
-        <li><a href="#choice"><span data-l="en">5. Which one we chose, and why</span><span data-l="ar">٥. كملنا بأنهي واشمعنى</span></a></li>
-        <li><a href="#test"><span data-l="en">6. How we tested it</span><span data-l="ar">٦. اختبرناه إزاي</span></a></li>
-        <li><a href="#results"><span data-l="en">7. What we reached</span><span data-l="ar">٧. وصلنا لإيه</span></a></li>
-        <li><a href="#drivers"><span data-l="en">8. What the model relies on</span><span data-l="ar">٨. الموديل بيعتمد على إيه</span></a></li>
+        <li><a href="#data"><span data-l="en">2. The data</span><span data-l="ar">٢. البيانات</span></a></li>
+        <li><a href="#prep"><span data-l="en">3. Preparing the data</span><span data-l="ar">٣. تجهيز البيانات</span></a></li>
+        <li><a href="#algos"><span data-l="en">4. The algorithms we tried</span><span data-l="ar">٤. الخوارزميات التي جُرّبت</span></a></li>
+        <li><a href="#choice"><span data-l="en">5. Which one we chose, and why</span><span data-l="ar">٥. النموذج المختار وسبب اختياره</span></a></li>
+        <li><a href="#test"><span data-l="en">6. How we tested it</span><span data-l="ar">٦. طريقة الاختبار</span></a></li>
+        <li><a href="#results"><span data-l="en">7. What we reached</span><span data-l="ar">٧. النتائج</span></a></li>
+        <li><a href="#drivers"><span data-l="en">8. What the model relies on</span><span data-l="ar">٨. ما يعتمد عليه النموذج</span></a></li>
         <li><a href="#site"><span data-l="en">9. The website</span><span data-l="ar">٩. الموقع</span></a></li>
       </ol>
     </nav>
@@ -46,231 +46,231 @@
     <main class="doc-main" id="top">
       <section class="doc-hero">
         <p class="kicker"><span data-l="en">Project report</span><span data-l="ar">تقرير المشروع</span></p>
-        <h1><span data-l="en">NeuroGuard, from idea to result</span><span data-l="ar">NeuroGuard من الفكرة للنتيجة</span></h1>
-        <p data-l="en">The whole project in 9 steps, in order. Each step has a short explanation and the questions you may be asked about it, with their answers.</p>
-        <p data-l="ar">المشروع كله في 9 خطوات بالترتيب. كل خطوة فيها شرح قصير، والأسئلة اللي ممكن تتسألي فيها وإجاباتها.</p>
+        <h1><span data-l="en">NeuroGuard, from idea to result</span><span data-l="ar">NeuroGuard من الفكرة إلى النتيجة</span></h1>
+        <p data-l="en">The whole project in 9 steps, in order. Each step has a short explanation, followed by the questions it raises and their answers.</p>
+        <p data-l="ar">المشروع كاملًا في 9 خطوات مرتّبة. تبدأ كل خطوة بشرح موجز، تليه الأسئلة المتعلقة بها وإجاباتها.</p>
       </section>
 
       <section class="step-sec" id="idea">
         <div class="step-head"><span class="step-n">1</span><h2><span data-l="en">The project idea</span><span data-l="ar">فكرة المشروع</span></h2></div>
         <p class="step-story" data-l="en">A website where you enter 10 facts about a person, and a machine learning model says whether their risk of stroke is high. It's a course project for learning, not a medical tool.</p>
-        <p class="step-story" data-l="ar">موقع بتدخّلي فيه 10 معلومات عن الشخص، وموديل Machine Learning بيقول هل خطر إصابته بسكتة دماغية عالي ولا لأ. ده مشروع مادة للتعلّم، مش أداة طبية.</p>
+        <p class="step-story" data-l="ar">موقع يُدخل فيه المستخدم عشر معلومات عن الشخص، ثم يقدّر نموذج تعلّم آلي ما إذا كان خطر إصابته بسكتة دماغية مرتفعًا. وهو مشروع مادة دراسية لأغراض تعليمية، وليس أداة طبية.</p>
         <div class="qas">
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q1</span><span data-l="en">What does the project do?</span><span data-l="ar">المشروع بيعمل إيه؟</span></p>
-            <div class="a"><p data-l="en">It takes age, gender, blood pressure, heart disease, marital status, work type, residence, glucose, BMI and smoking, and returns a score from 0 to 100% plus a yes/no decision.</p><p data-l="ar">بياخد السن، والنوع، والضغط، وأمراض القلب، والحالة الاجتماعية، ونوع الشغل، ومكان السكن، والسكر، والـ BMI، والتدخين، ويطلّع score من 0 لـ 100% وقرار: خطر أو مش خطر.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q1</span><span data-l="en">What does the project do?</span><span data-l="ar">ما وظيفة المشروع؟</span></p>
+            <div class="a"><p data-l="en">It takes age, gender, blood pressure, heart disease, marital status, work type, residence, glucose, BMI and smoking, and returns a score from 0 to 100% plus a yes/no decision.</p><p data-l="ar">يأخذ العمر، والنوع، وضغط الدم، وأمراض القلب، والحالة الاجتماعية، ونوع العمل، ومكان السكن، ومستوى السكر، ومؤشر كتلة الجسم، والتدخين، ثم يعطي درجة من 0 إلى 100% وقرارًا: خطر مرتفع أو غير مرتفع.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q2</span><span data-l="en">What type of problem is it?</span><span data-l="ar">نوع المشكلة إيه؟</span></p>
-            <div class="a"><p data-l="en">Supervised learning, binary classification: the answer column <code>stroke</code> is 1 (stroke) or 0 (no stroke).</p><p data-l="ar">Supervised Learning، ونوعها <strong>Binary Classification</strong>: عمود الإجابة <code>stroke</code> يا 1 (سكتة) يا 0 (مفيش).</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q2</span><span data-l="en">What type of problem is it?</span><span data-l="ar">ما نوع المشكلة؟</span></p>
+            <div class="a"><p data-l="en">Supervised learning, binary classification: the answer column <code>stroke</code> is 1 (stroke) or 0 (no stroke).</p><p data-l="ar">تعلّم مُوجَّه (Supervised Learning) من نوع <strong>التصنيف الثنائي (Binary Classification)</strong>: عمود الإجابة <code>stroke</code> قيمته 1 (سكتة) أو 0 (لا سكتة).</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q3</span><span data-l="en">Can it be used on real patients?</span><span data-l="ar">ينفع يتستخدم مع مرضى حقيقيين؟</span></p>
-            <div class="a"><p data-l="en">No. It was never tested on hospital data, and its score is not a real probability (because of oversampling). It's for learning only.</p><p data-l="ar">لأ. ماتجرّبش على داتا مستشفى، والـ score بتاعه مش احتمال حقيقي (بسبب الـ oversampling). هو للتعلّم بس.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q3</span><span data-l="en">Can it be used on real patients?</span><span data-l="ar">هل يمكن استخدامه مع مرضى حقيقيين؟</span></p>
+            <div class="a"><p data-l="en">No. It was never tested on hospital data, and its score is not a real probability (because of oversampling). It's for learning only.</p><p data-l="ar">لا. لم يُختبر على بيانات مستشفى، والدرجة التي يعطيها ليست احتمالًا حقيقيًا (بسبب الـ oversampling). هو للتعلّم فقط.</p></div>
           </div>
         </div>
       </section>
       <section class="step-sec" id="data">
-        <div class="step-head"><span class="step-n">2</span><h2><span data-l="en">The data</span><span data-l="ar">الداتا</span></h2></div>
+        <div class="step-head"><span class="step-n">2</span><h2><span data-l="en">The data</span><span data-l="ar">البيانات</span></h2></div>
         <p class="step-story" data-l="en">A public dataset from Kaggle: 5,110 people, each with 10 facts and whether they had a stroke. Only 249 had one, so the data is very imbalanced.</p>
-        <p class="step-story" data-l="ar">داتا من Kaggle فيها 5,110 شخص، كل واحد ليه 10 معلومات وهل جاله سكتة ولا لأ. 249 بس جالهم سكتة، فالداتا مش متوازنة خالص.</p>
+        <p class="step-story" data-l="ar">مجموعة بيانات عامة من Kaggle تضم 5,110 أشخاص، لكل منهم عشر معلومات ومعرفة ما إذا أُصيب بسكتة. أُصيب 249 منهم فقط، لذا فالبيانات غير متوازنة بدرجة كبيرة.</p>
         <div class="qas">
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q4</span><span data-l="en">Where is the data from, and how big is it?</span><span data-l="ar">الداتا منين وحجمها قد إيه؟</span></p>
-            <div class="a"><p data-l="en">Kaggle's Stroke Prediction Dataset: 5,110 rows and 12 columns. We dropped <code>id</code> because it has no medical meaning, leaving 10 features and the target.</p><p data-l="ar">من Kaggle واسمها Stroke Prediction Dataset: فيها 5,110 صف و12 عمود. شِلنا عمود <code>id</code> لأنه مالوش معنى طبي، فاضل 10 features وعمود الإجابة.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q4</span><span data-l="en">Where is the data from, and how big is it?</span><span data-l="ar">ما مصدر البيانات وما حجمها؟</span></p>
+            <div class="a"><p data-l="en">Kaggle's Stroke Prediction Dataset: 5,110 rows and 12 columns. We dropped <code>id</code> because it has no medical meaning, leaving 10 features and the target.</p><p data-l="ar">مجموعة Stroke Prediction Dataset على Kaggle، وفيها 5,110 صفًا و12 عمودًا. حُذف عمود <code>id</code> لأنه بلا معنى طبي، فبقيت 10 خصائص وعمود الإجابة.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q5</span><span data-l="en">What are the features?</span><span data-l="ar">إيه الـ features؟</span></p>
-            <div class="a"><p data-l="en">Numbers: <code>age</code>, <code>avg_glucose_level</code>, <code>bmi</code>, and <code>hypertension</code> / <code>heart_disease</code> (0 or 1). Categories: <code>gender</code>, <code>ever_married</code>, <code>work_type</code>, <code>Residence_type</code>, <code>smoking_status</code>.</p><p data-l="ar">أرقام: <code>age</code>، <code>avg_glucose_level</code>، <code>bmi</code>، و<code>hypertension</code> و<code>heart_disease</code> (قيمتهم 0 أو 1). فئات: <code>gender</code>، <code>ever_married</code>، <code>work_type</code>، <code>Residence_type</code>، <code>smoking_status</code>.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q5</span><span data-l="en">What are the features?</span><span data-l="ar">ما الخصائص (features)؟</span></p>
+            <div class="a"><p data-l="en">Numbers: <code>age</code>, <code>avg_glucose_level</code>, <code>bmi</code>, and <code>hypertension</code> / <code>heart_disease</code> (0 or 1). Categories: <code>gender</code>, <code>ever_married</code>, <code>work_type</code>, <code>Residence_type</code>, <code>smoking_status</code>.</p><p data-l="ar">رقمية: <code>age</code>، و<code>avg_glucose_level</code>، و<code>bmi</code>، و<code>hypertension</code> و<code>heart_disease</code> (قيمتهما 0 أو 1). فئوية: <code>gender</code>، و<code>ever_married</code>، و<code>work_type</code>، و<code>Residence_type</code>، و<code>smoking_status</code>.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q6</span><span data-l="en">What's the biggest problem in the data?</span><span data-l="ar">إيه أكبر مشكلة في الداتا؟</span></p>
-            <div class="a"><p data-l="en"><strong>Class imbalance</strong>: 4,861 people had no stroke and only <strong>249 (4.9%)</strong> did.</p><p data-l="ar">إنها <strong>مش متوازنة (Imbalanced)</strong>: 4,861 شخص ماجالهمش سكتة، و<strong>249 بس (4.9%)</strong> جالهم.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q6</span><span data-l="en">What's the biggest problem in the data?</span><span data-l="ar">ما أكبر مشكلة في البيانات؟</span></p>
+            <div class="a"><p data-l="en"><strong>Class imbalance</strong>: 4,861 people had no stroke and only <strong>249 (4.9%)</strong> did.</p><p data-l="ar"><strong>عدم توازن الفئات (Class Imbalance)</strong>: 4,861 شخصًا لم يُصابوا بسكتة، و<strong>249 فقط (4.9%)</strong> أُصيبوا.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q7</span><span data-l="en">Why is that a problem?</span><span data-l="ar">وده بيعمل مشكلة ليه؟</span></p>
-            <div class="a"><p data-l="en">A model that always says "no stroke" gets <strong>95.1% accuracy</strong> without finding a single patient. So accuracy is misleading, and the model needs help to learn the rare class.</p><p data-l="ar">لأن أي موديل يقول "مفيش سكتة" لكل الناس هيجيب <strong>95.1% accuracy</strong> من غير ما يلاقي ولا مريض. يعني الـ accuracy مضللة، والموديل محتاج مساعدة عشان يتعلّم الحالة النادرة.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q7</span><span data-l="en">Why is that a problem?</span><span data-l="ar">لماذا يُعدّ ذلك مشكلة؟</span></p>
+            <div class="a"><p data-l="en">A model that always says "no stroke" gets <strong>95.1% accuracy</strong> without finding a single patient. So accuracy is misleading, and the model needs help to learn the rare class.</p><p data-l="ar">لأن نموذجًا يقول «لا سكتة» للجميع يحقق <strong>دقة 95.1%</strong> دون أن يكتشف مريضًا واحدًا. فالدقة (accuracy) هنا مضللة، ويحتاج النموذج مساعدة ليتعلّم الفئة النادرة.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q8</span><span data-l="en">Are there missing values?</span><span data-l="ar">فيه missing values؟</span></p>
-            <div class="a"><p data-l="en">Yes, only in <code>bmi</code>: <strong>201 missing</strong>. We filled them with the <strong>median</strong>, because the median isn't pulled by extreme values the way the mean is.</p><p data-l="ar">أيوه، في <code>bmi</code> بس: <strong>201 قيمة ناقصة</strong>. ملّيناها بالـ <strong>median</strong>، لأنه مابيتأثرش بالقيم الشاذة زي الـ mean.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q8</span><span data-l="en">Are there missing values?</span><span data-l="ar">هل توجد قيم ناقصة؟</span></p>
+            <div class="a"><p data-l="en">Yes, only in <code>bmi</code>: <strong>201 missing</strong>. We filled them with the <strong>median</strong>, because the median isn't pulled by extreme values the way the mean is.</p><p data-l="ar">نعم، في <code>bmi</code> فقط: <strong>201 قيمة ناقصة</strong>. مُلئت بالـ <strong>median</strong> لأنه لا يتأثر بالقيم الشاذة كما يتأثر المتوسط.</p></div>
           </div>
         </div>
       </section>
       <section class="step-sec" id="prep">
-        <div class="step-head"><span class="step-n">3</span><h2><span data-l="en">Preparing the data</span><span data-l="ar">تجهيز الداتا</span></h2></div>
+        <div class="step-head"><span class="step-n">3</span><h2><span data-l="en">Preparing the data</span><span data-l="ar">تجهيز البيانات</span></h2></div>
         <p class="step-story" data-l="en">Before training, the data goes through 4 steps, all inside one Pipeline: fill missing values, scale numbers, encode categories, and oversample stroke cases.</p>
-        <p class="step-story" data-l="ar">قبل التدريب الداتا بتعدّي على 4 خطوات، كلهم جوه Pipeline واحد: نملا الناقص، نعمل Scaling للأرقام، Encoding للفئات، وOversampling لحالات السكتة.</p>
+        <p class="step-story" data-l="ar">قبل التدريب تمر البيانات بأربع خطوات داخل Pipeline واحد: ملء القيم الناقصة، وتوحيد مقياس الأرقام، وترميز الفئات، وزيادة حالات السكتة بالـ Oversampling.</p>
         <div class="qas">
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q9</span><span data-l="en">What did you do to the data before training?</span><span data-l="ar">عملتوا إيه في الداتا قبل التدريب؟</span></p>
-            <div class="a"><p data-l="en">1) <strong>Impute</strong>: median for numbers, most frequent value for categories. 2) <strong>Scale</strong>: <code>StandardScaler</code> (mean 0, std 1). 3) <strong>Encode</strong>: <code>OneHotEncoder</code> turns each category into 0/1 columns. 4) <strong>Oversample</strong>: <code>RandomOverSampler</code> repeats stroke cases until both classes are equal.</p><p data-l="ar">1) <strong>Impute</strong>: نملا الناقص، الأرقام بالـ median والفئات بأكتر قيمة متكررة. 2) <strong>Scale</strong>: <code>StandardScaler</code> يخلي المتوسط 0 والانحراف 1. 3) <strong>Encode</strong>: <code>OneHotEncoder</code> يحوّل كل فئة لأعمدة 0 و1. 4) <strong>Oversample</strong>: <code>RandomOverSampler</code> يكرر حالات السكتة لحد ما العددين يتساووا.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q9</span><span data-l="en">What did you do to the data before training?</span><span data-l="ar">ما الذي أُجري على البيانات قبل التدريب؟</span></p>
+            <div class="a"><p data-l="en">1) <strong>Impute</strong>: median for numbers, most frequent value for categories. 2) <strong>Scale</strong>: <code>StandardScaler</code> (mean 0, std 1). 3) <strong>Encode</strong>: <code>OneHotEncoder</code> turns each category into 0/1 columns. 4) <strong>Oversample</strong>: <code>RandomOverSampler</code> repeats stroke cases until both classes are equal.</p><p data-l="ar">1) <strong>Impute</strong>: ملء الناقص؛ الأرقام بالـ median والفئات بالقيمة الأكثر تكرارًا. 2) <strong>Scale</strong>: <code>StandardScaler</code> يجعل المتوسط 0 والانحراف المعياري 1. 3) <strong>Encode</strong>: <code>OneHotEncoder</code> يحوّل كل فئة إلى أعمدة 0 و1. 4) <strong>Oversample</strong>: <code>RandomOverSampler</code> يكرر حالات السكتة حتى يتساوى عدد الفئتين.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q10</span><span data-l="en">Why use a Pipeline?</span><span data-l="ar">ليه استخدمتوا Pipeline؟</span></p>
-            <div class="a"><p data-l="en">To prevent <strong>data leakage</strong>. The pipeline learns medians and scales from the training data only, then applies them to the test data.</p><p data-l="ar">عشان نمنع الـ <strong>Data Leakage</strong>. الـ Pipeline بيتعلم الـ median والـ scaling من داتا التدريب بس، وبعدين يطبّقهم على داتا الاختبار.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q10</span><span data-l="en">Why use a Pipeline?</span><span data-l="ar">لماذا استُخدم Pipeline؟</span></p>
+            <div class="a"><p data-l="en">To prevent <strong>data leakage</strong>. The pipeline learns medians and scales from the training data only, then applies them to the test data.</p><p data-l="ar">لمنع <strong>تسرّب البيانات (Data Leakage)</strong>. يتعلّم الـ Pipeline قيم الـ median والمقاييس من بيانات التدريب فقط، ثم يطبّقها على بيانات الاختبار.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q11</span><span data-l="en">What is data leakage?</span><span data-l="ar">يعني إيه Data Leakage؟</span></p>
-            <div class="a"><p data-l="en">When information from the test data reaches training. The model then looks better than it really is, because it has already "seen" part of the test.</p><p data-l="ar">إن معلومات من داتا الاختبار توصل للتدريب. ساعتها الموديل يبان أحسن من حقيقته، لأنه "شاف" جزء من الاختبار قبل كده.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q11</span><span data-l="en">What is data leakage?</span><span data-l="ar">ما المقصود بتسرّب البيانات؟</span></p>
+            <div class="a"><p data-l="en">When information from the test data reaches training. The model then looks better than it really is, because it has already "seen" part of the test.</p><p data-l="ar">أن تصل معلومات من بيانات الاختبار إلى مرحلة التدريب، فيبدو النموذج أفضل من حقيقته لأنه «رأى» جزءًا من الاختبار مسبقًا.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q12</span><span data-l="en">Why oversample only the training data?</span><span data-l="ar">ليه الـ Oversampling على داتا التدريب بس؟</span></p>
-            <div class="a"><p data-l="en">The test data must stay like the real world (4.9% strokes). Oversampling it would also put copies of the same person in both training and test.</p><p data-l="ar">لأن داتا الاختبار لازم تفضل زي الواقع (4.9% سكتة). ولو كررنا فيها، نفس الشخص ممكن يبقى في التدريب والاختبار مع بعض.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q12</span><span data-l="en">Why oversample only the training data?</span><span data-l="ar">لماذا يُطبَّق الـ Oversampling على بيانات التدريب فقط؟</span></p>
+            <div class="a"><p data-l="en">The test data must stay like the real world (4.9% strokes). Oversampling it would also put copies of the same person in both training and test.</p><p data-l="ar">لأن بيانات الاختبار يجب أن تبقى مثل الواقع (4.9% سكتة)، ولأن تكرارها قد يضع الشخص نفسه في التدريب والاختبار معًا.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q13</span><span data-l="en">Why RandomOverSampler and not SMOTE?</span><span data-l="ar">ليه RandomOverSampler مش SMOTE؟</span></p>
-            <div class="a"><p data-l="en">RandomOverSampler repeats real people. SMOTE invents new ones between existing points, which can create impossible people after one-hot encoding (half "private job", half "child").</p><p data-l="ar">الـ RandomOverSampler بيكرر ناس حقيقيين. الـ SMOTE بيخترع ناس جداد في النص بين النقط، وده ممكن يطلّع حالات مش منطقية بعد الـ One-Hot (نص "شغل خاص" ونص "طفل").</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q13</span><span data-l="en">Why RandomOverSampler and not SMOTE?</span><span data-l="ar">لماذا RandomOverSampler وليس SMOTE؟</span></p>
+            <div class="a"><p data-l="en">RandomOverSampler repeats real people. SMOTE invents new ones between existing points, which can create impossible people after one-hot encoding (half "private job", half "child").</p><p data-l="ar">الـ RandomOverSampler يكرر أشخاصًا حقيقيين، أما SMOTE فيُنشئ حالات جديدة بين النقاط، وقد ينتج حالات غير منطقية بعد الـ One-Hot (نصف «عمل خاص» ونصف «طفل»).</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q14</span><span data-l="en">Why scale and encode at all?</span><span data-l="ar">ليه أصلًا Scaling وEncoding؟</span></p>
-            <div class="a"><p data-l="en">Models only understand numbers, so categories must be encoded. Scaling stops large numbers (like glucose) from dominating models that use distances or weights, like KNN, SVM and logistic regression.</p><p data-l="ar">الموديلات بتفهم أرقام بس، فلازم الفئات تتحوّل لأرقام. والـ Scaling بيمنع الأرقام الكبيرة (زي السكر) إنها تسيطر في موديلات بتعتمد على المسافات أو الأوزان، زي KNN وSVM وLogistic Regression.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q14</span><span data-l="en">Why scale and encode at all?</span><span data-l="ar">لماذا التوحيد والترميز أصلًا؟</span></p>
+            <div class="a"><p data-l="en">Models only understand numbers, so categories must be encoded. Scaling stops large numbers (like glucose) from dominating models that use distances or weights, like KNN, SVM and logistic regression.</p><p data-l="ar">النماذج لا تفهم إلا الأرقام، فلا بد من ترميز الفئات. وتوحيد المقياس يمنع الأرقام الكبيرة (مثل السكر) من السيطرة على النماذج التي تعتمد على المسافات أو الأوزان، مثل KNN وSVM وLogistic Regression.</p></div>
           </div>
         </div>
       </section>
       <section class="step-sec" id="algos">
-        <div class="step-head"><span class="step-n">4</span><h2><span data-l="en">The algorithms we tried</span><span data-l="ar">الألجوريزمات اللي جربناها</span></h2></div>
+        <div class="step-head"><span class="step-n">4</span><h2><span data-l="en">The algorithms we tried</span><span data-l="ar">الخوارزميات التي جُرّبت</span></h2></div>
         <p class="step-story" data-l="en">We trained 8 different algorithms with exactly the same preparation, and compared them on the same test data.</p>
-        <p class="step-story" data-l="ar">درّبنا 8 ألجوريزمات مختلفة بنفس التجهيز بالظبط، وقارنّاهم على نفس داتا الاختبار.</p>
+        <p class="step-story" data-l="ar">دُرّبت ثماني خوارزميات مختلفة بالتجهيز نفسه تمامًا، وقورنت على بيانات الاختبار نفسها.</p>
         <div class="qas">
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q15</span><span data-l="en">Which algorithms did you try?</span><span data-l="ar">جربتوا ألجوريزمات إيه؟</span></p>
+            <p class="q"><span class="qn" dir="ltr">Q15</span><span data-l="en">Which algorithms did you try?</span><span data-l="ar">ما الخوارزميات التي جُرّبت؟</span></p>
             <div class="a"><p data-l="en">Logistic Regression, KNN, Decision Tree, Random Forest, SVM, Naive Bayes, Gradient Boosting and AdaBoost.</p><p data-l="ar">Logistic Regression، وKNN، وDecision Tree، وRandom Forest، وSVM، وNaive Bayes، وGradient Boosting، وAdaBoost.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q16</span><span data-l="en">How did you split the data?</span><span data-l="ar">قسمتوا الداتا إزاي؟</span></p>
-            <div class="a"><p data-l="en"><strong>80% training, 20% test</strong>, stratified: 4,088 training rows (199 strokes) and 1,022 test rows (50 strokes).</p><p data-l="ar"><strong>80% تدريب و20% اختبار</strong> مع stratify: 4,088 صف تدريب فيهم 199 سكتة، و1,022 صف اختبار فيهم 50 سكتة.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q16</span><span data-l="en">How did you split the data?</span><span data-l="ar">كيف قُسّمت البيانات؟</span></p>
+            <div class="a"><p data-l="en"><strong>80% training, 20% test</strong>, stratified: 4,088 training rows (199 strokes) and 1,022 test rows (50 strokes).</p><p data-l="ar"><strong>80% للتدريب و20% للاختبار</strong> مع stratify: ‏4,088 صفًا للتدريب منها 199 سكتة، و1,022 صفًا للاختبار منها 50 سكتة.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q17</span><span data-l="en">Why stratify?</span><span data-l="ar">ليه Stratify؟</span></p>
-            <div class="a"><p data-l="en">So both parts keep the same 4.9% stroke rate. Without it, the test part could end up with very few strokes.</p><p data-l="ar">عشان الجزئين يفضل فيهم نفس نسبة السكتة 4.9%. من غيره ممكن جزء الاختبار يطلع فيه حالات سكتة قليلة جدًا.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q17</span><span data-l="en">Why stratify?</span><span data-l="ar">لماذا Stratify؟</span></p>
+            <div class="a"><p data-l="en">So both parts keep the same 4.9% stroke rate. Without it, the test part could end up with very few strokes.</p><p data-l="ar">لتحتفظ القسمتان بنسبة السكتة نفسها (4.9%). ومن دونه قد يحتوي جزء الاختبار على حالات سكتة قليلة جدًا.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q18</span><span data-l="en">How did you compare them?</span><span data-l="ar">قارنتوهم بإيه؟</span></p>
-            <div class="a"><p data-l="en">Accuracy, precision, recall, F1 and ROC-AUC. We ranked them by <strong>F1</strong> because it balances finding strokes (recall) against false alarms (precision).</p><p data-l="ar">بالـ Accuracy والـ Precision والـ Recall والـ F1 والـ ROC-AUC. ورتّبناهم بالـ <strong>F1</strong> لأنه بيوازن بين إننا نلاقي حالات السكتة (recall) وإننا مانديش إنذارات غلط (precision).</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q18</span><span data-l="en">How did you compare them?</span><span data-l="ar">بأي مقاييس قورنت؟</span></p>
+            <div class="a"><p data-l="en">Accuracy, precision, recall, F1 and ROC-AUC. We ranked them by <strong>F1</strong> because it balances finding strokes (recall) against false alarms (precision).</p><p data-l="ar">بالـ Accuracy والـ Precision والـ Recall والـ F1 والـ ROC-AUC. ورُتّبت بالـ <strong>F1</strong> لأنه يوازن بين اكتشاف حالات السكتة (recall) وتجنّب الإنذارات الخاطئة (precision).</p></div>
           </div>
         </div>
       </section>
       <section class="step-sec" id="choice">
-        <div class="step-head"><span class="step-n">5</span><h2><span data-l="en">Which one we chose, and why</span><span data-l="ar">كملنا بأنهي واشمعنى</span></h2></div>
+        <div class="step-head"><span class="step-n">5</span><h2><span data-l="en">Which one we chose, and why</span><span data-l="ar">النموذج المختار وسبب اختياره</span></h2></div>
         <p class="step-story" data-l="en">We continued with Gradient Boosting, because it had the best F1 of the 8 algorithms.</p>
-        <p class="step-story" data-l="ar">كملنا بـ Gradient Boosting، لأنه جاب أعلى F1 من الـ 8 ألجوريزمات.</p>
+        <p class="step-story" data-l="ar">وقع الاختيار على Gradient Boosting لأنه حقق أعلى F1 بين الخوارزميات الثماني.</p>
         <div class="qas">
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q19</span><span data-l="en">Which one did you choose, and why?</span><span data-l="ar">اخترتوا أنهي وليه؟</span></p>
-            <div class="a"><p data-l="en"><strong>Gradient Boosting</strong>: highest F1 (<strong>0.269</strong>), recall 72%, ROC-AUC 0.824. It gave the best balance between catching strokes and avoiding false alarms.</p><p data-l="ar"><strong>Gradient Boosting</strong>: جاب أعلى F1 (<strong>0.269</strong>)، وrecall 72%، وROC-AUC 0.824. يعني أحسن توازن بين إنه يلاقي حالات السكتة وإنه مايدّيش إنذارات غلط.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q19</span><span data-l="en">Which one did you choose, and why?</span><span data-l="ar">أي نموذج اختير ولماذا؟</span></p>
+            <div class="a"><p data-l="en"><strong>Gradient Boosting</strong>: highest F1 (<strong>0.269</strong>), recall 72%, ROC-AUC 0.824. It gave the best balance between catching strokes and avoiding false alarms.</p><p data-l="ar"><strong>Gradient Boosting</strong>: أعلى F1 (<strong>0.269</strong>)، وrecall ‏72%، وROC-AUC ‏0.824. أي أفضل توازن بين اكتشاف حالات السكتة وتجنّب الإنذارات الخاطئة.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q20</span><span data-l="en">Random Forest had 94% accuracy. Why not choose it?</span><span data-l="ar">الـ Random Forest جاب 94% accuracy، مااخترتوهوش ليه؟</span></p>
-            <div class="a"><p data-l="en">It found only <strong>6% of strokes</strong> (3 of 50). Its high accuracy came from saying "no" to almost everyone, which proves accuracy is misleading here.</p><p data-l="ar">لأنه لقى <strong>6% بس</strong> من حالات السكتة (3 من 50). الـ accuracy العالية جت من إنه بيقول "لأ" لكل الناس تقريبًا، وده بيثبت إن الـ accuracy مضللة هنا.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q20</span><span data-l="en">Random Forest had 94% accuracy. Why not choose it?</span><span data-l="ar">حقق Random Forest دقة 94%، فلماذا لم يُختر؟</span></p>
+            <div class="a"><p data-l="en">It found only <strong>6% of strokes</strong> (3 of 50). Its high accuracy came from saying "no" to almost everyone, which proves accuracy is misleading here.</p><p data-l="ar">لأنه اكتشف <strong>6% فقط</strong> من حالات السكتة (3 من 50). جاءت دقته العالية من قوله «لا» لمعظم الناس، وهذا يثبت أن الدقة مضللة هنا.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q21</span><span data-l="en">Logistic Regression had a higher AUC. Why not it?</span><span data-l="ar">الـ Logistic Regression الـ AUC بتاعه أعلى، ليه لأ؟</span></p>
-            <div class="a"><p data-l="en">The difference is small (0.845 vs 0.824) and comes from one test set with 50 strokes, while its F1 and precision were lower. The two are close.</p><p data-l="ar">الفرق صغير (0.845 قصاد 0.824) وجاي من test set واحد فيه 50 حالة بس، والـ F1 والـ precision بتوعه أقل. الاتنين قريبين من بعض.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q21</span><span data-l="en">Logistic Regression had a higher AUC. Why not it?</span><span data-l="ar">الـ AUC في Logistic Regression أعلى، فلماذا لم يُختر؟</span></p>
+            <div class="a"><p data-l="en">The difference is small (0.845 vs 0.824) and comes from one test set with 50 strokes, while its F1 and precision were lower. The two are close.</p><p data-l="ar">الفرق صغير (0.845 مقابل 0.824) ومن مجموعة اختبار واحدة فيها 50 حالة فقط، بينما كان الـ F1 والـ precision لديه أقل. النموذجان متقاربان.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q22</span><span data-l="en">How does Gradient Boosting work?</span><span data-l="ar">الـ Gradient Boosting بيشتغل إزاي؟</span></p>
-            <div class="a"><p data-l="en">It builds small decision trees one after another. Each new tree learns from the mistakes of the trees before it, and the final answer adds them all up.</p><p data-l="ar">بيبني شجرات قرار صغيرة ورا بعض. كل شجرة جديدة بتتعلم من غلط الشجرات اللي قبلها، والنتيجة النهائية مجموعهم كلهم.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q22</span><span data-l="en">How does Gradient Boosting work?</span><span data-l="ar">كيف يعمل Gradient Boosting؟</span></p>
+            <div class="a"><p data-l="en">It builds small decision trees one after another. Each new tree learns from the mistakes of the trees before it, and the final answer adds them all up.</p><p data-l="ar">يبني أشجار قرار صغيرة متتالية؛ كل شجرة جديدة تتعلّم من أخطاء ما قبلها، والنتيجة النهائية مجموعها كلها.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q23</span><span data-l="en">What settings does the final model use, and how were they chosen?</span><span data-l="ar">إعدادات الموديل النهائي إيه؟ واخترتوها إزاي؟</span></p>
-            <div class="a"><p data-l="en"><strong>77 trees</strong>, each of <strong>depth 2</strong>, learning rate <strong>0.129</strong>. They were chosen automatically with <code>RandomizedSearchCV</code>, which tries random combinations and keeps the best.</p><p data-l="ar"><strong>77 شجرة</strong>، كل شجرة <strong>عمقها 2</strong>، والـ learning rate <strong>0.129</strong>. اخترناهم أوتوماتيك بـ <code>RandomizedSearchCV</code>، اللي بيجرّب تركيبات عشوائية ويختار أحسنها.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q23</span><span data-l="en">What settings does the final model use, and how were they chosen?</span><span data-l="ar">ما إعدادات النموذج النهائي وكيف اختيرت؟</span></p>
+            <div class="a"><p data-l="en"><strong>77 trees</strong>, each of <strong>depth 2</strong>, learning rate <strong>0.129</strong>. They were chosen automatically with <code>RandomizedSearchCV</code>, which tries random combinations and keeps the best.</p><p data-l="ar"><strong>77 شجرة</strong>، عمق كل منها <strong>2</strong>، ومعدل تعلّم <strong>0.129</strong>. اختيرت تلقائيًا بـ <code>RandomizedSearchCV</code> الذي يجرّب تركيبات عشوائية ويختار أفضلها.</p></div>
           </div>
         </div>
       </section>
       <section class="step-sec" id="test">
-        <div class="step-head"><span class="step-n">6</span><h2><span data-l="en">How we tested it</span><span data-l="ar">اختبرناه إزاي</span></h2></div>
+        <div class="step-head"><span class="step-n">6</span><h2><span data-l="en">How we tested it</span><span data-l="ar">طريقة الاختبار</span></h2></div>
         <p class="step-story" data-l="en">For the final numbers we didn't rely on one split. We used nested cross-validation, so every result comes from data the model had never seen.</p>
-        <p class="step-story" data-l="ar">عشان الأرقام النهائية ماعتمدناش على تقسيمة واحدة. استخدمنا Nested Cross-Validation، فكل نتيجة جاية من داتا الموديل ماشافهاش قبل كده.</p>
+        <p class="step-story" data-l="ar">لم تُبنَ الأرقام النهائية على تقسيمة واحدة، بل على التحقق المتقاطع المتداخل (Nested Cross-Validation)، فكل نتيجة جاءت من بيانات لم يرها النموذج من قبل.</p>
         <div class="qas">
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q24</span><span data-l="en">How did you evaluate the model?</span><span data-l="ar">قيّمتوا الموديل إزاي؟</span></p>
-            <div class="a"><p data-l="en"><strong>Nested stratified cross-validation</strong>: an outer loop of <strong>5 folds</strong> to test, and inside each, an inner loop of <strong>3 folds</strong> to choose the settings.</p><p data-l="ar">بـ <strong>Nested Stratified Cross-Validation</strong>: لوب برّه فيه <strong>5 folds</strong> للاختبار، وجوه كل واحد لوب فيه <strong>3 folds</strong> لاختيار الإعدادات.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q24</span><span data-l="en">How did you evaluate the model?</span><span data-l="ar">كيف قُيّم النموذج؟</span></p>
+            <div class="a"><p data-l="en"><strong>Nested stratified cross-validation</strong>: an outer loop of <strong>5 folds</strong> to test, and inside each, an inner loop of <strong>3 folds</strong> to choose the settings.</p><p data-l="ar">بـ <strong>Nested Stratified Cross-Validation</strong>: حلقة خارجية من <strong>5 أجزاء</strong> للاختبار، وداخل كل منها حلقة من <strong>3 أجزاء</strong> لاختيار الإعدادات.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q25</span><span data-l="en">Why nested and not normal cross-validation?</span><span data-l="ar">ليه Nested مش CV عادي؟</span></p>
-            <div class="a"><p data-l="en">If you pick the settings on the same data you report on, the result looks better than it is. Nesting keeps the test fold out of both training and tuning.</p><p data-l="ar">لو اخترنا الإعدادات على نفس الداتا اللي بنقيس عليها، النتيجة هتطلع أحسن من الحقيقة. الـ Nested بيخلي جزء الاختبار بعيد عن التدريب وعن اختيار الإعدادات.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q25</span><span data-l="en">Why nested and not normal cross-validation?</span><span data-l="ar">لماذا Nested وليس Cross-Validation عاديًا؟</span></p>
+            <div class="a"><p data-l="en">If you pick the settings on the same data you report on, the result looks better than it is. Nesting keeps the test fold out of both training and tuning.</p><p data-l="ar">لأن اختيار الإعدادات على البيانات نفسها التي تُقاس عليها النتيجة يجعلها أفضل من الحقيقة. الـ Nested يُبقي جزء الاختبار بعيدًا عن التدريب وعن اختيار الإعدادات.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q26</span><span data-l="en">What does a stratified fold mean?</span><span data-l="ar">يعني إيه Stratified؟</span></p>
-            <div class="a"><p data-l="en">Every fold keeps the same 4.9% stroke rate as the full data.</p><p data-l="ar">إن كل fold فيه نفس نسبة السكتة 4.9% اللي في الداتا كلها.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q26</span><span data-l="en">What does a stratified fold mean?</span><span data-l="ar">ما معنى Stratified؟</span></p>
+            <div class="a"><p data-l="en">Every fold keeps the same 4.9% stroke rate as the full data.</p><p data-l="ar">أن كل جزء (fold) يحتفظ بنسبة السكتة نفسها في البيانات كلها، وهي 4.9%.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q27</span><span data-l="en">Why tune by average precision?</span><span data-l="ar">ليه اخترتوا الإعدادات بالـ Average Precision؟</span></p>
-            <div class="a"><p data-l="en">Because it focuses on the rare class. Its baseline is the stroke rate (0.049), so it's easy to see how much better than random the model is.</p><p data-l="ar">لأنه بيركّز على الحالة النادرة. والأساس بتاعه هو نسبة السكتة (0.049)، فسهل نشوف الموديل أحسن من العشوائي بقد إيه.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q27</span><span data-l="en">Why tune by average precision?</span><span data-l="ar">لماذا اختيرت الإعدادات بالـ Average Precision؟</span></p>
+            <div class="a"><p data-l="en">Because it focuses on the rare class. Its baseline is the stroke rate (0.049), so it's easy to see how much better than random the model is.</p><p data-l="ar">لأنه يركّز على الفئة النادرة، وأساسه هو نسبة السكتة (0.049)، فيسهل معرفة مقدار تفوّق النموذج على الاختيار العشوائي.</p></div>
           </div>
         </div>
       </section>
       <section class="step-sec" id="results">
-        <div class="step-head"><span class="step-n">7</span><h2><span data-l="en">What we reached</span><span data-l="ar">وصلنا لإيه</span></h2></div>
+        <div class="step-head"><span class="step-n">7</span><h2><span data-l="en">What we reached</span><span data-l="ar">النتائج</span></h2></div>
         <p class="step-story" data-l="en">The model ranks people well (AUC 0.836) and finds about 2 of every 3 strokes at a 60% threshold. Then we built the NeuroGuard website around it.</p>
-        <p class="step-story" data-l="ar">الموديل بيرتّب الناس كويس (AUC 0.836)، وبيلاقي تقريبًا 2 من كل 3 حالات سكتة عند threshold 60%. وبعدين بنينا موقع NeuroGuard حواليه.</p>
+        <p class="step-story" data-l="ar">يرتّب النموذج الأشخاص جيدًا (AUC ‏0.836)، ويكتشف نحو حالتين من كل ثلاث حالات سكتة عند حد 60%. ثم بُني موقع NeuroGuard حوله.</p>
         <div class="qas">
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q28</span><span data-l="en">What are the results?</span><span data-l="ar">النتايج كام؟</span></p>
-            <div class="a"><p data-l="en">ROC-AUC <strong>0.836 ± 0.019</strong>. Average precision <strong>0.180</strong> (random = 0.049). At 60%: recall <strong>65.9%</strong> (164 of 249), precision <strong>15.4%</strong>, specificity 81.5%.</p><p data-l="ar">الـ ROC-AUC = <strong>0.836 ± 0.019</strong>. الـ Average Precision = <strong>0.180</strong> (العشوائي = 0.049). عند 60%: الـ Recall = <strong>65.9%</strong> (164 من 249)، والـ Precision = <strong>15.4%</strong>، والـ Specificity = 81.5%.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q28</span><span data-l="en">What are the results?</span><span data-l="ar">ما النتائج؟</span></p>
+            <div class="a"><p data-l="en">ROC-AUC <strong>0.836 ± 0.019</strong>. Average precision <strong>0.180</strong> (random = 0.049). At 60%: recall <strong>65.9%</strong> (164 of 249), precision <strong>15.4%</strong>, specificity 81.5%.</p><p data-l="ar">ROC-AUC = <strong>0.836 ± 0.019</strong>. Average Precision = <strong>0.180</strong> (العشوائي = 0.049). عند 60%: Recall = <strong>65.9%</strong> (164 من 249)، وPrecision = <strong>15.4%</strong>، وSpecificity = 81.5%.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q29</span><span data-l="en">What does ROC-AUC 0.84 mean?</span><span data-l="ar">يعني إيه ROC-AUC = 0.84؟</span></p>
-            <div class="a"><p data-l="en">Pick one person who had a stroke and one who didn't: 84% of the time the model gives the stroke patient the higher score. 0.5 is random, 1 is perfect.</p><p data-l="ar">لو اخترنا شخص جاله سكتة وشخص ماجالهوش، 84% من المرات الموديل هيدّي العيان score أعلى. الـ 0.5 معناها عشوائي، والـ 1 معناها مثالي.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q29</span><span data-l="en">What does ROC-AUC 0.84 mean?</span><span data-l="ar">ما معنى ROC-AUC = 0.84؟</span></p>
+            <div class="a"><p data-l="en">Pick one person who had a stroke and one who didn't: 84% of the time the model gives the stroke patient the higher score. 0.5 is random, 1 is perfect.</p><p data-l="ar">إذا اختير شخص أُصيب بسكتة وآخر لم يُصب، فإن النموذج يعطي المصاب درجة أعلى في 84% من المرات. القيمة 0.5 تعني اختيارًا عشوائيًا، و1 تعني نموذجًا مثاليًا.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q30</span><span data-l="en">Explain the confusion matrix.</span><span data-l="ar">اشرحي الـ Confusion Matrix.</span></p>
-            <div class="a"><p data-l="en">At 60%: <strong>164</strong> strokes found (TP), <strong>85</strong> missed (FN), <strong>899</strong> false alarms (FP), and <strong>3,962</strong> healthy people correctly cleared (TN).</p><p data-l="ar">عند 60%: <strong>164</strong> عيان لقيناهم (TP)، و<strong>85</strong> فوّتناهم (FN)، و<strong>899</strong> سليمين اديناهم إنذار غلط (FP)، و<strong>3,962</strong> سليمين قلنا عليهم صح (TN).</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q30</span><span data-l="en">Explain the confusion matrix.</span><span data-l="ar">اشرح مصفوفة الالتباس (Confusion Matrix).</span></p>
+            <div class="a"><p data-l="en">At 60%: <strong>164</strong> strokes found (TP), <strong>85</strong> missed (FN), <strong>899</strong> false alarms (FP), and <strong>3,962</strong> healthy people correctly cleared (TN).</p><p data-l="ar">عند 60%: <strong>164</strong> مصابًا اكتُشفوا (TP)، و<strong>85</strong> لم يُكتشفوا (FN)، و<strong>899</strong> سليمًا أُعطوا إنذارًا خاطئًا (FP)، و<strong>3,962</strong> سليمًا صُنّفوا صحيحًا (TN).</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q31</span><span data-l="en">Isn't 15% precision bad?</span><span data-l="ar">الـ Precision قليلة (15%)، مش ده وحش؟</span></p>
-            <div class="a"><p data-l="en">With only 4.9% strokes, precision is low by nature: random flagging gives about 5%, so the model is about 3× better. And in medicine, missing a patient is worse than a false alarm, so we favoured recall.</p><p data-l="ar">لما الحالة نادرة (4.9%) الـ precision بتبقى قليلة طبيعي: الاختيار العشوائي بيجيب حوالي 5%، فالموديل أحسن منه حوالي 3 مرات. وفي الطب تفويت مريض أخطر من إنذار غلط، عشان كده فضّلنا الـ recall.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q31</span><span data-l="en">Isn't 15% precision bad?</span><span data-l="ar">أليست دقة 15% (Precision) منخفضة؟</span></p>
+            <div class="a"><p data-l="en">With only 4.9% strokes, precision is low by nature: random flagging gives about 5%, so the model is about 3× better. And in medicine, missing a patient is worse than a false alarm, so we favoured recall.</p><p data-l="ar">عندما تكون الحالة نادرة (4.9%) تكون الـ precision منخفضة بطبيعتها: الاختيار العشوائي يحقق نحو 5%، فالنموذج أفضل منه بنحو ثلاث مرات. وفي الطب يكون تفويت مريض أخطر من إنذار خاطئ، لذا فُضّل الـ recall.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q32</span><span data-l="en">Why a 60% threshold and not 50%?</span><span data-l="ar">ليه الـ Threshold 60% مش 50%؟</span></p>
-            <div class="a"><p data-l="en">Lower thresholds catch more strokes but give many false alarms; higher ones miss more. 60% balanced the two on validation data, and the site lets the user move it.</p><p data-l="ar">الـ threshold القليل بيلاقي حالات أكتر بس إنذارات غلط كتير، والعالي بيفوّت حالات أكتر. الـ 60% وازن بين الاتنين على داتا الـ validation، والموقع بيخلّي المستخدم يغيّره.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q32</span><span data-l="en">Why a 60% threshold and not 50%?</span><span data-l="ar">لماذا حد القرار 60% وليس 50%؟</span></p>
+            <div class="a"><p data-l="en">Lower thresholds catch more strokes but give many false alarms; higher ones miss more. 60% balanced the two on validation data, and the site lets the user move it.</p><p data-l="ar">الحد المنخفض يكتشف حالات أكثر لكنه يُكثر الإنذارات الخاطئة، والمرتفع يفوّت حالات أكثر. وازن حد 60% بين الأمرين على بيانات الـ validation، ويستطيع المستخدم تغييره في الموقع.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q33</span><span data-l="en">Is the score a real probability?</span><span data-l="ar">الـ score ده احتمال حقيقي؟</span></p>
-            <div class="a"><p data-l="en">No. The model trained on oversampled data where strokes were 50% instead of 4.9%, so scores are pushed up. Making them real probabilities needs calibration.</p><p data-l="ar">لأ. الموديل اتدرّب على داتا بعد الـ oversampling فيها السكتة 50% بدل 4.9%، فالـ scores طالعة أعلى من الحقيقة. عشان تبقى احتمال حقيقي محتاجة Calibration.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q33</span><span data-l="en">Is the score a real probability?</span><span data-l="ar">هل الدرجة احتمال حقيقي؟</span></p>
+            <div class="a"><p data-l="en">No. The model trained on oversampled data where strokes were 50% instead of 4.9%, so scores are pushed up. Making them real probabilities needs calibration.</p><p data-l="ar">لا. دُرّب النموذج على بيانات بعد الـ oversampling تكون فيها السكتة 50% بدل 4.9%، فتأتي الدرجات أعلى من الواقع. ولتصبح احتمالًا حقيقيًا تحتاج إلى معايرة (Calibration).</p></div>
           </div>
         </div>
       </section>
       <section class="step-sec" id="drivers">
-        <div class="step-head"><span class="step-n">8</span><h2><span data-l="en">What the model relies on</span><span data-l="ar">الموديل بيعتمد على إيه</span></h2></div>
+        <div class="step-head"><span class="step-n">8</span><h2><span data-l="en">What the model relies on</span><span data-l="ar">ما يعتمد عليه النموذج</span></h2></div>
         <p class="step-story" data-l="en">Age alone makes up about 80% of the model's decisions, followed by glucose and BMI. That's its strength and its weakness.</p>
-        <p class="step-story" data-l="ar">السن لوحده حوالي 80% من قرارات الموديل، وبعده السكر والـ BMI. ودي نقطة قوته ونقطة ضعفه في نفس الوقت.</p>
+        <p class="step-story" data-l="ar">يمثّل العمر وحده نحو 80% من قرارات النموذج، يليه السكر ومؤشر كتلة الجسم. وهذه نقطة قوته ونقطة ضعفه في آن واحد.</p>
         <div class="qas">
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q34</span><span data-l="en">Which feature matters most?</span><span data-l="ar">أنهي feature أهم؟</span></p>
-            <div class="a"><p data-l="en"><strong>Age (80.5%)</strong>, then glucose (8.1%), BMI (7.8%), hypertension (1.6%), heart disease (0.7%). Everything else is under 1%.</p><p data-l="ar"><strong>السن (80.5%)</strong>، وبعده السكر (8.1%)، والـ BMI (7.8%)، والضغط (1.6%)، وأمراض القلب (0.7%). الباقي كله أقل من 1%.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q34</span><span data-l="en">Which feature matters most?</span><span data-l="ar">ما أهم خاصية؟</span></p>
+            <div class="a"><p data-l="en"><strong>Age (80.5%)</strong>, then glucose (8.1%), BMI (7.8%), hypertension (1.6%), heart disease (0.7%). Everything else is under 1%.</p><p data-l="ar"><strong>العمر (80.5%)</strong>، ثم السكر (8.1%)، ثم مؤشر كتلة الجسم (7.8%)، ثم ضغط الدم (1.6%)، ثم أمراض القلب (0.7%). وكل ما سواها أقل من 1%.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q35</span><span data-l="en">What does that mean in practice?</span><span data-l="ar">ده معناه إيه؟</span></p>
-            <div class="a"><p data-l="en">The model works best for older people: it finds <strong>84%</strong> of strokes over 60, <strong>20%</strong> at 40–59, and <strong>0%</strong> under 40 (only 8 cases). So a low score for a young person is not reassurance.</p><p data-l="ar">إن الموديل شغّال أحسن مع الكبار: بيلاقي <strong>84%</strong> من الحالات فوق 60، و<strong>20%</strong> من 40 لـ 59، و<strong>0%</strong> تحت 40 (فيهم 8 حالات بس). يعني لو الموديل قال لحد صغير إن الخطر قليل، ماينفعش نعتبرها طمأنة.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q35</span><span data-l="en">What does that mean in practice?</span><span data-l="ar">ما دلالة ذلك عمليًا؟</span></p>
+            <div class="a"><p data-l="en">The model works best for older people: it finds <strong>84%</strong> of strokes over 60, <strong>20%</strong> at 40–59, and <strong>0%</strong> under 40 (only 8 cases). So a low score for a young person is not reassurance.</p><p data-l="ar">يعمل النموذج أفضل مع كبار السن: يكتشف <strong>84%</strong> من الحالات فوق 60 عامًا، و<strong>20%</strong> بين 40 و59، و<strong>0%</strong> تحت 40 (وفيها 8 حالات فقط). لذا لا تُعدّ الدرجة المنخفضة لشخص صغير السن طمأنة.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q36</span><span data-l="en">How does "What moves the score" on the site work?</span><span data-l="ar">جزء "What moves the score" في الموقع بيحسب إزاي؟</span></p>
-            <div class="a"><p data-l="en">It changes one input at a time to a reference value (age 35, glucose 90, BMI 23…) and shows how many points the score moves. It explains the model; it is <strong>not causal</strong>.</p><p data-l="ar">بيغيّر معلومة واحدة بس لقيمة مرجعية (سن 35، سكر 90، BMI 23…) ويشوف الـ score اتغيّر كام نقطة. ده بيشرح الموديل بيفكر إزاي، بس <strong>مش سببي</strong>: مانقدرش نقول لو الشخص غيّر الحاجة دي الخطر هيقل.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q36</span><span data-l="en">How does "What moves the score" on the site work?</span><span data-l="ar">كيف يُحسب جزء «What moves the score» في الموقع؟</span></p>
+            <div class="a"><p data-l="en">It changes one input at a time to a reference value (age 35, glucose 90, BMI 23…) and shows how many points the score moves. It explains the model; it is <strong>not causal</strong>.</p><p data-l="ar">يغيّر معلومة واحدة إلى قيمة مرجعية (عمر 35، سكر 90، مؤشر كتلة 23…) ويقيس مقدار تغيّر الدرجة. هذا يشرح طريقة تفكير النموذج، لكنه <strong>ليس علاقة سببية</strong>: لا يمكن القول إن تغيير هذه المعلومة لدى الشخص سيخفّض الخطر.</p></div>
           </div>
         </div>
       </section>
       <section class="step-sec" id="site">
         <div class="step-head"><span class="step-n">9</span><h2><span data-l="en">The website</span><span data-l="ar">الموقع</span></h2></div>
         <p class="step-story" data-l="en">NeuroGuard is a Flask website with a plain HTML/CSS/JavaScript interface in English and Arabic, hosted on Vercel.</p>
-        <p class="step-story" data-l="ar">NeuroGuard موقع معمول بـ Flask، والواجهة HTML وCSS وJavaScript عادي، بالعربي والإنجليزي، ومرفوع على Vercel.</p>
+        <p class="step-story" data-l="ar">موقع NeuroGuard مبني بـ Flask، وواجهته HTML وCSS وJavaScript، باللغتين العربية والإنجليزية، ومنشور على Vercel.</p>
         <div class="qas">
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q37</span><span data-l="en">What is the website built with?</span><span data-l="ar">الموقع معمول بإيه؟</span></p>
-            <div class="a"><p data-l="en">Backend: <strong>Flask</strong> (Python) with a <code>/api/predict</code> endpoint. Frontend: HTML, CSS and JavaScript with no framework; the brain is drawn on a canvas. Hosting: <strong>Vercel</strong>.</p><p data-l="ar">الـ Backend: <strong>Flask</strong> (Python) وفيه API اسمه <code>/api/predict</code>. الـ Frontend: HTML وCSS وJavaScript من غير framework، والمخ مرسوم على canvas. الاستضافة: <strong>Vercel</strong>.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q37</span><span data-l="en">What is the website built with?</span><span data-l="ar">بأي تقنيات بُني الموقع؟</span></p>
+            <div class="a"><p data-l="en">Backend: <strong>Flask</strong> (Python) with a <code>/api/predict</code> endpoint. Frontend: HTML, CSS and JavaScript with no framework; the brain is drawn on a canvas. Hosting: <strong>Vercel</strong>.</p><p data-l="ar">الواجهة الخلفية: <strong>Flask</strong> (Python) مع واجهة <code>/api/predict</code>. الواجهة الأمامية: HTML وCSS وJavaScript دون إطار عمل، والدماغ مرسوم على canvas. الاستضافة: <strong>Vercel</strong>.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q38</span><span data-l="en">Why save the model as JSON and not a pickle?</span><span data-l="ar">ليه الموديل متخزن JSON مش pickle؟</span></p>
-            <div class="a"><p data-l="en">Vercel limits the app's size, and scikit-learn alone is too big. So we saved the 77 trees as JSON, and about 30 lines of plain Python walk the trees. The results match scikit-learn exactly.</p><p data-l="ar">لأن Vercel عنده حد لحجم المشروع، وscikit-learn لوحدها كبيرة جدًا. فخزّنا الـ 77 شجرة كـ JSON، وحوالي 30 سطر Python عادي بيمشوا على الشجرات ويجمعوا النتيجة. والنتايج نفس نتايج scikit-learn بالظبط.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q38</span><span data-l="en">Why save the model as JSON and not a pickle?</span><span data-l="ar">لماذا خُزّن النموذج بصيغة JSON وليس pickle؟</span></p>
+            <div class="a"><p data-l="en">Vercel limits the app's size, and scikit-learn alone is too big. So we saved the 77 trees as JSON, and about 30 lines of plain Python walk the trees. The results match scikit-learn exactly.</p><p data-l="ar">لأن Vercel يحدّ من حجم المشروع، ومكتبة scikit-learn وحدها كبيرة جدًا. لذا خُزّنت الأشجار الـ 77 بصيغة JSON، ونحو 30 سطرًا من Python تمر على الأشجار وتجمع النتيجة. والنتائج مطابقة تمامًا لنتائج scikit-learn.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q39</span><span data-l="en">What if someone enters wrong data?</span><span data-l="ar">لو حد دخّل بيانات غلط؟</span></p>
-            <div class="a"><p data-l="en">The API checks every input (age 0–120, glucose 40–400, BMI 10–80, only allowed categories) and returns a clear 400 error.</p><p data-l="ar">الـ API بيتأكد من كل حاجة (السن من 0 لـ 120، السكر من 40 لـ 400، الـ BMI من 10 لـ 80، والفئات من القيم المسموحة بس) ولو فيه غلط بيرجّع error 400 برسالة واضحة.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q39</span><span data-l="en">What if someone enters wrong data?</span><span data-l="ar">ماذا يحدث إذا أُدخلت بيانات خاطئة؟</span></p>
+            <div class="a"><p data-l="en">The API checks every input (age 0–120, glucose 40–400, BMI 10–80, only allowed categories) and returns a clear 400 error.</p><p data-l="ar">تتحقق الواجهة البرمجية من كل قيمة (العمر من 0 إلى 120، والسكر من 40 إلى 400، ومؤشر كتلة الجسم من 10 إلى 80، والفئات من القيم المسموح بها فقط)، وتعيد خطأ 400 برسالة واضحة.</p></div>
           </div>
           <div class="qa">
-            <p class="q"><span class="qn" dir="ltr">Q40</span><span data-l="en">Does the project have tests?</span><span data-l="ar">فيه tests؟</span></p>
-            <div class="a"><p data-l="en">Yes, 19 automatic tests: the risk level always matches the decision, bad input is rejected, and the JSON model matches the training summary.</p><p data-l="ar">أيوه، 19 test أوتوماتيك: إن مستوى الخطر دايمًا متوافق مع القرار، وإن البيانات الغلط بتترفض، وإن موديل الـ JSON مطابق لنتايج التدريب.</p></div>
+            <p class="q"><span class="qn" dir="ltr">Q40</span><span data-l="en">Does the project have tests?</span><span data-l="ar">هل في المشروع اختبارات؟</span></p>
+            <div class="a"><p data-l="en">Yes, 19 automatic tests: the risk level always matches the decision, bad input is rejected, and the JSON model matches the training summary.</p><p data-l="ar">نعم، 19 اختبارًا تلقائيًا: أن مستوى الخطر يتوافق دائمًا مع القرار، وأن البيانات الخاطئة تُرفض، وأن نموذج JSON مطابق لنتائج التدريب.</p></div>
           </div>
         </div>
       </section>
@@ -299,8 +299,8 @@
         var on = document.body.classList.toggle("quiz");
         quiz.setAttribute("aria-pressed", on ? "true" : "false");
         quiz.innerHTML = on
-          ? '<span data-l="en">Show answers</span><span data-l="ar">اظهري الإجابات</span>'
-          : '<span data-l="en">Hide answers</span><span data-l="ar">اخفي الإجابات</span>';
+          ? '<span data-l="en">Show answers</span><span data-l="ar">إظهار الإجابات</span>'
+          : '<span data-l="en">Hide answers</span><span data-l="ar">إخفاء الإجابات</span>';
       });
       document.querySelectorAll(".qa").forEach(function (qa) {
         qa.querySelector(".q").addEventListener("click", function () {
