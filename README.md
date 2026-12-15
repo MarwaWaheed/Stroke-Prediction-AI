@@ -18,6 +18,10 @@ The [Stroke Prediction Dataset on Kaggle](https://www.kaggle.com/fedesoriano/str
 
 At the default 60% score threshold, the out-of-fold evaluation catches 164 of 249 positive records and flags 899 negative records. Accuracy is lower than the always-negative baseline, which is why accuracy is not the lead metric for this rare-class task.
 
+The model leans heavily on age. Out-of-fold recall at the default threshold is 84% for people aged 60+ (181 positives), 20% for ages 40–59 (60 positives) and 0% for people under 40 (8 positives). Do not read a low score for a younger person as reassurance.
+
+Training oversamples the minority class, so the score is shifted upward and is not a calibrated probability. The displayed band follows the chosen threshold: **higher** means the score is at or above the threshold (flagged), **mid-range** means at least half of it, and **lower** is below that.
+
 ## Reproduce model training
 
 The dataset is not bundled. Provide the course dataset CSV, then run:
@@ -27,13 +31,20 @@ pip install -r training-requirements.txt
 python train_model.py --csv healthcare-dataset-stroke-data.csv --output-dir .
 ```
 
-This writes the portable JSON model and evaluation metrics consumed by the app. Production dependencies stay in `requirements.txt` to keep the serverless bundle small.
+This writes the portable JSON model (`stroke_prediction_model.json`), `static/metrics.json` and `training_summary.json`. The JSON model is the only model artifact; there is no pickle to keep in sync. Production dependencies stay in `requirements.txt` to keep the serverless bundle small.
 
 ## Run locally
 
 ```bash
 pip install -r requirements.txt
 python app.py
+```
+
+## Tests
+
+```bash
+pip install -r requirements.txt pytest
+python -m pytest tests
 ```
 
 For coursework and demonstration only.

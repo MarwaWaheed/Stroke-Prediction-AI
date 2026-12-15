@@ -6,15 +6,13 @@ import os
 import base64
 import json
 import math
-import sys
 import threading
 import webbrowser
 
 
 from flask import Flask, Response, jsonify, render_template, request, send_from_directory
 
-# Inside the single-file .exe, bundled files are unpacked to sys._MEIPASS
-BASE_DIR = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "stroke_prediction_model.json")
 
 app = Flask(
@@ -158,16 +156,14 @@ def photo(key):
     return response
 
 
-# Model metrics: a metrics.json next to the .exe (or next to app.py) wins over the
-# bundled template, so numbers can be added without rebuilding.
+# Evaluation metrics written by train_model.py.
 @app.route("/metrics.json")
 def metrics_file():
-    outside = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) else os.path.dirname(os.path.abspath(__file__))
-    for folder in (outside, os.path.join(outside, "static"), os.path.join(BASE_DIR, "static")):
-        if os.path.isfile(os.path.join(folder, "metrics.json")):
-            resp = send_from_directory(folder, "metrics.json", max_age=0)
-            resp.headers["Cache-Control"] = "no-cache"
-            return resp
+    folder = os.path.join(BASE_DIR, "static")
+    if os.path.isfile(os.path.join(folder, "metrics.json")):
+        resp = send_from_directory(folder, "metrics.json", max_age=0)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
     return jsonify({}), 404
 
 
@@ -179,7 +175,9 @@ def index():
 @app.route("/api/predict", methods=["POST"])
 def predict():
     try:
-        payload = request.get_json(force=True) or {}
+        payload = request.get_json(force=True, silent=True)
+        if not isinstance(payload, dict):
+            raise ValueError("Request body must be a JSON object")
         row = parse(payload)
         threshold = float(payload.get("threshold", 0.60))
         if not 0.05 <= threshold <= 0.95:
@@ -207,12 +205,7 @@ def predict():
         key=lambda f: -abs(f["impact"]),
     )
 
-    if p < 0.30:
-        level = "low"
-    elif p < 0.50:
-        level = "moderate"
-    else:
-        level = "high"
+    level = score_level(p, threshold)
 
     return jsonify(
         probability=round(p * 100, 1),
@@ -221,6 +214,20 @@ def predict():
         level=level,
         factors=factors,
     )
+
+
+def score_level(score, threshold):
+    """Display band tied to the decision threshold, so "high" always means flagged.
+
+    The score comes from a model trained on oversampled data, so it is not a
+    calibrated probability; the band only describes where it sits relative to
+    the chosen threshold.
+    """
+    if score >= threshold:
+        return "high"
+    if score >= threshold / 2:
+        return "moderate"
+    return "low"
 
 
 def free_port(preferred=5000):

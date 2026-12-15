@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# Training data and local artifacts are not committed
+*.csv
+*.pkl
+*.rar
+*.zip
