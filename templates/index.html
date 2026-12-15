@@ -16,6 +16,7 @@
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <!-- one brain for the whole page; it flies from the hero into the result panel -->
   <canvas id="brain" class="brain-stage" aria-hidden="true"></canvas>
 
@@ -256,7 +257,7 @@
           <li data-i="0"><b data-i18n="m.1">Fill the gaps</b><span data-i18n="m.1d">Missing numbers take the median, missing categories the most common value.</span></li>
           <li data-i="1"><b data-i18n="m.2">Put features on one scale</b><span data-i18n="m.2d">Five numeric features are standardized. Five categorical ones are one-hot encoded.</span></li>
           <li data-i="2"><b data-i18n="m.3">Balance the classes</b><span data-i18n="m.3d">Strokes are rare in the data, so they were oversampled during training.</span></li>
-          <li data-i="3"><b data-i18n="m.4">Gradient boosting</b><span data-i18n="m.4d">64 shallow trees, each correcting the last. Learning rate 0.092.</span></li>
+          <li data-i="3"><b data-i18n="m.4">Gradient boosting</b><span data-i18n="m.4d">77 shallow trees, each correcting the last. Learning rate 0.129.</span></li>
         </ol>
       </div>
       <div class="stack-wrap" aria-hidden="true">
