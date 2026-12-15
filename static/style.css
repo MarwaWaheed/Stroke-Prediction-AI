@@ -341,6 +341,13 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
    ========================================================== */
 .model { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: center; padding: 140px 0 80px; }
 .model-copy > p { color: var(--slate); margin: 18px 0 36px; max-width: 46ch; font-size: 17px; }
+.model-results { margin-top: 28px; padding: 18px 20px; border-radius: 20px; background: var(--deck); display: grid; gap: 8px; max-width: 520px; }
+.model-results .mr-stats { display: flex; align-items: baseline; gap: 8px 22px; flex-wrap: wrap; }
+.model-results .mr-stats b { font-family: var(--display); font-size: 30px; letter-spacing: -0.03em; color: var(--p-cyan); line-height: 1; }
+.model-results .mr-stats small { color: var(--slate); font-size: 13px; }
+.model-results > span:not(.mr-stats) { color: var(--slate); font-size: 14px; }
+.model-results a { color: var(--film); font-size: 14px; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--line-2); justify-self: start; }
+.model-results a:hover { border-color: var(--film); }
 .layers { list-style: none; counter-reset: l; display: flex; flex-direction: column; }
 .layers li {
   counter-increment: l; position: relative; display: grid; grid-template-columns: 44px 1fr; column-gap: 8px;
@@ -389,7 +396,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 /* ==========================================================
    TEAM
    ========================================================== */
-.team { padding: 120px 0 40px; }
+.team { padding: 40px 0 40px; }
 .team h2 { margin-bottom: 40px; }
 .team .person, .team img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
 .team img { pointer-events: none; }

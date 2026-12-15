@@ -254,6 +254,11 @@
           <li data-i="2"><b data-i18n="m.3">Balance the classes</b><span data-i18n="m.3d">Strokes are rare in the data, so they were oversampled during training.</span></li>
           <li data-i="3"><b data-i18n="m.4">Gradient boosting</b><span data-i18n="m.4d">77 shallow trees, each correcting the last. Learning rate 0.129.</span></li>
         </ol>
+        <p class="model-results">
+          <span class="mr-stats"><span><b dir="ltr">0.836</b> <small>ROC-AUC</small></span><span><b dir="ltr">2 / 3</b> <small data-i18n="m.resCaught">strokes caught</small></span></span>
+          <span data-i18n="m.res">Tested with nested cross-validation on all 5,110 records. At a 60% threshold it finds 164 of the 249 strokes.</span>
+          <a href="/report#results" data-i18n="m.resLink">Full results in the project report →</a>
+        </p>
       </div>
       <div class="stack-wrap" aria-hidden="true">
         <div class="stack" id="stack">
