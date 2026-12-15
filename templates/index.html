@@ -15,7 +15,6 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23070a12'/><circle cx='16' cy='16' r='9' fill='none' stroke='%2318c4d6' stroke-width='2.4'/><circle cx='19' cy='13' r='3' fill='%23ff2e48'/></svg>" />
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <!-- one brain for the whole page; it flies from the hero into the result panel -->
   <canvas id="brain" class="brain-stage" aria-hidden="true"></canvas>
@@ -33,10 +32,6 @@
       <a href="#team" data-sec="team" data-i18n="nav.team">Team</a>
     </nav>
     <button type="button" class="lang" id="lang-btn" aria-label="Switch language"><span data-i18n="lang.switch">ع</span></button>
-    <a class="progress" href="#assess" aria-label="Go to assessment">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="pg-track" /><circle cx="18" cy="18" r="15" class="pg-bar" id="pg-bar" /></svg>
-      <span class="pg-dot"></span>
-    </a>
   </header>
 
   <main id="top">
@@ -297,54 +292,43 @@
           <div class="table-scroll"><table class="analysis-table"><thead id="comparison-head"></thead><tbody id="comparison-body"></tbody></table></div>
         </article>
         <article class="analysis-panel">
-          <h3 data-i18n="p.fairTitle">Performance by group</h3>
-          <p data-i18n="p.fairNote">Descriptive checks on the held-out sample. Small positive counts make group rates unstable.</p>
-          <div class="table-scroll"><table class="analysis-table"><thead id="fairness-head"></thead><tbody id="fairness-body"></tbody></table></div>
-        </article>
-        <article class="analysis-panel">
           <h3 data-i18n="p.importanceTitle">Features the model relied on</h3>
           <p data-i18n="p.importanceNote">Built-in tree importance is global, not an explanation of an individual prediction.</p>
           <div id="importance-list" class="importance-list"></div>
         </article>
-        <article class="analysis-panel model-card">
-          <h3 data-i18n="p.cardTitle">Model card &amp; evaluation scope</h3>
-          <div class="model-card-grid" id="model-card-stats"></div>
-          <p class="model-card-note" data-i18n="p.cardNote">Nested cross-validation on one dataset is an internal estimate, not independent clinical validation. Scores are not calibrated for clinical decisions.</p>
-          <a class="data-source" href="https://www.kaggle.com/fedesoriano/stroke-prediction-dataset" target="_blank" rel="noopener noreferrer" data-i18n="p.dataSource">Dataset source: Kaggle Stroke Prediction Dataset</a>
-        </article>
       </div>
       <p class="evaluation-note" id="evaluation-note"></p>
+      <p class="evaluation-note"><span data-i18n="p.cardNote">Nested cross-validation on one dataset is an internal estimate, not independent clinical validation. Scores are not calibrated for clinical decisions.</span>
+        <a class="data-source" href="https://www.kaggle.com/fedesoriano/stroke-prediction-dataset" target="_blank" rel="noopener noreferrer" data-i18n="p.dataSource">Dataset source: Kaggle Stroke Prediction Dataset</a></p>
     </section>
 
     <!-- ============ TEAM ============ -->
     <section id="team" class="team">
       <h2 data-i18n="t.title">The team</h2>
       <div class="staff">
-        <article class="person big tilt flat">
+        <article class="person big">
           <div class="ph"><img src="{{ url_for('photo', key='hossam') }}" style="{{ photo_style('hossam') }}" alt="Prof. Dr. Hossam El Din Mostafa" draggable="false" /></div>
           <div class="info">
             <span class="role" data-i18n="t.sup">Supervisor</span>
             <h3 data-i18n="n.hossam">Prof. Dr. Hossam El Din Mostafa</h3>
             <p data-i18n="t.sup.d">Course professor and dean of the faculty</p>
           </div>
-          <span class="glare"></span>
         </article>
-        <article class="person big tilt flat">
+        <article class="person big">
           <div class="ph"><img src="{{ url_for('photo', key='maher') }}" style="{{ photo_style('maher') }}" alt="Eng. Maher AbdelAim" draggable="false" /></div>
           <div class="info">
             <span class="role" data-i18n="t.ta">Teaching assistant</span>
             <h3 data-i18n="n.maher">Eng. Maher AbdelAim</h3>
             <p data-i18n="t.ta.d">Course teaching assistant</p>
           </div>
-          <span class="glare"></span>
         </article>
       </div>
       <div class="students">
-        <article class="person tilt flat"><div class="ph"><img src="{{ url_for('photo', key='aya') }}" style="{{ photo_style('aya') }}" alt="Aya Hussain" draggable="false" /></div><h4 data-i18n="n.aya">Aya Hussain</h4><span class="glare"></span></article>
-        <article class="person tilt flat"><div class="ph"><img src="{{ url_for('photo', key='hoda') }}" style="{{ photo_style('hoda') }}" alt="Hoda Abdelnaser" draggable="false" /></div><h4 data-i18n="n.hoda">Hoda Abdelnaser</h4><span class="glare"></span></article>
-        <article class="person tilt flat"><div class="ph"><img src="{{ url_for('photo', key='marwa') }}" style="{{ photo_style('marwa') }}" alt="Marwa Waheed" draggable="false" /></div><h4 data-i18n="n.marwa">Marwa Waheed</h4><span class="glare"></span></article>
-        <article class="person tilt flat"><div class="ph"><img src="{{ url_for('photo', key='reham') }}" style="{{ photo_style('reham') }}" alt="Reham Mansour" draggable="false" /></div><h4 data-i18n="n.reham">Reham Mansour</h4><span class="glare"></span></article>
-        <article class="person tilt flat"><div class="ph"><img src="{{ url_for('photo', key='youmna') }}" style="{{ photo_style('youmna') }}" alt="Youmna Abdelmenam" draggable="false" /></div><h4 data-i18n="n.youmna">Youmna Abdelmenam</h4><span class="glare"></span></article>
+        <article class="person"><div class="ph"><img src="{{ url_for('photo', key='aya') }}" style="{{ photo_style('aya') }}" alt="Aya Hussain" draggable="false" /></div><h4 data-i18n="n.aya">Aya Hussain</h4></article>
+        <article class="person"><div class="ph"><img src="{{ url_for('photo', key='hoda') }}" style="{{ photo_style('hoda') }}" alt="Hoda Abdelnaser" draggable="false" /></div><h4 data-i18n="n.hoda">Hoda Abdelnaser</h4></article>
+        <article class="person"><div class="ph"><img src="{{ url_for('photo', key='marwa') }}" style="{{ photo_style('marwa') }}" alt="Marwa Waheed" draggable="false" /></div><h4 data-i18n="n.marwa">Marwa Waheed</h4></article>
+        <article class="person"><div class="ph"><img src="{{ url_for('photo', key='reham') }}" style="{{ photo_style('reham') }}" alt="Reham Mansour" draggable="false" /></div><h4 data-i18n="n.reham">Reham Mansour</h4></article>
+        <article class="person"><div class="ph"><img src="{{ url_for('photo', key='youmna') }}" style="{{ photo_style('youmna') }}" alt="Youmna Abdelmenam" draggable="false" /></div><h4 data-i18n="n.youmna">Youmna Abdelmenam</h4></article>
       </div>
     </section>
   </main>
