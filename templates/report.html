@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroGuard: project report</title>
+  <script>
+    (function () { var l = localStorage.getItem("ng-lang"); if (l === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; } })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='report.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23070a12'/><circle cx='16' cy='16' r='9' fill='none' stroke='%2318c4d6' stroke-width='2.4'/><circle cx='19' cy='13' r='3' fill='%23ff2e48'/></svg>" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="doc-bar">
+    <a class="logo" href="/" aria-label="NeuroGuard home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" class="lg-ring" /><circle cx="19.5" cy="12.5" r="3.4" class="lg-dot" /></svg>
+      <span>NeuroGuard</span>
+    </a>
+    <a class="back" href="/"><span data-l="en">← Back to the app</span><span data-l="ar">العودة للتطبيق →</span></a>
+    <button type="button" class="lang" id="lang-btn" aria-label="Switch language"><span data-l="en">ع</span><span data-l="ar">EN</span></button>
+  </header>
+
+  <div class="doc">
+    <nav class="doc-toc" aria-label="Contents">
+      <b><span data-l="en">Contents</span><span data-l="ar">المحتويات</span></b>
+      <ol>
+        <li><a href="#overview"><span data-l="en">1. Overview</span><span data-l="ar">١. نظرة عامة</span></a></li>
+        <li><a href="#data"><span data-l="en">2. The data</span><span data-l="ar">٢. البيانات</span></a></li>
+        <li><a href="#pipeline"><span data-l="en">3. Preprocessing</span><span data-l="ar">٣. تجهيز البيانات</span></a></li>
+        <li><a href="#models"><span data-l="en">4. Choosing a model</span><span data-l="ar">٤. اختيار النموذج</span></a></li>
+        <li><a href="#evaluation"><span data-l="en">5. Evaluation</span><span data-l="ar">٥. التقييم</span></a></li>
+        <li><a href="#threshold"><span data-l="en">6. The threshold</span><span data-l="ar">٦. حد القرار</span></a></li>
+        <li><a href="#explain"><span data-l="en">7. What drives the score</span><span data-l="ar">٧. ما الذي يحرك الدرجة</span></a></li>
+        <li><a href="#app"><span data-l="en">8. The web app</span><span data-l="ar">٨. تطبيق الويب</span></a></li>
+        <li><a href="#limits"><span data-l="en">9. Limits and next steps</span><span data-l="ar">٩. القيود والتطوير</span></a></li>
+        <li><a href="#faq"><span data-l="en">10. Common questions</span><span data-l="ar">١٠. أسئلة شائعة</span></a></li>
+      </ol>
+    </nav>
+
+    <main class="doc-main" id="top">
+      <!-- ============ HERO ============ -->
+      <section class="doc-hero">
+        <p class="kicker"><span data-l="en">Project report</span><span data-l="ar">تقرير المشروع</span></p>
+        <h1><span data-l="en">Predicting stroke risk with machine learning</span><span data-l="ar">التنبؤ بخطر السكتة الدماغية بتعلم الآلة</span></h1>
+        <p data-l="en">How NeuroGuard was built, from a Kaggle dataset of 5,110 people to a gradient boosting model served on the web: the data, the choices made at each step, how the model was tested, and where it falls short.</p>
+        <p data-l="ar">كيف بُني NeuroGuard، من بيانات Kaggle لـ 5,110 شخص إلى نموذج Gradient Boosting يعمل على الويب: البيانات، والقرارات في كل خطوة، وطريقة اختبار النموذج، وحدوده.</p>
+        <div class="doc-meta">
+          <span data-l="en">Faculty of Artificial Intelligence and Informatics, Horus University — Egypt</span>
+          <span data-l="ar">كلية الذكاء الاصطناعي والمعلوماتية، جامعة حورس — مصر</span>
+          <span data-l="en">Machine learning course project · 2026</span>
+          <span data-l="ar">مشروع مقرر تعلم الآلة · 2026</span>
+        </div>
+        <div class="doc-kpis" dir="ltr">
+          <div class="doc-kpi"><b>5,110</b><span data-l="en">people in the dataset</span><span data-l="ar">شخص في البيانات</span></div>
+          <div class="doc-kpi"><b>4.9%</b><span data-l="en">had a stroke</span><span data-l="ar">أصيبوا بسكتة</span></div>
+          <div class="doc-kpi"><b>0.836</b><span data-l="en">ROC-AUC (cross-validated)</span><span data-l="ar">ROC-AUC (تحقق متقاطع)</span></div>
+          <div class="doc-kpi"><b>65.9%</b><span data-l="en">of strokes caught at 60%</span><span data-l="ar">من حالات السكتة اكتُشفت عند 60%</span></div>
+        </div>
+      </section>
+
+      <!-- ============ 1. OVERVIEW ============ -->
+      <section class="doc-sec" id="overview">
+        <h2><span class="n">01</span><span data-l="en">Overview</span><span data-l="ar">نظرة عامة</span></h2>
+        <div data-l="en">
+          <p class="lead">NeuroGuard takes ten facts about a person and returns a score for how likely the model thinks a stroke is.</p>
+          <ul>
+            <li><strong>Problem type:</strong> supervised, binary classification. The target column <code>stroke</code> is 0 or 1.</li>
+            <li><strong>Inputs:</strong> age, gender, hypertension, heart disease, marital status, work type, residence, average glucose, BMI and smoking status.</li>
+            <li><strong>Output:</strong> a score from 0 to 100% and a yes/no decision at a threshold the user can move.</li>
+          </ul>
+          <div class="note warn"><b>Educational only.</b> The model has never been tested on hospital data, and its score is not a calibrated probability (section 6). It must not be used to make decisions about real patients.</div>
+        </div>
+        <div data-l="ar">
+          <p class="lead">يأخذ NeuroGuard عشر معلومات عن الشخص ويعطي درجة توضح مدى احتمال السكتة من وجهة نظر النموذج.</p>
+          <ul>
+            <li><strong>نوع المشكلة:</strong> تعلم موجَّه (Supervised)، تصنيف ثنائي. عمود الهدف <code>stroke</code> قيمته 0 أو 1.</li>
+            <li><strong>المدخلات:</strong> السن، النوع، ضغط الدم، أمراض القلب، الحالة الاجتماعية، نوع العمل، مكان السكن، متوسط السكر، مؤشر كتلة الجسم، والتدخين.</li>
+            <li><strong>المخرجات:</strong> درجة من 0 إلى 100% وقرار نعم/لا عند حد يستطيع المستخدم تغييره.</li>
+          </ul>
+          <div class="note warn"><b>للتعليم فقط.</b> لم يُختبر النموذج على بيانات مستشفى، ودرجته ليست احتمالًا معايَرًا (القسم 6). لا يجوز استخدامه لاتخاذ قرارات عن مرضى حقيقيين.</div>
+        </div>
+      </section>
+
+      <!-- ============ 2. DATA ============ -->
+      <section class="doc-sec" id="data">
+        <h2><span class="n">02</span><span data-l="en">The data</span><span data-l="ar">البيانات</span></h2>
+        <p class="lead" data-l="en">The Kaggle <a href="https://www.kaggle.com/fedesoriano/stroke-prediction-dataset" style="color:var(--p-cyan)">Stroke Prediction Dataset</a>: 5,110 rows and 12 columns. The <code>id</code> column was dropped because it carries no medical meaning, leaving 10 features and the target.</p>
+        <p class="lead" data-l="ar">بيانات <a href="https://www.kaggle.com/fedesoriano/stroke-prediction-dataset" style="color:var(--p-cyan)">Stroke Prediction Dataset</a> من Kaggle: 5,110 صف و12 عمودًا. حُذف عمود <code>id</code> لأنه بلا معنى طبي، فبقيت 10 خصائص والهدف.</p>
+
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th><span data-l="en">Feature</span><span data-l="ar">الخاصية</span></th><th><span data-l="en">Type</span><span data-l="ar">النوع</span></th><th><span data-l="en">Values</span><span data-l="ar">القيم</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>age</code></td><td><span data-l="en">Numeric</span><span data-l="ar">رقمي</span></td><td>0.08 – 82</td></tr>
+            <tr><td><code>avg_glucose_level</code></td><td><span data-l="en">Numeric</span><span data-l="ar">رقمي</span></td><td>mg/dL</td></tr>
+            <tr><td><code>bmi</code></td><td><span data-l="en">Numeric</span><span data-l="ar">رقمي</span></td><td><span data-l="en">201 missing</span><span data-l="ar">201 قيمة ناقصة</span></td></tr>
+            <tr><td><code>hypertension</code>, <code>heart_disease</code></td><td><span data-l="en">Binary</span><span data-l="ar">ثنائي</span></td><td>0 / 1</td></tr>
+            <tr><td><code>gender</code></td><td><span data-l="en">Category</span><span data-l="ar">فئوي</span></td><td>Male, Female, Other</td></tr>
+            <tr><td><code>ever_married</code></td><td><span data-l="en">Category</span><span data-l="ar">فئوي</span></td><td>Yes, No</td></tr>
+            <tr><td><code>work_type</code></td><td><span data-l="en">Category</span><span data-l="ar">فئوي</span></td><td>Private, Self-employed, Govt_job, children, Never_worked</td></tr>
+            <tr><td><code>Residence_type</code></td><td><span data-l="en">Category</span><span data-l="ar">فئوي</span></td><td>Urban, Rural</td></tr>
+            <tr><td><code>smoking_status</code></td><td><span data-l="en">Category</span><span data-l="ar">فئوي</span></td><td>never smoked, formerly smoked, smokes, Unknown</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3><span data-l="en">The main problem: class imbalance</span><span data-l="ar">المشكلة الأساسية: عدم توازن الفئات</span></h3>
+        <div class="card">
+          <div class="split" dir="ltr"><i style="width:95.1%;background:var(--deck-2)"></i><i style="width:4.9%;background:var(--p-red)"></i></div>
+          <div class="split-l" dir="ltr"><span><span data-l="en">No stroke</span><span data-l="ar">لا سكتة</span> · 4,861 (95.1%)</span><span><span data-l="en">Stroke</span><span data-l="ar">سكتة</span> · 249 (4.9%)</span></div>
+        </div>
+        <p data-l="en">Only 249 of 5,110 people had a stroke. A "model" that always answers <em>no stroke</em> scores <strong>95.1% accuracy</strong> while finding nobody. That is why accuracy is not the main metric in this project, and why the training data is rebalanced (section 3).</p>
+        <p data-l="ar">249 شخصًا فقط من 5,110 أصيبوا بسكتة. «نموذج» يجيب دائمًا <em>لا سكتة</em> يحقق <strong>دقة 95.1%</strong> دون أن يكتشف أحدًا. لهذا ليست الدقة (accuracy) المقياس الأساسي في المشروع، ولهذا نعيد موازنة بيانات التدريب (القسم 3).</p>
+      </section>
+
+      <!-- ============ 3. PIPELINE ============ -->
+      <section class="doc-sec" id="pipeline">
+        <h2><span class="n">03</span><span data-l="en">Preprocessing</span><span data-l="ar">تجهيز البيانات</span></h2>
+        <p class="lead" data-l="en">Every step lives inside one scikit-learn / imbalanced-learn <code>Pipeline</code>, in this order:</p>
+        <p class="lead" data-l="ar">كل الخطوات داخل <code>Pipeline</code> واحد من scikit-learn و imbalanced-learn، بهذا الترتيب:</p>
+        <div class="steps">
+          <div class="step"><b><span data-l="en">Impute</span><span data-l="ar">تعويض الناقص</span></b><span data-l="en">Median for numbers, most frequent value for categories.</span><span data-l="ar">الوسيط للأرقام، والقيمة الأكثر تكرارًا للفئات.</span></div>
+          <div class="step"><b><span data-l="en">Scale</span><span data-l="ar">التحجيم</span></b><span data-l="en"><code>StandardScaler</code>: mean 0, standard deviation 1.</span><span data-l="ar"><code>StandardScaler</code>: متوسط 0 وانحراف معياري 1.</span></div>
+          <div class="step"><b><span data-l="en">Encode</span><span data-l="ar">الترميز</span></b><span data-l="en"><code>OneHotEncoder</code>: one 0/1 column per category.</span><span data-l="ar"><code>OneHotEncoder</code>: عمود 0/1 لكل فئة.</span></div>
+          <div class="step"><b><span data-l="en">Oversample</span><span data-l="ar">زيادة العينات</span></b><span data-l="en"><code>RandomOverSampler</code> repeats stroke cases until both classes are equal.</span><span data-l="ar"><code>RandomOverSampler</code> يكرر حالات السكتة حتى تتساوى الفئتان.</span></div>
+        </div>
+        <div data-l="en">
+          <h3>Why a pipeline: preventing data leakage</h3>
+          <p>The pipeline learns medians, means and scales <strong>from the training data only</strong>, then applies them to the test data. Doing these steps on the whole dataset before splitting would let information from the test set leak into training, and the results would look better than they really are.</p>
+          <p>Oversampling runs on the training folds only. The test data must keep the real 4.9% rate; otherwise copies of the same person could end up on both sides and the model would look good by memorising them.</p>
+          <h3>Why median, and why random oversampling</h3>
+          <ul>
+            <li>The median is not pulled by outliers, unlike the mean. BMI has a long tail of very high values.</li>
+            <li><code>RandomOverSampler</code> repeats real records. SMOTE would invent new records between existing ones, which can produce impossible people once categories are one-hot encoded (for example, half "private" and half "children").</li>
+          </ul>
+          <div class="note"><b>Note on the notebook.</b> In the exploratory notebook, missing BMI values were filled with the median of the whole dataset before splitting: a small leak. The final training script (<code>train_model.py</code>) fixes this by imputing inside the pipeline.</div>
+        </div>
+        <div data-l="ar">
+          <h3>لماذا Pipeline: منع تسرب البيانات (Data leakage)</h3>
+          <p>الـ Pipeline يتعلم الوسيط والمتوسط والتحجيم <strong>من بيانات التدريب فقط</strong>، ثم يطبقها على بيانات الاختبار. لو نُفذت هذه الخطوات على كل البيانات قبل التقسيم، لتسربت معلومات من الاختبار إلى التدريب، ولظهرت النتائج أفضل من حقيقتها.</p>
+          <p>زيادة العينات تتم على بيانات التدريب فقط. يجب أن تحتفظ بيانات الاختبار بالنسبة الحقيقية 4.9%، وإلا قد تظهر نسخ من نفس الشخص في الجانبين فيبدو النموذج جيدًا لأنه حفظها.</p>
+          <h3>لماذا الوسيط، ولماذا التكرار العشوائي</h3>
+          <ul>
+            <li>الوسيط لا يتأثر بالقيم الشاذة مثل المتوسط، ومؤشر كتلة الجسم فيه قيم مرتفعة جدًا.</li>
+            <li><code>RandomOverSampler</code> يكرر سجلات حقيقية. أما SMOTE فيخترع سجلات جديدة بين الموجودة، وقد ينتج أشخاصًا غير منطقيين بعد ترميز الفئات (نصف «قطاع خاص» ونصف «أطفال» مثلًا).</li>
+          </ul>
+          <div class="note"><b>ملاحظة عن الـ notebook.</b> في الـ notebook الاستكشافي، مُلئت قيم BMI الناقصة بوسيط كل البيانات قبل التقسيم، وهذا تسرب بسيط. سكربت التدريب النهائي (<code>train_model.py</code>) يصلحه بالتعويض داخل الـ Pipeline.</div>
+        </div>
+      </section>
+
+      <!-- ============ 4. MODELS ============ -->
+      <section class="doc-sec" id="models">
+        <h2><span class="n">04</span><span data-l="en">Choosing a model</span><span data-l="ar">اختيار النموذج</span></h2>
+        <p class="lead" data-l="en">Eight algorithms were trained with the same preprocessing and oversampling, on a stratified 80/20 split (4,088 training rows with 199 strokes; 1,022 test rows with 50 strokes). Sorted by F1:</p>
+        <p class="lead" data-l="ar">دُربت ثماني خوارزميات بنفس التجهيز ونفس زيادة العينات، على تقسيم 80/20 متوازن الفئات (4,088 صف تدريب فيها 199 سكتة، و1,022 صف اختبار فيها 50 سكتة). مرتبة حسب F1:</p>
+        <div class="tbl-wrap"><table class="tbl" dir="ltr">
+          <thead><tr><th>Model</th><th class="r">Accuracy</th><th class="r">Precision</th><th class="r">Recall</th><th class="r">F1</th><th class="r">ROC-AUC</th></tr></thead>
+          <tbody>
+            <tr class="pick"><td>Gradient Boosting</td><td class="r">80.8%</td><td class="r">16.5%</td><td class="r">72%</td><td class="r"><strong>0.269</strong></td><td class="r">0.824</td></tr>
+            <tr><td>Decision Tree</td><td class="r">93.1%</td><td class="r">25.6%</td><td class="r">22%</td><td class="r">0.237</td><td class="r">0.594</td></tr>
+            <tr><td>Logistic Regression</td><td class="r">74.5%</td><td class="r">13.8%</td><td class="r">80%</td><td class="r">0.235</td><td class="r">0.845</td></tr>
+            <tr><td>AdaBoost</td><td class="r">71.1%</td><td class="r">12.5%</td><td class="r">82%</td><td class="r">0.218</td><td class="r">0.832</td></tr>
+            <tr><td>SVM</td><td class="r">76.6%</td><td class="r">12.1%</td><td class="r">60%</td><td class="r">0.201</td><td class="r">0.786</td></tr>
+            <tr><td>KNN</td><td class="r">84.2%</td><td class="r">9.4%</td><td class="r">26%</td><td class="r">0.138</td><td class="r">0.614</td></tr>
+            <tr><td>Naive Bayes</td><td class="r">25.3%</td><td class="r">6.0%</td><td class="r">98%</td><td class="r">0.114</td><td class="r">0.785</td></tr>
+            <tr><td>Random Forest</td><td class="r"><strong>94.1%</strong></td><td class="r">18.8%</td><td class="r bad">6%</td><td class="r">0.091</td><td class="r">0.759</td></tr>
+          </tbody>
+        </table></div>
+        <div data-l="en">
+          <h3>Why gradient boosting</h3>
+          <p>It had the <strong>best F1</strong>, the best balance between finding strokes (recall) and not raising too many false alarms (precision), with a high ROC-AUC. Logistic regression's AUC is slightly higher (0.845 vs 0.824) but on one test split of 50 strokes that gap is small, and its precision and F1 are lower.</p>
+          <h3>Why not random forest, with the best accuracy?</h3>
+          <p>It found <strong>3 of 50 strokes (6%)</strong>. Its 94% accuracy comes from answering "no stroke" for almost everyone, which is exactly why accuracy misleads on imbalanced data.</p>
+          <h3>How gradient boosting works</h3>
+          <p>It builds small decision trees one after another. Each new tree is fitted to the errors of the trees before it, and the final score adds them all up. The final model has <strong>77 trees of depth 2</strong>, learning rate <strong>0.129</strong>, at least 9 samples per leaf and a 92% subsample per tree, chosen by randomized search.</p>
+        </div>
+        <div data-l="ar">
+          <h3>لماذا Gradient Boosting</h3>
+          <p>حقق <strong>أعلى F1</strong>، أي أفضل توازن بين اكتشاف حالات السكتة (recall) وتقليل الإنذارات الخاطئة (precision)، مع ROC-AUC مرتفع. الـ AUC للانحدار اللوجستي أعلى قليلًا (0.845 مقابل 0.824)، لكن على تقسيم اختبار واحد فيه 50 سكتة فقط يُعد الفرق صغيرًا، كما أن الـ precision والـ F1 عنده أقل.</p>
+          <h3>لماذا لم نختر Random Forest رغم أعلى دقة؟</h3>
+          <p>اكتشف <strong>3 من 50 حالة سكتة (6%)</strong>. دقته 94% تأتي من الإجابة «لا سكتة» لكل الناس تقريبًا، وهذا بالضبط سبب أن الدقة مضللة مع البيانات غير المتوازنة.</p>
+          <h3>كيف يعمل Gradient Boosting</h3>
+          <p>يبني أشجار قرار صغيرة واحدة تلو الأخرى. كل شجرة جديدة تتعلم من أخطاء الأشجار السابقة، والدرجة النهائية هي مجموعها. النموذج النهائي فيه <strong>77 شجرة بعمق 2</strong>، ومعدل تعلم <strong>0.129</strong>، و9 عينات على الأقل في كل ورقة، و92% من البيانات لكل شجرة، اختيرت بالبحث العشوائي.</p>
+        </div>
+      </section>
+
+      <!-- ============ 5. EVALUATION ============ -->
+      <section class="doc-sec" id="evaluation">
+        <h2><span class="n">05</span><span data-l="en">Evaluation</span><span data-l="ar">التقييم</span></h2>
+        <div data-l="en">
+          <p class="lead">The numbers on the site come from <strong>nested stratified cross-validation</strong>, not a single split.</p>
+          <ul>
+            <li><strong>Outer loop, 5 folds:</strong> each fold is tested once, on data the model never saw.</li>
+            <li><strong>Inner loop, 3 folds:</strong> inside each outer training part, <code>RandomizedSearchCV</code> picks the hyperparameters by average precision.</li>
+            <li><strong>Stratified:</strong> every fold keeps the same 4.9% stroke rate.</li>
+          </ul>
+          <p>Nesting matters because picking hyperparameters on the same data you report on makes the result look better than it is. Here, the fold used for the score played no part in training or tuning.</p>
+        </div>
+        <div data-l="ar">
+          <p class="lead">الأرقام على الموقع من <strong>تحقق متقاطع متداخل ومتوازن (Nested Stratified CV)</strong>، وليس من تقسيم واحد.</p>
+          <ul>
+            <li><strong>الحلقة الخارجية، 5 أجزاء:</strong> كل جزء يُختبر مرة واحدة على بيانات لم يرها النموذج.</li>
+            <li><strong>الحلقة الداخلية، 3 أجزاء:</strong> داخل كل جزء تدريب، يختار <code>RandomizedSearchCV</code> أفضل المعاملات حسب Average Precision.</li>
+            <li><strong>Stratified:</strong> كل جزء يحتفظ بنفس نسبة السكتة 4.9%.</li>
+          </ul>
+          <p>التداخل مهم لأن اختيار المعاملات على نفس البيانات التي نقيس عليها يجعل النتيجة تبدو أفضل من حقيقتها. هنا، الجزء المستخدم في القياس لم يشارك في التدريب ولا في اختيار المعاملات.</p>
+        </div>
+
+        <div class="tbl-wrap"><table class="tbl" dir="ltr">
+          <thead><tr><th><span data-l="en">Metric</span><span data-l="ar">المقياس</span></th><th class="r"><span data-l="en">Value</span><span data-l="ar">القيمة</span></th><th><span data-l="en">Meaning</span><span data-l="ar">المعنى</span></th></tr></thead>
+          <tbody>
+            <tr><td>ROC-AUC</td><td class="r"><strong>0.836 ± 0.019</strong></td><td><span data-l="en">0.5 = random, 1 = perfect</span><span data-l="ar">0.5 = عشوائي، 1 = مثالي</span></td></tr>
+            <tr><td>Average precision</td><td class="r"><strong>0.180 ± 0.029</strong></td><td><span data-l="en">Random guessing = 0.049</span><span data-l="ar">التخمين العشوائي = 0.049</span></td></tr>
+            <tr><td>Recall (at 60%)</td><td class="r">65.9%</td><td><span data-l="en">164 of 249 strokes found</span><span data-l="ar">اكتُشفت 164 من 249 سكتة</span></td></tr>
+            <tr><td>Precision (at 60%)</td><td class="r">15.4%</td><td><span data-l="en">of flagged people had a stroke</span><span data-l="ar">ممن أُنذروا أصيبوا فعلًا</span></td></tr>
+            <tr><td>Specificity (at 60%)</td><td class="r">81.5%</td><td><span data-l="en">of healthy people correctly cleared</span><span data-l="ar">من الأصحاء صُنفوا صحيحًا</span></td></tr>
+            <tr><td>Accuracy (at 60%)</td><td class="r">80.7%</td><td><span data-l="en">&quot;Always no&quot; baseline: 95.1%</span><span data-l="ar">خط الأساس «دائمًا لا»: 95.1%</span></td></tr>
+          </tbody>
+        </table></div>
+
+        <h3><span data-l="en">Confusion matrix (out-of-fold, threshold 60%)</span><span data-l="ar">مصفوفة الالتباس (خارج العينة، حد 60%)</span></h3>
+        <div class="cm" dir="ltr">
+          <span></span><span class="h"><span data-l="en">Predicted stroke</span><span data-l="ar">توقع: سكتة</span></span><span class="h"><span data-l="en">Predicted no</span><span data-l="ar">توقع: لا</span></span>
+          <span><span data-l="en">Had stroke</span><span data-l="ar">أصيب بسكتة</span></span><div class="ok"><b>164</b><small><span data-l="en">true positive</span><span data-l="ar">إيجابي صحيح</span></small></div><div class="miss"><b>85</b><small><span data-l="en">missed</span><span data-l="ar">فائت</span></small></div>
+          <span><span data-l="en">No stroke</span><span data-l="ar">لم يُصب</span></span><div class="fa"><b>899</b><small><span data-l="en">false alarm</span><span data-l="ar">إنذار خاطئ</span></small></div><div class="ok"><b>3,962</b><small><span data-l="en">true negative</span><span data-l="ar">سلبي صحيح</span></small></div>
+        </div>
+        <div data-l="en">
+          <h3>Isn't 15% precision bad?</h3>
+          <p>When only 4.9% of people have the condition, precision is low by nature: random flagging would give about 5%, so the model is about <strong>3 times better than chance</strong>. In a medical screening setting, <strong>missing a patient (false negative) is worse than a false alarm</strong>, so recall was favoured over precision.</p>
+          <h3>Why average precision and not just ROC-AUC</h3>
+          <p>ROC-AUC can look good on imbalanced data even when the model is weak on the rare class. Average precision focuses on the stroke cases, and its baseline is the stroke rate (0.049), which makes the improvement easy to read.</p>
+        </div>
+        <div data-l="ar">
+          <h3>أليست precision بنسبة 15% سيئة؟</h3>
+          <p>عندما تكون الحالة موجودة عند 4.9% فقط من الناس، تكون الـ precision منخفضة بطبيعتها: الاختيار العشوائي يعطي حوالي 5%، فالنموذج أفضل من الصدفة بحوالي <strong>3 مرات</strong>. وفي الفحص الطبي، <strong>تفويت مريض (False Negative) أخطر من إنذار خاطئ</strong>، لذلك فضلنا الـ recall على الـ precision.</p>
+          <h3>لماذا Average Precision وليس ROC-AUC فقط</h3>
+          <p>قد يبدو ROC-AUC جيدًا مع البيانات غير المتوازنة حتى لو كان النموذج ضعيفًا في الفئة النادرة. أما Average Precision فيركز على حالات السكتة، وخط الأساس فيه هو نسبة السكتة (0.049)، فيسهل قراءة التحسن.</p>
+        </div>
+      </section>
+
+      <!-- ============ 6. THRESHOLD ============ -->
+      <section class="doc-sec" id="threshold">
+        <h2><span class="n">06</span><span data-l="en">The threshold</span><span data-l="ar">حد القرار</span></h2>
+        <p class="lead" data-l="en">The threshold is the score above which the model says "stroke". It was explored on a validation split in the notebook:</p>
+        <p class="lead" data-l="ar">حد القرار هو الدرجة التي إذا تجاوزها الشخص يقول النموذج «سكتة». جُربت قيم مختلفة على بيانات تحقق في الـ notebook:</p>
+        <div class="tbl-wrap"><table class="tbl" dir="ltr">
+          <thead><tr><th>Threshold</th><th class="r">Precision</th><th class="r">Recall</th><th class="r">F1</th></tr></thead>
+          <tbody>
+            <tr><td>0.1</td><td class="r">9.6%</td><td class="r">100%</td><td class="r">0.175</td></tr>
+            <tr><td>0.3</td><td class="r">11.5%</td><td class="r">82.5%</td><td class="r">0.202</td></tr>
+            <tr><td>0.5</td><td class="r">13.9%</td><td class="r">62.5%</td><td class="r">0.227</td></tr>
+            <tr class="pick"><td>0.6</td><td class="r">15.3%</td><td class="r">50.0%</td><td class="r">0.234</td></tr>
+            <tr><td>0.7</td><td class="r">19.2%</td><td class="r">37.5%</td><td class="r">0.254</td></tr>
+            <tr><td>0.8</td><td class="r">21.4%</td><td class="r">15.0%</td><td class="r">0.177</td></tr>
+          </tbody>
+        </table></div>
+        <div data-l="en">
+          <p>Lower thresholds catch almost every stroke but flag many healthy people; higher ones raise fewer false alarms but miss more strokes. <strong>0.6</strong> was chosen as a balance, and because this is a judgement call the site has a <strong>slider</strong> so anyone can move it and watch the trade-off.</p>
+          <h3>Why the score is not a real probability</h3>
+          <p>The model was trained on oversampled data where strokes are <strong>50%</strong> of the rows instead of 4.9%, so its scores are pushed upward. Turning them into true probabilities would need <strong>calibration</strong> (for example Platt scaling or isotonic regression), listed under next steps.</p>
+        </div>
+        <div data-l="ar">
+          <p>الحدود المنخفضة تكتشف كل السكتات تقريبًا لكنها تنذر كثيرًا من الأصحاء، والعالية تقلل الإنذارات الخاطئة لكنها تفوت حالات أكثر. اخترنا <strong>0.6</strong> كتوازن، ولأنه قرار تقديري وضعنا في الموقع <strong>شريط تحكم</strong> لتغييره ومشاهدة أثره.</p>
+          <h3>لماذا الدرجة ليست احتمالًا حقيقيًا</h3>
+          <p>دُرب النموذج على بيانات بعد زيادة العينات، فيها السكتة <strong>50%</strong> بدلًا من 4.9%، لذلك تكون درجاته أعلى من الواقع. تحويلها إلى احتمالات حقيقية يحتاج <strong>معايرة (Calibration)</strong> مثل Platt scaling أو isotonic regression، وهي ضمن خطط التطوير.</p>
+        </div>
+      </section>
+
+      <!-- ============ 7. EXPLAIN ============ -->
+      <section class="doc-sec" id="explain">
+        <h2><span class="n">07</span><span data-l="en">What drives the score</span><span data-l="ar">ما الذي يحرك الدرجة</span></h2>
+        <p class="lead" data-l="en">Feature importance from the final model, with one-hot columns added back up to their original feature:</p>
+        <p class="lead" data-l="ar">أهمية الخصائص في النموذج النهائي، بعد جمع أعمدة الترميز لكل خاصية أصلية:</p>
+        <div class="bars" dir="ltr">
+          <div class="bar-row"><span><span data-l="en">age</span><span data-l="ar">السن</span></span><span class="t"><i style="width:100%"></i></span><span class="v">80.5%</span></div>
+          <div class="bar-row"><span><span data-l="en">glucose</span><span data-l="ar">السكر</span></span><span class="t"><i style="width:10.1%"></i></span><span class="v">8.1%</span></div>
+          <div class="bar-row"><span><span data-l="en">bmi</span><span data-l="ar">BMI</span></span><span class="t"><i style="width:9.7%"></i></span><span class="v">7.8%</span></div>
+          <div class="bar-row"><span><span data-l="en">hypertension</span><span data-l="ar">ضغط الدم</span></span><span class="t"><i style="width:2%"></i></span><span class="v">1.6%</span></div>
+          <div class="bar-row"><span><span data-l="en">heart disease</span><span data-l="ar">أمراض القلب</span></span><span class="t"><i style="width:0.9%"></i></span><span class="v">0.7%</span></div>
+          <div class="bar-row"><span><span data-l="en">all others</span><span data-l="ar">الباقي</span></span><span class="t"><i style="width:1.5%"></i></span><span class="v">1.2%</span></div>
+        </div>
+        <p data-l="en">The model leans <strong>heavily on age</strong>, and that shows in how well it works for different groups (out-of-fold, threshold 60%):</p>
+        <p data-l="ar">النموذج <strong>يعتمد على السن بشكل كبير</strong>، ويظهر ذلك في أدائه على الفئات المختلفة (خارج العينة، حد 60%):</p>
+        <div class="tbl-wrap"><table class="tbl" dir="ltr">
+          <thead><tr><th><span data-l="en">Group</span><span data-l="ar">الفئة</span></th><th class="r"><span data-l="en">People</span><span data-l="ar">العدد</span></th><th class="r"><span data-l="en">Strokes</span><span data-l="ar">السكتات</span></th><th class="r">Recall</th></tr></thead>
+          <tbody>
+            <tr><td><span data-l="en">Age 60+</span><span data-l="ar">60 سنة فأكثر</span></td><td class="r">1,376</td><td class="r">181</td><td class="r">84%</td></tr>
+            <tr><td><span data-l="en">Age 40–59</span><span data-l="ar">من 40 إلى 59</span></td><td class="r">1,564</td><td class="r">60</td><td class="r">20%</td></tr>
+            <tr><td><span data-l="en">Age under 40</span><span data-l="ar">أقل من 40</span></td><td class="r">2,170</td><td class="r">8</td><td class="r bad">0%</td></tr>
+            <tr><td><span data-l="en">Male</span><span data-l="ar">ذكور</span></td><td class="r">2,115</td><td class="r">108</td><td class="r">72%</td></tr>
+            <tr><td><span data-l="en">Female</span><span data-l="ar">إناث</span></td><td class="r">2,994</td><td class="r">141</td><td class="r">61%</td></tr>
+          </tbody>
+        </table></div>
+        <div data-l="en">
+          <p>So a low score for a younger person is <strong>not reassurance</strong>: the model rarely flags anyone under 40. The under-40 group also has only 8 strokes, so its rate is unstable.</p>
+          <h3>How "What moves the score" works on the site</h3>
+          <p>For one input at a time, the app swaps in a reference value (age 35, glucose 90, BMI 23, no hypertension, no heart disease, never smoked) and shows how many points the score changes. This explains the model's behaviour; it is <strong>not causal</strong> and does not mean changing that factor would change a person's real risk.</p>
+        </div>
+        <div data-l="ar">
+          <p>إذن الدرجة المنخفضة لشخص صغير السن <strong>ليست طمأنة</strong>: النموذج نادرًا ما ينذر أحدًا تحت 40 سنة. كما أن هذه الفئة فيها 8 سكتات فقط، فنسبتها غير مستقرة.</p>
+          <h3>كيف يعمل «ما الذي يحرك الدرجة» في الموقع</h3>
+          <p>لكل مدخل على حدة، يضع التطبيق قيمة مرجعية (سن 35، سكر 90، BMI 23، بلا ضغط، بلا أمراض قلب، لم يدخن) ويعرض كم نقطة تغيرت الدرجة. هذا يشرح سلوك النموذج، لكنه <strong>ليس سببيًا</strong>، ولا يعني أن تغيير هذا العامل سيغير الخطر الحقيقي للشخص.</p>
+        </div>
+      </section>
+
+      <!-- ============ 8. APP ============ -->
+      <section class="doc-sec" id="app">
+        <h2><span class="n">08</span><span data-l="en">The web app</span><span data-l="ar">تطبيق الويب</span></h2>
+        <div class="arch">
+          <div class="step"><b>Flask (Python)</b><span data-l="en">Serves the page and the <code>/api/predict</code> endpoint.</span><span data-l="ar">يقدم الصفحة ونقطة <code>/api/predict</code>.</span></div>
+          <div class="step"><b>HTML · CSS · JavaScript</b><span data-l="en">No framework. The brain is drawn on a canvas. English and Arabic.</span><span data-l="ar">بدون framework. المخ مرسوم على canvas. عربي وإنجليزي.</span></div>
+          <div class="step"><b>Vercel</b><span data-l="en">Hosting. Every merge to <code>main</code> deploys automatically.</span><span data-l="ar">الاستضافة. كل دمج في <code>main</code> يُنشر تلقائيًا.</span></div>
+        </div>
+        <div data-l="en">
+          <h3>Why the model is stored as JSON, not a pickle</h3>
+          <p>Vercel limits how big a serverless function can be, and scikit-learn alone is too large. <code>train_model.py</code> saves the 77 trees, the scaler values and the category lists to <code>stroke_prediction_model.json</code>, and about 30 lines of plain Python walk the trees and add up the result. The app needs only Flask, and its scores match scikit-learn's exactly.</p>
+          <h3>Input validation</h3>
+          <p>The API rejects bad input with a clear 400 error: age must be 0–120, glucose 40–400, BMI 10–80, and categories must be one of the allowed values.</p>
+          <h3>Tests</h3>
+          <p><code>tests/test_app.py</code> checks that the risk band always matches the decision at any threshold, that bad input is rejected, and that the JSON model matches the training summary.</p>
+        </div>
+        <div data-l="ar">
+          <h3>لماذا حُفظ النموذج كـ JSON وليس pickle</h3>
+          <p>Vercel يحدد حجمًا أقصى للدالة، ومكتبة scikit-learn وحدها أكبر منه. يحفظ <code>train_model.py</code> الأشجار الـ 77 وقيم التحجيم وقوائم الفئات في <code>stroke_prediction_model.json</code>، وحوالي 30 سطر Python بسيط تمر على الأشجار وتجمع النتيجة. التطبيق يحتاج Flask فقط، ونتائجه مطابقة لـ scikit-learn تمامًا.</p>
+          <h3>التحقق من المدخلات</h3>
+          <p>الـ API يرفض المدخلات الخاطئة برسالة خطأ 400 واضحة: السن من 0 إلى 120، والسكر من 40 إلى 400، وBMI من 10 إلى 80، والفئات من القيم المسموحة فقط.</p>
+          <h3>الاختبارات</h3>
+          <p><code>tests/test_app.py</code> يتأكد أن مستوى الخطر يطابق القرار عند أي حد، وأن المدخلات الخاطئة تُرفض، وأن نموذج JSON يطابق ملخص التدريب.</p>
+        </div>
+      </section>
+
+      <!-- ============ 9. LIMITS ============ -->
+      <section class="doc-sec" id="limits">
+        <h2><span class="n">09</span><span data-l="en">Limits and next steps</span><span data-l="ar">القيود والتطوير</span></h2>
+        <div data-l="en">
+          <h3>Limits</h3>
+          <ol class="list">
+            <li>One public dataset of unclear origin; no testing on hospital data.</li>
+            <li>Only 249 strokes, so results move between folds (AP 0.137 to 0.211).</li>
+            <li>The model relies on age and misses younger patients.</li>
+            <li>Scores are not calibrated probabilities.</li>
+            <li>Important risk factors are missing from the data: cholesterol, family history, medication, atrial fibrillation.</li>
+          </ol>
+          <h3>Next steps</h3>
+          <ol class="list">
+            <li>Calibrate the scores (Platt scaling or isotonic regression).</li>
+            <li>Validate on a dataset from another source.</li>
+            <li>Try XGBoost or LightGBM, and explain individual predictions with SHAP.</li>
+            <li>Add more clinical features if a richer dataset is available.</li>
+          </ol>
+        </div>
+        <div data-l="ar">
+          <h3>القيود</h3>
+          <ol class="list">
+            <li>بيانات عامة واحدة مصدرها غير واضح، ولم تُختبر على بيانات مستشفى.</li>
+            <li>249 سكتة فقط، فالنتائج تتغير بين الأجزاء (AP من 0.137 إلى 0.211).</li>
+            <li>النموذج يعتمد على السن ويفوت المرضى الأصغر.</li>
+            <li>الدرجات ليست احتمالات معايَرة.</li>
+            <li>عوامل خطر مهمة غير موجودة في البيانات: الكوليسترول، التاريخ العائلي، الأدوية، الرجفان الأذيني.</li>
+          </ol>
+          <h3>خطط التطوير</h3>
+          <ol class="list">
+            <li>معايرة الدرجات (Platt scaling أو isotonic regression).</li>
+            <li>اختبار النموذج على بيانات من مصدر آخر.</li>
+            <li>تجربة XGBoost أو LightGBM، وتفسير كل توقع بـ SHAP.</li>
+            <li>إضافة خصائص طبية أكثر إن توفرت بيانات أغنى.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 10. FAQ ============ -->
+      <section class="doc-sec faq" id="faq">
+        <h2><span class="n">10</span><span data-l="en">Common questions</span><span data-l="ar">أسئلة شائعة</span></h2>
+        <div data-l="en">
+          <details><summary>Why is accuracy the wrong metric here?</summary><p>Because a model that always says "no stroke" gets 95.1% accuracy and finds no one. Recall, precision, F1, ROC-AUC and average precision describe the rare class far better.</p></details>
+          <details><summary>Random forest had 94% accuracy. Why wasn't it chosen? <span class="tag">trick question</span></summary><p>It found only 6% of strokes (3 of 50). High accuracy came from predicting "no" for almost everyone.</p></details>
+          <details><summary>What is data leakage, and how did you avoid it?</summary><p>Leakage is when information from the test data reaches training. All preprocessing and oversampling run inside a pipeline fitted on training folds only, and hyperparameters are tuned in an inner loop that never sees the outer test fold.</p></details>
+          <details><summary>Why oversample only the training data?</summary><p>The test data must look like the real world (4.9% strokes). Oversampling it would also put copies of the same person on both sides of the split.</p></details>
+          <details><summary>What does ROC-AUC 0.84 mean?</summary><p>Pick one person who had a stroke and one who didn't: 84% of the time the model gives the stroke patient the higher score. 0.5 is random, 1 is perfect.</p></details>
+          <details><summary>Why is precision so low?</summary><p>Strokes are rare (4.9%), so many flagged people will be healthy. The model is still about 3 times better than random, and in screening a missed patient costs more than a false alarm.</p></details>
+          <details><summary>Why 60% and not 50%?</summary><p>It balances recall against false alarms on the validation data. It's a judgement call, so the site lets the user move it.</p></details>
+          <details><summary>Is the 85% score a probability of stroke?</summary><p>No. Training on oversampled data pushes scores up. It ranks people by risk; it isn't a calibrated probability.</p></details>
+          <details><summary>Which feature matters most?</summary><p>Age, at about 80% of the model's importance, followed by glucose and BMI. That's also why the model misses younger patients.</p></details>
+          <details><summary>Why gradient boosting over logistic regression?</summary><p>Higher F1 and precision with a similar ROC-AUC on the test split. The two were close; boosting also captures non-linear effects like risk rising sharply after 60.</p></details>
+        </div>
+        <div data-l="ar">
+          <details><summary>لماذا الدقة (Accuracy) مقياس خاطئ هنا؟</summary><p>لأن نموذجًا يقول «لا سكتة» دائمًا يحقق دقة 95.1% ولا يكتشف أحدًا. الـ Recall والـ Precision والـ F1 والـ ROC-AUC والـ Average Precision تصف الفئة النادرة أفضل بكثير.</p></details>
+          <details><summary>Random Forest حقق دقة 94%، لماذا لم يُختر؟ <span class="tag">سؤال فخ</span></summary><p>اكتشف 6% فقط من السكتات (3 من 50). دقته العالية جاءت من توقع «لا» لكل الناس تقريبًا.</p></details>
+          <details><summary>ما هو تسرب البيانات وكيف تجنبتموه؟</summary><p>التسرب هو وصول معلومات من بيانات الاختبار إلى التدريب. كل التجهيز وزيادة العينات داخل Pipeline يُدرب على أجزاء التدريب فقط، والمعاملات تُختار في حلقة داخلية لا ترى جزء الاختبار الخارجي.</p></details>
+          <details><summary>لماذا نزيد العينات في بيانات التدريب فقط؟</summary><p>بيانات الاختبار يجب أن تشبه الواقع (4.9% سكتة). زيادتها ستضع نسخًا من نفس الشخص في جانبي التقسيم.</p></details>
+          <details><summary>ماذا يعني ROC-AUC = 0.84؟</summary><p>لو اخترنا شخصًا أصيب بسكتة وشخصًا لم يُصب، ففي 84% من المرات يعطي النموذج المصاب درجة أعلى. 0.5 عشوائي و1 مثالي.</p></details>
+          <details><summary>لماذا الـ Precision منخفضة؟</summary><p>السكتة نادرة (4.9%)، فكثير ممن يُنذرون سيكونون أصحاء. ومع ذلك النموذج أفضل من العشوائي بحوالي 3 مرات، وفي الفحص يكون تفويت مريض أخطر من إنذار خاطئ.</p></details>
+          <details><summary>لماذا 60% وليس 50%؟</summary><p>يوازن بين الـ Recall والإنذارات الخاطئة على بيانات التحقق. هو قرار تقديري، لذلك يسمح الموقع بتغييره.</p></details>
+          <details><summary>هل درجة 85% هي احتمال الإصابة؟</summary><p>لا. التدريب على بيانات بعد زيادة العينات يرفع الدرجات. هي ترتب الناس حسب الخطر، لكنها ليست احتمالًا معايَرًا.</p></details>
+          <details><summary>ما أهم خاصية؟</summary><p>السن، بحوالي 80% من الأهمية، ثم السكر ومؤشر كتلة الجسم. ولهذا يفوت النموذج المرضى الأصغر.</p></details>
+          <details><summary>لماذا Gradient Boosting وليس Logistic Regression؟</summary><p>F1 وPrecision أعلى مع ROC-AUC قريب على بيانات الاختبار. النموذجان متقاربان، لكن الـ Boosting يلتقط العلاقات غير الخطية مثل ارتفاع الخطر الحاد بعد سن 60.</p></details>
+        </div>
+      </section>
+
+      <footer class="doc-foot">
+        <span data-l="en">NeuroGuard · Machine learning course project · Horus University</span>
+        <span data-l="ar">NeuroGuard · مشروع مقرر تعلم الآلة · جامعة حورس</span>
+        <a href="/"><span data-l="en">Open the app</span><span data-l="ar">افتح التطبيق</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      document.getElementById("lang-btn").addEventListener("click", function () {
+        var ar = html.lang !== "ar";
+        html.lang = ar ? "ar" : "en";
+        html.dir = ar ? "rtl" : "ltr";
+        document.title = ar ? "NeuroGuard: تقرير المشروع" : "NeuroGuard: project report";
+        try { localStorage.setItem("ng-lang", html.lang); } catch (e) {}
+      });
+      if (html.lang === "ar") document.title = "NeuroGuard: تقرير المشروع";
+      var links = Array.prototype.slice.call(document.querySelectorAll(".doc-toc a"));
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+          });
+        }, { rootMargin: "-30% 0px -60% 0px" });
+        document.querySelectorAll(".doc-sec").forEach(function (s) { io.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>

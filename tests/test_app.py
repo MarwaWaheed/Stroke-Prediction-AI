@@ -55,3 +55,11 @@ def test_model_matches_training_summary():
     summary = json.load(open(neuroguard.os.path.join(neuroguard.BASE_DIR, "training_summary.json"), encoding="utf-8"))
     assert len(model["trees"]) == summary["parameters"]["classifier__n_estimators"]
     assert model["learning_rate"] == pytest.approx(summary["parameters"]["classifier__learning_rate"])
+
+
+def test_report_page_renders(client):
+    res = client.get("/report")
+    assert res.status_code == 200
+    html = res.get_data(as_text=True)
+    assert "Predicting stroke risk with machine learning" in html
+    assert 'href="/report"' in client.get("/").get_data(as_text=True)
