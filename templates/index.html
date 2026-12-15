@@ -265,43 +265,6 @@
       </div>
     </section>
 
-    <!-- ============ PERFORMANCE (shown only when static/metrics.json has numbers) ============ -->
-    <section id="metrics" class="metrics" hidden>
-      <h2 data-i18n="p.title">How well it performs</h2>
-      <p class="metrics-sub" id="metrics-sub" data-i18n="p.sub">Measured on patients the model never saw during training.</p>
-      <div class="metrics-grid">
-        <div class="kpis" id="kpis"></div>
-        <figure class="roc">
-          <svg viewBox="0 0 300 300" id="roc-svg" role="img" aria-label="ROC curve"></svg>
-          <figcaption><span data-i18n="p.roc">ROC curve</span> <b id="auc"></b></figcaption>
-        </figure>
-        <figure class="pr" hidden>
-          <svg viewBox="0 0 300 300" id="pr-svg" role="img" aria-label="Precision-recall curve"></svg>
-          <figcaption><span data-i18n="p.pr">Precision–Recall curve</span> <b id="average-precision"></b></figcaption>
-        </figure>
-      </div>
-      <div class="analysis-panels">
-        <article class="analysis-panel threshold-panel">
-          <h3 data-i18n="p.thresholdTitle">Threshold trade-off</h3>
-          <p id="metrics-threshold-note"></p>
-          <div class="threshold-stats" id="threshold-stats"></div>
-        </article>
-        <article class="analysis-panel">
-          <h3 data-i18n="p.compareTitle">Model vs simple baseline</h3>
-          <p data-i18n="p.compareNote">The baseline always predicts “no stroke”; accuracy alone hides missed cases.</p>
-          <div class="table-scroll"><table class="analysis-table"><thead id="comparison-head"></thead><tbody id="comparison-body"></tbody></table></div>
-        </article>
-        <article class="analysis-panel">
-          <h3 data-i18n="p.importanceTitle">Features the model relied on</h3>
-          <p data-i18n="p.importanceNote">Built-in tree importance is global, not an explanation of an individual prediction.</p>
-          <div id="importance-list" class="importance-list"></div>
-        </article>
-      </div>
-      <p class="evaluation-note" id="evaluation-note"></p>
-      <p class="evaluation-note"><span data-i18n="p.cardNote">Nested cross-validation on one dataset is an internal estimate, not independent clinical validation. Scores are not calibrated for clinical decisions.</span>
-        <a class="data-source" href="https://www.kaggle.com/fedesoriano/stroke-prediction-dataset" target="_blank" rel="noopener noreferrer" data-i18n="p.dataSource">Dataset source: Kaggle Stroke Prediction Dataset</a></p>
-    </section>
-
     <!-- ============ TEAM ============ -->
     <section id="team" class="team">
       <h2 data-i18n="t.title">The team</h2>
